@@ -568,8 +568,8 @@ export const services: Service[] = [
     relatedBlurb:
       "Planned support for a set time, so the person enjoys a change of routine while families and usual supporters recharge.",
     hero: {
-      image: "hero-wheelchair",
-      alt: "A man in a wheelchair enjoying a day at the park with a basketball and his support worker",
+      image: "respite-handover",
+      alt: "A daughter with her elderly father at home, then a Helpers Avenue support worker sitting with him while she takes a break",
       h1: "Thoughtfully Planned Respite & Short Breaks",
       tagline: ["Time to recharge.", "Opportunities to enjoy.", "Support you can trust."],
       lead:
@@ -695,8 +695,8 @@ export const services: Service[] = [
     },
     relatedBlurb: "Professional, discreet cleaning for homes, supported living settings and managed properties.",
     hero: {
-      image: "cleaning",
-      alt: "A cleaner in blue overalls at work in a bright kitchen",
+      image: "cleaning-vacuum",
+      alt: "A Helpers Avenue cleaner vacuuming the carpet in a bright living room",
       h1: "Specialist Cleaning for Homes & Supported Environments in Norfolk",
       tagline: ["Clean environments.", "Professional standards.", "Peace of mind."],
       lead:

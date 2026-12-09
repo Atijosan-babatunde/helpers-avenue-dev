@@ -199,9 +199,9 @@ export const homeServices: HomeService[] = [
     ],
     closing: "We take time to understand what each individual enjoys and what support they need to feel comfortable and confident.",
     cta: { label: "Talk to Us About Respite and Short Breaks", href: "/respite-short-breaks/#contact" },
-    image: "hero-wheelchair",
-    focus: "60% 50%",
-    alt: "A man in a wheelchair enjoying a day at the park with a basketball and his support worker",
+    image: "respite-handover",
+    focus: "50% 40%",
+    alt: "A daughter with her elderly father at home, then a Helpers Avenue support worker sitting with him while she takes a break",
   },
   {
     id: "division-cleaning",
@@ -224,9 +224,9 @@ export const homeServices: HomeService[] = [
     ],
     closing: "We approach every environment with professionalism, respect and attention to detail, helping create spaces where people can feel comfortable.",
     cta: { label: "Enquire About Our Cleaning Services", href: "/specialist-cleaning/#contact" },
-    image: "cleaning",
-    focus: "70% 50%",
-    alt: "A cleaner in blue overalls at work in a bright kitchen",
+    image: "cleaning-kitchen",
+    focus: "45% 40%",
+    alt: "A Helpers Avenue cleaner in blue gloves wiping down a kitchen counter",
   },
 ];
 
