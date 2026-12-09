@@ -14,15 +14,15 @@ export const metadata = pageMeta({
   description:
     "Placement and referral enquiries from commissioners, NHS teams, social workers, case managers, solicitors and deputies for adults with learning disabilities, autism or complex needs.",
   path: "/professional-referrals/",
-  image: img("first-conversation"),
+  image: img("complex-care"),
 });
 
 export default function ProfessionalReferrals() {
   return (
     <>
       <PageHero
-        image="first-conversation"
-        alt="A woman explaining something to a colleague across a table in a bright café"
+        image="complex-care"
+        alt="A man who uses a wheelchair and breathing equipment laughing with his support worker at home"
         h1="Professional Referrals & Bespoke Placement Discussions"
         tagline="Working together *for better outcomes.*"
         lead="We welcome proportionate initial enquiries from commissioners, NHS teams, social workers, case managers and authorised representatives exploring support for adults with learning disabilities, autism or complex needs."

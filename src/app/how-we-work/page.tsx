@@ -12,15 +12,15 @@ export const metadata = pageMeta({
   description:
     "A clear, structured client journey: six steps from first contact to agreed support, built on choice, independence and quality of life.",
   path: "/how-we-work/",
-  image: img("first-conversation"),
+  image: img("our-approach"),
 });
 
 export default function HowWeWork() {
   return (
     <>
       <PageHero
-        image="first-conversation"
-        alt="A smiling woman talking with someone across a table in a bright café"
+        image="our-approach"
+        alt="A young man choosing between activities on a picture board with his support worker"
         h1="How We Work"
         tagline="A thoughtful approach *from the first conversation.*"
         lead="Finding suitable specialist support should not require families to navigate an unnecessarily complicated process."

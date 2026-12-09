@@ -45,12 +45,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         cta={s.hero.cta}
         crumb={s.name}
         cqc={s.hero.cqcBadge}
-        aside={
-          <figure className="relative">
-            <ExampleCard kind={s.card} className="rotate-[1.5deg]" />
-            <figcaption className="mt-4 text-center text-sm font-medium text-white/70">{s.cardCaption}</figcaption>
-          </figure>
-        }
       />
 
       <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-[17rem_1fr] lg:gap-16 xl:gap-24">
@@ -73,9 +67,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </aside>
 
         <div className="min-w-0">
-          {/* Mobile: example card + jump list */}
-          <div className="mb-12 grid gap-8 lg:hidden">
-            <ExampleCard kind={s.card} className="mx-auto" />
+          {/* Mobile: jump list */}
+          <div className="mb-10 lg:hidden">
             <details className="card p-5">
               <summary className="cursor-pointer font-bold">On this page</summary>
               <ol className="mt-3 grid gap-2 text-brand-700">
@@ -88,13 +81,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </details>
           </div>
 
-          <div className="max-w-3xl">
-            <p className="text-2xl font-semibold leading-snug tracking-tight text-ink-900 md:text-[1.75rem]">{s.intro[0]}</p>
-            {s.intro.slice(1).map((p) => (
-              <p key={p} className="prose-body mt-5">
-                {p}
-              </p>
-            ))}
+          <div className="grid gap-10 xl:grid-cols-[1fr_21rem] xl:items-center xl:gap-12">
+            <div className="max-w-3xl">
+              <p className="text-2xl font-semibold leading-snug tracking-tight text-ink-900 md:text-[1.75rem]">{s.intro[0]}</p>
+              {s.intro.slice(1).map((p) => (
+                <p key={p} className="prose-body mt-5">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <figure className="mx-auto w-full max-w-[22rem]">
+              <ExampleCard kind={s.card} />
+              <figcaption className="mt-4 text-center text-sm font-medium text-ink-600">{s.cardCaption}</figcaption>
+            </figure>
           </div>
 
           <div className="mt-6 grid">
@@ -191,6 +190,7 @@ function BlockView({ block: b, service: s }: { block: Block; service: Service })
                   </CheckItem>
                 ))}
               </ul>
+              {b.note && <p className="mt-6 font-semibold text-ink-900">{b.note}</p>}
               {b.link && (
                 <Link href={b.link.href} className="link-arrow mt-7">
                   {b.link.label} <Icon name="arrow" className="size-4" />

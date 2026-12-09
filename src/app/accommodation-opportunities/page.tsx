@@ -13,15 +13,15 @@ export const metadata = pageMeta({
   description:
     "Accommodation and bespoke placement opportunities in Norwich and Watton for suitable supported living arrangements. Housing, tenancy rights and support discussed separately.",
   path: "/accommodation-opportunities/",
-  image: img("front-door"),
+  image: img("tea-close"),
 });
 
 export default function Accommodation() {
   return (
     <>
       <PageHero
-        image="front-door"
-        alt="A woman in her wheelchair outside her front door, plants by the step"
+        image="tea-close"
+        alt="A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her"
         h1="Accommodation & Bespoke Placement Opportunities in Norfolk"
         tagline="The right home, *explored around the person.*"
         lead="We can explore accommodation opportunities in Norwich and Watton for individuals whose assessed needs may be suitable for a tailored supported living arrangement. Housing provision, tenancy rights and care support are discussed transparently and separately."

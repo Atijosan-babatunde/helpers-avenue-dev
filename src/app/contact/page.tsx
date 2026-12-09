@@ -10,15 +10,15 @@ export const metadata = pageMeta({
   title: "Contact Helpers Avenue | Norwich, Norfolk",
   description: `Call ${site.phone.display}, email ${site.email} or send a confidential enquiry. Based at 33 Earlham West Centre, Norwich, supporting Norwich, Watton and Norfolk.`,
   path: "/contact/",
-  image: img("tea-close"),
+  image: img("first-conversation"),
 });
 
 export default function Contact() {
   return (
     <>
       <PageHero
-        image="tea-close"
-        alt="A man bringing tea on a tray to a woman on her sofa, her wheelchair beside her"
+        image="first-conversation"
+        alt="A smiling woman talking with someone across a table in a bright café"
         h1="Contact Helpers Avenue"
         tagline="Let’s talk about *what matters to you.*"
         lead="Whether you are seeking specialist support for yourself, exploring options for a family member or making a professional enquiry, we welcome the opportunity to understand your requirements."

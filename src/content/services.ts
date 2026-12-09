@@ -31,6 +31,7 @@ export type Block =
       image: string;
       alt: string;
       illustration?: boolean;
+      note?: string;
       link?: { label: string; href: string };
     }
   | { kind: "numbered"; id: string; nav: string; title: string; intro?: string; items: string[]; note?: string }
@@ -106,8 +107,8 @@ export const services: Service[] = [
     relatedBlurb:
       "Individualised support that helps people live as independently as possible, build confidence and take part in their communities.",
     hero: {
-      image: "front-door",
-      alt: "A woman in a wheelchair outside the front door of her home",
+      image: "hero-baking",
+      alt: "A young woman mixing cake batter in her kitchen with her support worker beside her",
       h1: "Specialist Supported Living for Adults in Norfolk",
       tagline: ["Your home.", "Your choices.", "Your life."],
       lead:
@@ -259,12 +260,12 @@ export const services: Service[] = [
     relatedBlurb:
       "Thoughtfully planned support for people with complex or multiple needs, with an emphasis on safety, dignity and quality of life.",
     hero: {
-      image: "tea-close",
-      alt: "A man bringing tea on a tray to a smiling woman on her sofa, her wheelchair nearby",
-      h1: "Bespoke Complex Care & Support in Norfolk",
-      tagline: ["Complex needs.", "Personalised solutions.", "Meaningful lives."],
+      image: "complex-care",
+      alt: "A man who uses a wheelchair and breathing equipment laughing with his support worker at home",
+      h1: "Specialist Complex Care and Support",
+      tagline: ["Individual Needs.", "Specialist Support.", "Dignity Always."],
       lead:
-        "When needs are significant or change over time, the right support requires careful planning, appropriately trained staff and joined-up working. We assess each enquiry individually, including whether agreed staffing and delegated tasks can be delivered safely within our registration and capabilities.",
+        "Some adults have complex health, physical, neurological or behavioural support needs that require a more specialised and personalised approach.",
       cta: "Discuss a complex support referral",
       cqcBadge: true,
     },
@@ -272,11 +273,29 @@ export const services: Service[] = [
     cardCaption: "How support is planned: around the person.",
     sidebarTitle: "Talk to us about complex care and support",
     intro: [
-      "Living with complex needs can bring extra challenges for individuals and families, especially when support covers physical health, daily living, communication and emotional wellbeing.",
-      "Complex support needs more than a standard approach. It needs careful understanding, individual planning, the right staff skills and close work with the professionals involved.",
-      "Our focus is the person behind the support needs: their preferences, strengths, identity and right to a fulfilling life.",
+      "At Helpers Avenue, we understand that every individual is different. We take the time to understand each person’s circumstances, preferences and support requirements, providing tailored support that promotes dignity, comfort, independence and quality of life.",
+      "Our approach focuses on the whole person, ensuring that complex support needs do not prevent individuals from making choices, enjoying meaningful experiences and living life their way.",
     ],
     blocks: [
+      {
+        kind: "illustrated",
+        id: "what-support-may-include",
+        nav: "What support may include",
+        title: "Our complex care support *may include:*",
+        bullets: [
+          "Support with complex physical needs.",
+          "Mobility and daily living assistance.",
+          "Support for individuals who use specialist equipment.",
+          "Personalised care and support routines.",
+          "Support for individuals with neurological conditions.",
+          "Collaboration with families and relevant professionals.",
+          "Individual support planning and regular reviews.",
+        ],
+        note: "Complex needs deserve thoughtful support, skilled professionals and a plan built around the individual.",
+        image: "tea-close",
+        alt: "A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her",
+        link: { label: "Discuss Your Complex Care Needs", href: "#contact" },
+      },
       {
         kind: "prose",
         id: "understanding-complex-needs",
@@ -420,8 +439,8 @@ export const services: Service[] = [
     relatedBlurb:
       "Personalised approaches that recognise each person’s communication style, preferences, strengths and aspirations.",
     hero: {
-      image: "dad-laugh",
-      alt: "A young man with Down’s syndrome laughing with his father",
+      image: "hero-painting",
+      alt: "A young woman painting a landscape on an easel with her support worker encouraging her",
       h1: "Learning Disability & Autism Support Built Around the Individual",
       tagline: ["Celebrating individuality.", "Building confidence.", "Supporting independence."],
       lead:
@@ -549,8 +568,8 @@ export const services: Service[] = [
     relatedBlurb:
       "Planned support for a set time, so the person enjoys a change of routine while families and usual supporters recharge.",
     hero: {
-      image: "swing",
-      alt: "A young man on a swing in the park, arms raised in delight",
+      image: "hero-wheelchair",
+      alt: "A man in a wheelchair enjoying a day at the park with a basketball and his support worker",
       h1: "Thoughtfully Planned Respite & Short Breaks",
       tagline: ["Time to recharge.", "Opportunities to enjoy.", "Support you can trust."],
       lead:
@@ -794,12 +813,3 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-/** Home-page slider images (the original uses a different photo per service on the home page). */
-export const homeSlides: { slug: ServiceSlug; image: string; alt: string }[] = [
-  { slug: "specialist-supported-living", image: "supported-living", alt: "A young man in a wheelchair drying dishes in his kitchen while a housemate washes up" },
-  { slug: "specialist-complex-care", image: "tea-close", alt: "A support worker bringing tea on a tray to a smiling woman on her sofa, her wheelchair nearby" },
-  { slug: "learning-disability-autism-support", image: "learning-disability-autism", alt: "A young woman with Down’s syndrome working with a coach at the gym" },
-  { slug: "respite-short-breaks", image: "respite", alt: "A man in a wheelchair waving on a boardwalk at sunset, with a friend beside him" },
-  { slug: "specialist-cleaning", image: "cleaning", alt: "A cleaner in blue overalls at work in a bright kitchen" },
-];

@@ -1,153 +1,137 @@
 import Image from "next/image";
 import Link from "next/link";
+import { aboutPhotos, commitment, differences, philosophy, purpose, values, whoWeAre } from "@/content/about";
 import { site } from "@/content/site";
 import { Icon } from "@/components/Icon";
+import { Rich } from "@/components/Rich";
 import { Reveal } from "@/components/client";
-import { ContactSection, PageHero } from "@/components/sections";
-import { CheckItem, Eyebrow, SectionHeader } from "@/components/ui";
+import { ContactSection, PageHero, SplitImage } from "@/components/sections";
+import { Eyebrow, SectionHeader } from "@/components/ui";
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
-import { img, pad } from "@/lib/utils";
+import { cn, img, pad } from "@/lib/utils";
 
 export const metadata = pageMeta({
   title: "About & Standards",
   description:
     "Helpers Avenue is a specialist supported living, complex care and support services provider in Norfolk. Who we are, what we believe and the standards we hold ourselves to.",
   path: "/about/",
-  image: img("embrace"),
+  image: img(aboutPhotos.hero.image),
 });
 
 export default function About() {
   return (
     <>
       <PageHero
-        image="embrace"
-        alt="A young man with Down’s syndrome and his father sharing a happy moment"
+        image={aboutPhotos.hero.image}
+        alt={aboutPhotos.hero.alt}
         h1="About Helpers Avenue"
-        tagline="People. Communities. *Brighter futures.*"
+        tagline="Empowering independence. *Enriching lives.*"
         lead="At Helpers Avenue, we believe everyone deserves the opportunity to live with dignity, purpose and a sense of belonging."
         cta="Discuss your support needs"
         crumb="About & Standards"
       />
 
+      {/* Who we are */}
       <section className="py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
             <Eyebrow>Who we are</Eyebrow>
-            <p className="mt-5 text-3xl font-extrabold leading-tight tracking-tight">
-              A specialist supported living, specialist complex care and support services provider dedicated to empowering individuals to live{" "}
-              <em className="accent text-brand-600">meaningful, independent and fulfilling lives.</em>
-            </p>
+            <h2 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">
+              <Rich text={whoWeAre.title} />
+            </h2>
+            <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-[2rem] shadow-soft">
+              <Image src={img(aboutPhotos.team.image)} alt={aboutPhotos.team.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            </div>
           </div>
-          <div className="prose-body grid gap-5 lg:col-span-6 lg:col-start-7">
-            <p>
-              We believe that everyone deserves to be recognised as an individual, with their own identity, abilities, preferences, aspirations and ambitions, and that everyone deserves the opportunity to live a meaningful life with dignity, choice and confidence.
-            </p>
-            <p>
-              Our approach goes beyond providing practical assistance. We focus on understanding what matters to each person and developing personalised support arrangements that promote choice, dignity, wellbeing, independence and quality of life.
-            </p>
-            <p>
-              We recognise that specialist support can involve complex decisions for individuals and their families. Our aim is to make the process clearer, more personal and more reassuring by listening carefully, understanding individual circumstances and working collaboratively to explore appropriate support solutions.
-            </p>
-            <p className="font-serif text-2xl italic text-ink-900">At Helpers Avenue, the person comes first.</p>
-          </div>
-        </div>
-        <div className="container-x mt-16 grid grid-cols-3 gap-3 md:gap-5">
-          {[
-            ["garden", "A woman in a wheelchair watering plants in her garden", "aspect-[3/4]"],
-            ["dad-laugh", "A young man with Down’s syndrome laughing with his father", "aspect-[3/4] md:mt-12"],
-            ["swing", "A young man on a swing in the park, arms raised in delight", "aspect-[3/4]"],
-          ].map(([src, alt, cls]) => (
-            <Reveal key={src} className={`relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem] ${cls}`}>
-              <Image src={img(src)} alt={alt} fill sizes="33vw" className="object-cover" />
-            </Reveal>
-          ))}
-        </div>
-        <div className="container-x mt-20 grid gap-10 lg:grid-cols-2">
-          <h2 className="h-section">
-            Because every individual deserves <em className="accent text-brand-600">more than a standard approach.</em>
-          </h2>
-          <div className="prose-body grid gap-4">
-            <p>No two people are the same, and their support should never be treated as though they are. We are committed to promoting independence and wellbeing through thoughtful, person-centred support planning.</p>
-            <p>Our approach is grounded in respect, collaboration and the belief that meaningful support should make a positive difference to everyday life.</p>
-            <p className="font-bold text-ink-900">We focus on the whole person:</p>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {["Their strengths and needs", "Their interests and routines", "Their relationships", "Their hopes for the future"].map((t) => (
-                <CheckItem key={t}>{t}</CheckItem>
-              ))}
-            </ul>
+          <div className="prose-body grid gap-5 lg:col-span-6">
+            {whoWeAre.paras.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+            <p className="font-serif text-2xl italic text-brand-600">{whoWeAre.closing}</p>
           </div>
         </div>
       </section>
 
+      {/* Our purpose */}
+      <section className="bg-mint-50 py-20 md:py-24">
+        <div className="container-x">
+          <SectionHeader eyebrow="Our purpose" title={purpose.title} lead={purpose.text} align="center" />
+        </div>
+      </section>
+
+      {/* Our philosophy */}
+      <SplitImage image={aboutPhotos.philosophy.image} alt={aboutPhotos.philosophy.alt}>
+        <Eyebrow>Our philosophy</Eyebrow>
+        <h2 className="h-section mt-4">
+          Choice. Independence. <em className="accent text-brand-600">Quality of Life.</em>
+        </h2>
+        <ul className="mt-8 grid gap-7">
+          {philosophy.map((x) => (
+            <li key={x.title} className="flex gap-5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                <Icon name={x.icon} />
+              </span>
+              <div>
+                <h3 className="text-xl font-bold">{x.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-ink-600">{x.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </SplitImage>
+
+      {/* Our values: the photo is the sixth tile, so the grid has no gap */}
       <section className="bg-mint-50 py-20 md:py-28">
         <div className="container-x">
-          <SectionHeader
-            eyebrow="What we believe"
-            title="Support that respects *the whole person.*"
-            lead="We are a specialist supported living, complex care and support services provider with a strong focus on individualised, person-centred support. Our purpose is to help individuals enjoy meaningful lives through support that respects their identity, values their abilities and promotes choice and independence."
-          />
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              ["user", "People come first", "We value individuality and recognise that every person has different needs, strengths, preferences and ambitions."],
-              ["sprout", "Independence matters", "We believe support should encourage meaningful choice and promote independence wherever possible."],
-              ["shield", "Dignity is essential", "Respect, privacy and personal rights should underpin every interaction."],
-              ["users", "Community is important", "We recognise the value of relationships, social connections, inclusion and a sense of belonging."],
-              ["sun", "Quality of life is our focus", "We believe everyday enjoyment, personal aspirations and wellbeing are essential parts of meaningful support."],
-            ].map(([i, t, d], n) => (
-              <Reveal as="li" key={t} delay={n * 70} className="card p-6">
+          <SectionHeader eyebrow="Our values" title="What guides us, *every day.*" />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((v, n) => (
+              <Reveal as="li" key={v.title} delay={n * 70} className="card p-7">
                 <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
-                  <Icon name={i} />
+                  <Icon name={v.icon} />
                 </span>
-                <h3 className="h-card mt-5">{t}</h3>
-                <p className="mt-2 text-[0.95rem] text-ink-600">{d}</p>
+                <h3 className="mt-5 text-xl font-bold">{v.title}</h3>
+                <p className="mt-2 text-ink-600">{v.text}</p>
               </Reveal>
             ))}
+            <Reveal as="li" delay={350} className="relative min-h-60 overflow-hidden rounded-3xl">
+              <Image src={img(aboutPhotos.values.image)} alt={aboutPhotos.values.alt} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+            </Reveal>
           </ul>
         </div>
       </section>
 
+      {/* What makes us different */}
       <section className="py-20 md:py-28">
         <div className="container-x">
-          <SectionHeader eyebrow="What makes us different" title="More than *a standard approach.*" />
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-[2rem] bg-ink-900/[0.08] md:grid-cols-2">
-            {[
-              ["Specialist support, individually designed", "We do not believe in a one-size-fits-all approach. Every individual has a different combination of needs, strengths, preferences and goals. Our approach starts with understanding those differences and exploring how support can be planned around them."],
-              ["Beyond everyday tasks", "Support should contribute to an individual’s confidence, participation, wellbeing and sense of purpose. We want to help individuals enjoy meaningful routines and opportunities rather than simply complete a checklist of activities."],
-              ["Understanding complex needs", "Where individuals have complex or multiple support requirements, we recognise the importance of structured planning, appropriate skills, collaborative working and ongoing review."],
-              ["Families matter", "We understand how important reassurance and communication can be for families and representatives. Where appropriate and with the individual’s consent, we aim to involve those who know the person best."],
-              ["Independence with appropriate support", "We believe independence is not necessarily about doing everything alone. It is about having meaningful choice and the right level of support to live life on one’s own terms."],
-            ].map(([t, d], i) => (
-              <li key={t} className={`flex gap-6 bg-white p-8 ${i === 4 ? "md:col-span-2" : ""}`}>
+          <SectionHeader eyebrow="Why Helpers Avenue" title="What makes Helpers Avenue *different.*" />
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-[2rem] border border-ink-900/[0.08] bg-ink-900/[0.08] md:grid-cols-2">
+            {differences.map((d, i) => (
+              <li key={d.title} className={cn("flex gap-6 bg-white p-8", i === 4 && "md:col-span-2")}>
                 <span className="font-serif text-4xl italic text-brand-600">{pad(i + 1)}</span>
                 <div>
-                  <h3 className="text-xl font-bold">{t}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-600">{d}</p>
+                  <h3 className="text-xl font-bold">{d.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-600">{d.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <div className="mt-16 grid gap-10 overflow-hidden rounded-[2rem] bg-ink-900 p-8 text-white md:p-12 lg:grid-cols-2">
-            <div>
-              <Eyebrow light>Our approach</Eyebrow>
-              <h2 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight">
-                Thoughtful planning, <em className="accent text-gold-300">honest communication.</em>
+          {/* Our commitment */}
+          <div className="mt-16 grid overflow-hidden rounded-[2rem] bg-ink-900 text-white lg:grid-cols-2">
+            <div className="p-8 md:p-12">
+              <Eyebrow light>Our commitment</Eyebrow>
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
+                <Rich text={commitment.title} accentClass="text-gold-300" />
               </h2>
-              <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-white/50">Our values</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {["Choice", "Independence", "Dignity", "Respect", "Inclusion", "Quality of life"].map((v) => (
-                  <li key={v} className="chip bg-white/10 px-4 py-2 text-sm text-white ring-1 ring-white/15">
-                    {v}
-                  </li>
+              <div className="mt-6 grid gap-4 text-lg leading-relaxed text-white/80">
+                {commitment.paras.map((t) => (
+                  <p key={t}>{t}</p>
                 ))}
-              </ul>
+              </div>
             </div>
-            <div className="grid gap-4 text-lg leading-relaxed text-white/80">
-              <p>
-                We deliver personalised, person-centred support designed around each individual’s needs, abilities, preferences and aspirations, and we aim to work alongside individuals and, where appropriate, their families and professional networks to understand needs, explore appropriate support and promote positive outcomes.
-              </p>
-              <p>We recognise that suitable support arrangements require thoughtful planning, honest communication, appropriate resources and ongoing review.</p>
-              <p>Our ambition is to build a specialist service recognised for professionalism, respect, responsiveness and genuine commitment to individuals.</p>
+            <div className="relative aspect-[4/3] lg:aspect-auto">
+              <Image src={img(aboutPhotos.commitment.image)} alt={aboutPhotos.commitment.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
           </div>
         </div>

@@ -12,51 +12,58 @@ import { CtaLink, CqcBadge, PhoneLink, SectionHeader, Breadcrumb } from "./ui";
 import { EnquiryForm, type EnquiryPreset } from "./EnquiryForm";
 
 /* ---------------------------------------------------------------- Page hero */
+/**
+ * Same look as the home page hero: on large screens the photo fills the right and fades into the
+ * words on the left, so text never covers anyone's face. On phones the photo sits on top.
+ */
 export function PageHero({
   image,
   alt,
+  focus = "60% 30%",
   h1,
   tagline,
   lead,
   cta,
   crumb,
   cqc = true,
-  aside,
   ctaHref = "#contact",
 }: {
   image: string;
   alt: string;
+  /** CSS object-position: which part of the photo to keep in view. */
+  focus?: string;
   h1: string;
   tagline: string;
   lead: string;
   cta: string;
   crumb: string;
   cqc?: boolean;
-  aside?: React.ReactNode;
   ctaHref?: string;
 }) {
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-ink-950 text-white">
-      <Image src={img(image)} alt={alt} fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(18_15_43/0.55)_0%,rgb(18_15_43/0.9)_55%)] md:bg-[linear-gradient(100deg,rgb(18_15_43/0.94)_0%,rgb(18_15_43/0.82)_42%,rgb(18_15_43/0.35)_100%)]" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink-950/70 to-transparent" />
-      <div className="container-x grid min-h-[34rem] items-center gap-12 py-16 md:py-24 xl:min-h-[44rem] xl:pt-52 lg:grid-cols-[1.25fr_1fr]">
-        <div className="max-w-2xl animate-fade-up">
+      <div className="relative -z-10 aspect-[4/3] w-full overflow-hidden sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[68%] xl:top-[7.25rem]">
+        <Image src={img(image)} alt={alt} fill preload sizes="(min-width: 1024px) 90vw, 135vw" className="animate-hero-settle object-cover lg:[clip-path:inset(0_0_0_3px)]" style={{ objectPosition: focus }} />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink-950 to-transparent lg:hidden" />
+        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(18_15_43)_0%,rgb(18_15_43/0.8)_16%,rgb(18_15_43/0.25)_32%,transparent_45%)] lg:block" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-ink-950/70 to-transparent lg:block" />
+      </div>
+      <div className="container-x flex items-center pb-14 pt-6 lg:min-h-[38rem] lg:py-16 xl:min-h-[46rem] xl:pt-44">
+        <div className="max-w-[36rem] animate-fade-up lg:max-w-[min(32rem,38vw)]">
           <Breadcrumb items={[{ label: crumb }]} />
-          <h1 id="page-title" className="h-display mt-6">
+          <h1 id="page-title" className="mt-5 text-[clamp(2.1rem,3.3vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.02em]">
             {h1}
           </h1>
-          <p className="mt-5 text-2xl font-semibold text-white/90 md:text-[1.7rem]">
+          <p className="mt-4 text-xl font-semibold text-white/90 md:text-2xl">
             <Rich text={tagline} accentClass="text-gold-300" />
           </p>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{lead}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/85">{lead}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <CtaLink href={ctaHref}>{cta}</CtaLink>
             <PhoneLink light />
           </div>
-          {cqc && <CqcBadge light className="mt-6" />}
+          {cqc && <CqcBadge light className="mt-5" />}
         </div>
-        {aside && <div className="hidden justify-self-end lg:block">{aside}</div>}
       </div>
     </section>
   );
@@ -277,8 +284,8 @@ export function SplitImage({
     <section className={cn("py-20 md:py-24", tone === "sand" && "bg-sand-50", tone === "mint" && "bg-mint-50")}>
       <div className={cn("container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20", reverse && "lg:[&>*:first-child]:order-2")}>
         <Reveal className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
-            <Image src={img(image)} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift">
+            <Image src={img(image)} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.04]" />
             {illustration && (
               <span className="chip absolute left-4 top-4 bg-white/90 text-ink-700 backdrop-blur">
                 <Icon name="image" className="size-3.5" /> Illustration

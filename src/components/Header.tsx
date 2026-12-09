@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { aboutNav, primaryNav, serviceNav, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
@@ -23,6 +23,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const [search, setSearch] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const servicesMenuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -52,8 +53,10 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
         setPanel(false);
       }
     };
-    const onClick = (e: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) setServices(false);
+    const onClick = (e: globalThis.MouseEvent) => {
+      // The dropdown sits outside the button's <li>, so check both: closing on mousedown would swallow the link's click.
+      const inside = [servicesRef, servicesMenuRef].some((r) => r.current?.contains(e.target as Node));
+      if (!inside) setServices(false);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -67,6 +70,14 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
     document.documentElement.style.overflow = panel ? "hidden" : "";
   }, [panel]);
 
+  /** Close the menus after any link in them is used, including links to the page you are already on. */
+  const closeOnLink = (e: MouseEvent<HTMLElement>) => {
+    if (!(e.target as Element).closest("a")) return;
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setServices(false);
+    setPanel(false);
+  };
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href);
   const servicesActive = serviceNav.some((s) => pathname === s.href);
   const navLinks = [{ label: "Home", href: "/" }, ...primaryNav.map((l) => ({ ...l, label: l.label.replace(/\b\w/g, (c) => c.toUpperCase()) })), { label: "About & Standards", href: "/about/" }, { label: "Contact", href: "/contact/" }];
@@ -79,7 +90,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   return (
     <>
       {/* ---------------- Desktop ---------------- */}
-      <header id="top" className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden xl:block">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 hidden xl:block">
         {/* Contact strip */}
         <div
           className={cn(
@@ -151,7 +162,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
                   className={linkCls(servicesActive)}
                   aria-expanded={services}
                   aria-controls="menu-services"
-                  onClick={() => setServices((v) => !v)}
+                  // Hovering already opens it, so a mouse click keeps it open. The keyboard (detail 0) toggles it.
+                  onClick={(e) => setServices((v) => e.detail > 0 || !v)}
                 >
                   Our Services
                   <Icon name="chevron" className={cn("size-4 transition-transform", services && "rotate-180")} />
@@ -189,6 +201,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
           {/* Services mega menu */}
           <div
             id="menu-services"
+            ref={servicesMenuRef}
+            onClick={closeOnLink}
             hidden={!services}
             className="pointer-events-auto absolute left-1/2 top-full w-[46rem] -translate-x-1/2 pt-3"
             onMouseEnter={() => {
@@ -266,6 +280,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
         <div className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" onClick={() => setPanel(false)} aria-hidden />
         <div
           id="side-panel"
+          onClick={closeOnLink}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"

@@ -16,8 +16,6 @@ export default function Privacy() {
       crumb="Privacy notice"
       intro="How Helpers Avenue looks after the information you share through this website and when you get in touch."
       updated="4 November 2026"
-      image="lake"
-      alt=""
       sections={[
         {
           id: "who-we-are",

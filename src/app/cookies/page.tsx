@@ -12,8 +12,6 @@ export default function Cookies() {
       crumb="Cookie notice"
       intro="How the Helpers Avenue website handles cookies. We do not use cookies or trackers, so you will not see a cookie banner on this site."
       updated="4 November 2026"
-      image="swing"
-      alt=""
       sections={[
         { id: "no-cookies", title: "This website does not use cookies", body: <p>That is why you don’t see a cookie banner.</p> },
         {

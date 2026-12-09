@@ -14,7 +14,7 @@ export const metadata = pageMeta({
   description:
     "Helpers Avenue is rated Good by the CQC in all five areas. What our registration covers, how we keep people safe and how to raise a concern.",
   path: "/quality-and-safety/",
-  image: img("garden"),
+  image: img("hero-tablet"),
 });
 
 const fiveQuestions = [
@@ -29,8 +29,8 @@ export default function Quality() {
   return (
     <>
       <PageHero
-        image="garden"
-        alt="A woman in a wheelchair watering plants in her garden"
+        image="hero-tablet"
+        alt="A young woman wearing pink headphones smiling at a tablet on the sofa with her support worker"
         h1="Quality & Safety"
         tagline="Safe, honest support *you can check for yourself.*"
         lead="Our CQC rating, what we are registered to do, how we keep people safe and how to raise a concern, all in one place."

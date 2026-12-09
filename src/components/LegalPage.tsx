@@ -1,7 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
-import { img } from "@/lib/utils";
 import { Icon } from "./Icon";
 import { Rich } from "./Rich";
 import { OnThisPage } from "./client";
@@ -14,26 +12,20 @@ export function LegalPage({
   crumb,
   intro,
   updated,
-  image,
-  alt,
   sections,
 }: {
   title: string;
   crumb: string;
   intro: string;
   updated: string;
-  image: string;
-  alt: string;
   sections: LegalSection[];
 }) {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-ink-950 text-white">
-        <Image src={img(image)} alt={alt} fill priority sizes="100vw" className="-z-20 object-cover opacity-40" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
-        <div className="container-x py-16 md:py-20 xl:pt-52">
+        <div className="container-x py-16 md:py-20 xl:pt-44">
           <Breadcrumb items={[{ label: crumb }]} />
-          <h1 className="h-display mt-6 max-w-3xl">
+          <h1 className="mt-5 max-w-3xl text-[clamp(2.1rem,3.3vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.02em]">
             <Rich text={title} accentClass="text-gold-300" />
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-white/80">{intro}</p>

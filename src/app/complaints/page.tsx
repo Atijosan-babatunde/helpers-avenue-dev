@@ -15,8 +15,6 @@ export default function Complaints() {
       crumb="Compliments and complaints"
       intro="How to raise a concern, make a complaint or share a compliment, and how we respond. If something isn’t right, we want to know, so we can put it right and learn from it."
       updated="29 October 2026"
-      image="reading-together"
-      alt=""
       sections={[
         {
           id: "who-can-raise",

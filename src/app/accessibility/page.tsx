@@ -15,8 +15,6 @@ export default function Accessibility() {
       crumb="Accessibility"
       intro="How we make the Helpers Avenue website easy to use for everyone, and how to tell us if something doesn’t work for you."
       updated="29 October 2026"
-      image="sink"
-      alt="A woman in a wheelchair at the sink in her own kitchen"
       sections={[
         {
           id: "what-you-can-do",
