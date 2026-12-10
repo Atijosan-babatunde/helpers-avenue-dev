@@ -12,14 +12,14 @@ export const metadata = pageMeta({
   description:
     "Exploring privately funded supported living, complex support or respite in Norfolk? Personalised conversations, clear options and costs explained before anything is agreed.",
   path: "/private-support/",
-  image: img("family"),
+  image: img("family-hug"),
 });
 
 export default function PrivateSupport() {
   return (
     <>
       <PageHero
-        image="family"
+        image="family-hug"
         alt="Two parents with their arms around their adult son, all three smiling"
         h1="Private Specialist Support in Norfolk"
         tagline="Exploring private specialist support? *Start here.*"

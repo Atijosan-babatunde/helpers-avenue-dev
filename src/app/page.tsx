@@ -362,7 +362,7 @@ export default function Home() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative order-last lg:order-first">
             <div className="relative aspect-[4/3.4] overflow-hidden rounded-[2rem] shadow-lift">
-              <Image src={img("family")} alt="Two parents with their arms around their adult son, all three smiling" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={img("family-hug")} alt="Two parents with their arms around their adult son, all three smiling" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-4 max-w-[16rem] rounded-3xl bg-white p-5 shadow-lift md:-right-8">
               <p className="font-serif text-lg italic leading-snug text-ink-900">“You do not need every detail before that first conversation.”</p>

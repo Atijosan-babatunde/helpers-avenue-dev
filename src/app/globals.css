@@ -4,7 +4,7 @@
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
 
-  /* Palette: deep indigo (trust), coral (warmth, calls to action), lavender mist (calm) */
+  /* Palette: deep indigo (trust), warm gold (warmth, calls to action; sits opposite the purple), lavender mist (calm) */
   --color-brand-50: #f0effd;
   --color-brand-100: #e1defb;
   --color-brand-200: #c5bff6;
@@ -23,12 +23,12 @@
   --color-ink-600: #5c5781;
   --color-ink-500: #7a7699;
 
-  --color-gold-100: #ffe9e2;
-  --color-gold-200: #ffd0c2;
-  --color-gold-300: #ffae97;
-  --color-gold-400: #ff8a6b;
-  --color-gold-500: #f26b4a;
-  --color-gold-600: #c64e31;
+  --color-gold-100: #fff6dc;
+  --color-gold-200: #ffe7a8;
+  --color-gold-300: #ffd56e;
+  --color-gold-400: #f8bd3c;
+  --color-gold-500: #e3a019;
+  --color-gold-600: #94600a;
 
   --color-mint-50: #f6f5fc;
   --color-mint-100: #eeecf9;
@@ -104,7 +104,7 @@
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-bold transition duration-200 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
   }
-  .btn-gold { @apply bg-gold-400 text-ink-950 shadow-[0_8px_24px_-10px_rgb(242_107_74/0.7)] hover:-translate-y-0.5 hover:bg-gold-300; }
+  .btn-gold { @apply bg-gold-400 text-ink-950 shadow-[0_8px_24px_-10px_rgb(227_160_25/0.6)] hover:-translate-y-0.5 hover:bg-gold-300; }
   .btn-blue { @apply bg-brand-600 text-white hover:-translate-y-0.5 hover:bg-brand-700; }
   .btn-ghost-light { @apply border border-white/25 bg-white/5 text-white backdrop-blur hover:bg-white/15; }
   .btn-ghost { @apply border border-ink-900/15 bg-white text-ink-900 hover:border-ink-900/35 hover:bg-mint-50; }
