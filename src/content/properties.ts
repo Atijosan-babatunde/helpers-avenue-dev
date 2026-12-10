@@ -5,6 +5,8 @@ export type Property = {
   facts: string[];
   /** Add photo file names (in /public/images) when confirmed. Empty shows "Photos to follow". */
   photos: string[];
+  /** Stand-in picture shown, labelled "Illustrative image", until real photos are added. */
+  illustrative?: string;
   status: "Enquiries welcome" | "Under discussion" | "Not currently available";
   features: string[];
   /** ISO date of the last confirmed update, shown on the card. */
@@ -23,6 +25,7 @@ export const properties: Property[] = [
     title: "Two-bedroom bungalow",
     facts: ["2 bedrooms", "Bungalow", "Watton, Norfolk"],
     photos: [],
+    illustrative: "home-watton",
     status: "Enquiries welcome",
     features: [],
     placeholder: "illustration-lounge",
@@ -33,6 +36,7 @@ export const properties: Property[] = [
     title: "Five-bedroom property",
     facts: ["5 bedrooms", "Norwich, Norfolk"],
     photos: [],
+    illustrative: "home-norwich",
     status: "Enquiries welcome",
     features: [],
     placeholder: "illustration-bedroom",

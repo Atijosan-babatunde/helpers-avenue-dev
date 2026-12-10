@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { aboutPhotos, commitment, differences, philosophy, purpose, values, whoWeAre } from "@/content/about";
+import { aboutPhotos, commitment, differences, leadership, philosophy, purpose, values, whoWeAre } from "@/content/about";
 import { site } from "@/content/site";
 import { Icon } from "@/components/Icon";
 import { Rich } from "@/components/Rich";
@@ -133,6 +133,57 @@ export default function About() {
             <div className="relative aspect-[4/3] lg:aspect-auto">
               <Image src={img(aboutPhotos.commitment.image)} alt={aboutPhotos.commitment.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our leadership */}
+      <section id="leadership" className="scroll-mt-28 bg-mint-50 py-20 md:py-28">
+        <div className="container-x">
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-14">
+            <SectionHeader eyebrow="Our leadership" title={leadership.title} align="left" />
+            <div className="grid gap-4 text-lg leading-relaxed text-ink-600">
+              {leadership.paras.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
+            {leadership.people.map((p) => (
+              <Reveal key={p.name} className="card group flex flex-col overflow-hidden">
+                <figure className="flex flex-1 flex-col">
+                <div className="relative aspect-[4/3.4] overflow-hidden lg:aspect-auto lg:min-h-[24rem] lg:flex-1">
+                  <Image src={img(p.image)} alt={p.alt} fill sizes="(min-width:1024px) 26rem, 100vw" className="object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+                </div>
+                <figcaption className="border-t-4 border-brand-600 p-6">
+                  <p className="text-2xl font-bold">{p.name}</p>
+                  <p className="mt-1 font-serif text-lg italic text-brand-600">{p.role}</p>
+                </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+
+            <Reveal delay={120} className="flex flex-col gap-6">
+              <div className="card flex-1 p-8 md:p-10">
+                <h3 className="text-2xl font-bold">Our leadership commitment</h3>
+                <p className="mt-2 text-ink-600">We are committed to:</p>
+                <ul className="mt-6 grid gap-4">
+                  {leadership.commitments.map((c) => (
+                    <li key={c} className="flex gap-3">
+                      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-brand-600/10 text-brand-600">
+                        <Icon name="check" className="size-4" strokeWidth={2.4} />
+                      </span>
+                      <span className="leading-relaxed text-ink-700">{c}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-[2rem] bg-brand-600 p-8 text-white md:p-10">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/70">Looking ahead</p>
+                <p className="mt-3 text-xl leading-relaxed md:text-2xl">{leadership.lookingAhead}</p>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

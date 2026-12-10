@@ -10,15 +10,16 @@ export const metadata = pageMeta({
   title: "Contact Helpers Avenue | Norwich, Norfolk",
   description: `Call ${site.phone.display}, email ${site.email} or send a confidential enquiry. Based at 33 Earlham West Centre, Norwich, supporting Norwich, Watton and Norfolk.`,
   path: "/contact/",
-  image: img("first-conversation"),
+  image: img("contact-chat"),
 });
 
 export default function Contact() {
   return (
     <>
       <PageHero
-        image="first-conversation"
-        alt="A smiling woman talking with someone across a table in a bright café"
+        image="contact-chat"
+        focus="30% 30%"
+        alt="A smiling man chatting with a Helpers Avenue team member across a table in a bright room"
         h1="Contact Helpers Avenue"
         tagline="Let’s talk about *what matters to you.*"
         lead="Whether you are seeking specialist support for yourself, exploring options for a family member or making a professional enquiry, we welcome the opportunity to understand your requirements."
@@ -161,8 +162,8 @@ function AreaMap() {
       <circle cx="392" cy="112" r="9" fill="#5140c4" stroke="white" strokeWidth="3" />
       <text x="392" y="80" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1c1840">Norwich</text>
       <text x="392" y="150" textAnchor="middle" fontSize="11" fontWeight="600" fill="#5c5781">Our office · NR5 8AD</text>
-      <circle cx="210" cy="168" r="26" fill="#ff8a6b" opacity="0.2" />
-      <circle cx="210" cy="168" r="8" fill="#f26b4a" stroke="white" strokeWidth="3" />
+      <circle cx="210" cy="168" r="26" fill="#f8bd3c" opacity="0.2" />
+      <circle cx="210" cy="168" r="8" fill="#e3a019" stroke="white" strokeWidth="3" />
       <text x="210" y="205" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1c1840">Watton</text>
     </svg>
   );

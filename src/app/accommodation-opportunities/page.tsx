@@ -13,14 +13,14 @@ export const metadata = pageMeta({
   description:
     "Accommodation and bespoke placement opportunities in Norwich and Watton for suitable supported living arrangements. Housing, tenancy rights and support discussed separately.",
   path: "/accommodation-opportunities/",
-  image: img("tea-close"),
+  image: img("kitchen-tray"),
 });
 
 export default function Accommodation() {
   return (
     <>
       <PageHero
-        image="tea-close"
+        image="kitchen-tray"
         alt="A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her"
         h1="Accommodation & Bespoke Placement Opportunities in Norfolk"
         tagline="The right home, *explored around the person.*"

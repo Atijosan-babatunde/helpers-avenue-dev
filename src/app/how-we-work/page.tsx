@@ -71,7 +71,7 @@ export default function HowWeWork() {
         ]}
       />
 
-      <SplitImage image="tea-close" alt="A man bringing tea on a tray to a woman on her sofa, her wheelchair beside her" reverse>
+      <SplitImage image="kitchen-tray" alt="A man bringing tea on a tray to a woman on her sofa, her wheelchair beside her" reverse>
         <h2 className="h-section">
           <Rich text="What we look at *before we propose support.*" />
         </h2>

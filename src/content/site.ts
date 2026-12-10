@@ -75,6 +75,7 @@ export const serviceNav: (NavLink & { icon: string })[] = [
 
 export const aboutNav: NavLink[] = [
   { label: "About & Standards", href: "/about/", description: "Who we are and what we believe." },
+  { label: "Our leadership", href: "/about/#leadership", description: "The people guiding our vision." },
   { label: "Quality & safety", href: "/quality-and-safety/", description: "Our CQC rating, registration and safeguarding." },
   { label: "How we work", href: "/how-we-work/", description: "Six clear steps from first contact." },
 ];

@@ -55,3 +55,28 @@ export const commitment = {
     "We aim to provide thoughtful, person-centred support that responds to changing needs while keeping each individual’s wishes, dignity and quality of life at the heart of every decision.",
   ],
 };
+
+export const leadership = {
+  title: "The people guiding our vision *and commitment to specialist support.*",
+  paras: [
+    "At Helpers Avenue, our leadership is guided by a commitment to dignity, independence, inclusion and quality of life. We believe that delivering meaningful support starts with strong leadership, clear values and a genuine understanding of the people and families we serve.",
+    "Our leadership brings direction, purpose and a commitment to ensuring that the individual remains at the centre of everything we do.",
+  ],
+  people: [
+    {
+      name: "Abimbola Akinsiku",
+      role: "Director, Helpers Avenue",
+      image: "director-abimbola",
+      alt: "Abimbola Akinsiku, Director of Helpers Avenue, smiling in a blue jacket",
+    },
+  ],
+  commitments: [
+    "Keeping people and their individual needs at the heart of our decisions.",
+    "Promoting high standards of specialist support and service delivery.",
+    "Building meaningful relationships with families and professionals.",
+    "Encouraging a culture of dignity, respect, accountability and inclusion.",
+    "Supporting individuals to achieve greater independence and a better quality of life.",
+  ],
+  lookingAhead:
+    "At Helpers Avenue, leadership is about more than direction. It is about creating an environment where people feel heard, valued, respected and supported to live meaningful lives.",
+};
