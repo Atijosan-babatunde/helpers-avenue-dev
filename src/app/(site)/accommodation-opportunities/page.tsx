@@ -40,24 +40,20 @@ export default function Accommodation() {
             ))}
           </ul>
 
-          <figure className="mt-16 grid gap-8 rounded-[2rem] bg-sand-50 p-8 md:p-10 lg:grid-cols-[1fr_2fr] lg:items-center">
-            <figcaption>
-              <h3 className="text-2xl font-extrabold tracking-tight">How a home can feel</h3>
-              <p className="mt-3 text-ink-600">Calm, light rooms with space to relax, and room for a person’s own things and routines.</p>
-              <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-ink-500">
-                <Icon name="image" className="size-4" /> Illustrations only. These are not photos of our properties.
-              </p>
+          <figure className="mt-16 rounded-[2rem] bg-sand-50 p-6 md:p-10">
+            <figcaption className="max-w-2xl">
+              <h3 className="text-2xl font-extrabold tracking-tight">A look inside</h3>
+              <p className="mt-3 text-ink-600">Calm, light rooms with space to relax, room for a person’s own things and routines, and an accessible bathroom.</p>
             </figcaption>
-            <ul className="grid gap-4 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
-                ["illustration-lounge", "Illustration: a bright living room with a sofa, an armchair and doors open to a garden"],
-                ["illustration-bedroom", "Illustration: a calm bedroom with an en-suite shower room and doors to a garden"],
-              ].map(([src, alt]) => (
-                <li key={src} className="relative aspect-square overflow-hidden rounded-3xl shadow-soft">
-                  <Image src={img(src)} alt={alt} fill sizes="(min-width:1024px) 30vw, 50vw" className="object-cover" />
-                  <span className="chip absolute left-3 top-3 bg-white/90 text-ink-700">
-                    <Icon name="image" className="size-3.5" /> Illustration
-                  </span>
+                ["inside-bedroom", "Bedroom", "A bright single bedroom with a wardrobe, a chest of drawers and a turquoise armchair by the window", "15% 50%"],
+                ["inside-lounge", "Living area", "A living area with a grey sofa, wooden floor and glass doors out to the garden", "50% 60%"],
+                ["inside-bathroom", "Accessible bathroom", "An arched doorway into a bathroom with a walk-in bath, a shower and a basin", "50% 55%"],
+              ].map(([src, label, alt, pos]) => (
+                <li key={src} className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft">
+                  <Image src={img(src)} alt={alt} fill sizes="(min-width:640px) 30vw, 100vw" className="object-cover" style={{ objectPosition: pos }} />
+                  <span className="chip absolute bottom-3 left-3 bg-white/95 text-ink-900 shadow-sm">{label}</span>
                 </li>
               ))}
             </ul>

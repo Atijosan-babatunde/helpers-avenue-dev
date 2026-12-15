@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Pictures added to blog posts in the editor are served from Sanity.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
     unoptimized: isPreview,
   },
   ...(isPreview

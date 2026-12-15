@@ -77,7 +77,7 @@ export default function Privacy() {
             <>
               <p>Only the members of our team who deal with enquiries.</p>
               <p>
-                We use trusted providers to run the website and handle enquiries: website hosting (Vercel), email (Microsoft 365), message delivery (Resend) and enquiry records (HubSpot).
+                We use trusted providers to run the website and handle enquiries: website hosting (Vercel), email (Microsoft 365), message delivery (Brevo), enquiry records (HubSpot) and our blog (Sanity, which also stores and delivers the pictures in our blog posts).
                 They may only use your information on our instructions.
               </p>
               <p>Some of these companies may process information outside the UK. Where they do, we make sure the transfer is protected in the way UK data protection law requires.</p>

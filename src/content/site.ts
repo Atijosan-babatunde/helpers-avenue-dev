@@ -78,6 +78,7 @@ export const aboutNav: NavLink[] = [
   { label: "Our leadership", href: "/about/#leadership", description: "The people guiding our vision." },
   { label: "Quality & safety", href: "/quality-and-safety/", description: "Our CQC rating, registration and safeguarding." },
   { label: "How we work", href: "/how-we-work/", description: "Six clear steps from first contact." },
+  { label: "Blog", href: "/blog/", description: "News, guides and stories from our team." },
 ];
 
 export const primaryNav: NavLink[] = [
@@ -93,6 +94,7 @@ export const footerExplore: NavLink[] = [
   { label: "Accommodation", href: "/accommodation-opportunities/" },
   { label: "For families", href: "/private-support/" },
   { label: "For professionals", href: "/professional-referrals/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Questions", href: "/#faq" },
   { label: "Contact", href: "/contact/" },
 ];

@@ -3,10 +3,10 @@ import { z } from "zod";
 import { site } from "@/content/site";
 
 /**
- * Receives website enquiries, checks them, and emails them to the team with Resend.
+ * Receives website enquiries, checks them, and emails them to the team with Brevo.
  * Optionally also records them in HubSpot. Both providers are named in the Privacy Notice.
  *
- * Env: RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM, (optional) HUBSPOT_PRIVATE_APP_TOKEN
+ * Env: BREVO_API_KEY, ENQUIRY_TO, ENQUIRY_FROM_EMAIL, ENQUIRY_FROM_NAME, (optional) HUBSPOT_PRIVATE_APP_TOKEN
  */
 
 const str = (max = 200) => z.string().trim().max(max).optional().default("");
@@ -94,26 +94,27 @@ export async function POST(req: Request) {
     .join("")}</table><p style="font-family:sans-serif;color:#777;font-size:12px">Consent to contact given. Delete after 12 months if this does not lead to support (Privacy Notice).</p>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.BREVO_API_KEY;
   if (!key) {
-    console.warn("[enquiry] RESEND_API_KEY not set. Enquiry not emailed:\n" + text);
+    console.warn("[enquiry] BREVO_API_KEY not set. Enquiry NOT emailed (shown here only):\n" + text);
     return NextResponse.json({ ok: process.env.NODE_ENV !== "production" }, { status: process.env.NODE_ENV === "production" ? 500 : 200 });
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
+  // Brevo transactional email: https://developers.brevo.com/reference/sendtransacemail
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM ?? `${site.name} website <website@helpersavenue.co.uk>`,
-      to: [process.env.ENQUIRY_TO ?? site.email],
-      reply_to: d.email || undefined,
+      sender: { name: process.env.ENQUIRY_FROM_NAME || `${site.name} website`, email: process.env.ENQUIRY_FROM_EMAIL || site.email },
+      to: [{ email: process.env.ENQUIRY_TO || site.email, name: site.name }],
+      ...(d.email ? { replyTo: { email: d.email, name: d.name || d.email } } : {}),
       subject,
-      html,
-      text,
+      htmlContent: html,
+      textContent: text,
     }),
   });
   if (!res.ok) {
-    console.error("[enquiry] Resend error", res.status, await res.text());
+    console.error("[enquiry] Brevo error", res.status, await res.text());
     return NextResponse.json({ ok: false }, { status: 502 });
   }
 

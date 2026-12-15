@@ -11,7 +11,7 @@ export function PropertyCard({ p, compact }: { p: Property; compact?: boolean })
     <article className="card group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3] overflow-hidden">
         {hasPhotos ? (
-          <Image src={img(p.photos[0])} alt={`${p.title} in ${p.town}`} fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+          <Image src={img(p.photos[0])} alt={`The front of the ${p.title.toLowerCase()} in ${p.town}`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
         ) : p.illustrative ? (
           <>
             <Image src={img(p.illustrative)} alt={`Illustrative image of a ${p.title.toLowerCase()}, not the actual building`} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-bottom transition duration-700 group-hover:scale-105" />
@@ -81,7 +81,7 @@ export function PropertyCard({ p, compact }: { p: Property; compact?: boolean })
           <p className="mt-4 text-sm leading-relaxed text-ink-600">
             {p.features.length
               ? p.features.join(" · ")
-              : "Photographs, accessibility features, suitability and current availability will be added here once they are confirmed, with the date they were last updated."}
+              : "Accessibility features, suitability and current availability will be added here once they are confirmed, with the date they were last updated."}
           </p>
         )}
         {p.updated && (

@@ -7,12 +7,12 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4. All 17 page
 ```bash
 npm install
 npm run fetch-assets   # pulls the full-resolution photos + SVG logo from the current site into /public
-cp .env.example .env.local   # add RESEND_API_KEY etc.
-npm run dev            # http://localhost:3000
+cp .env.example .env.local   # add BREVO_API_KEY etc.
+pnpm dev               # http://localhost:3002
 npm run build && npm start
 ```
 
-Deploy: push to GitHub and import into Vercel (the Privacy Notice already names Vercel, Resend and HubSpot). Set the env vars from `.env.example`.
+Deploy: push to GitHub and import into Vercel (the Privacy Notice already names Vercel, Brevo, HubSpot and Sanity). Set the env vars from `.env.example`.
 
 > The photos in `/public/images` are screen-resolution captures for the preview. Run `npm run fetch-assets` once, then set `USE_SVG_LOGO = true` in `src/content/site.ts`.
 
@@ -43,7 +43,7 @@ Deep indigo `#5140c4` (headings, links, trust), coral `#ff8a6b` (buttons and hig
 - **Instant site search** (⌘K or `/`) across every page, section and FAQ, keyboard-navigable.
 - **"Find the right support"** on the home page: three questions → a suggested service, then pre-fills the enquiry form.
 - **Adaptive two-step enquiry form**: fields change for family / professional / cleaning enquirers, inline validation with plain-English errors, honeypot, success screen. Contact-page cards and every service page pre-select the right form.
-- **Working enquiry API** (`/api/enquiry`): zod validation, rate limit, emails via Resend, optional HubSpot contact.
+- **Working enquiry API** (`/api/enquiry`): zod validation, rate limit, emails via Brevo, optional HubSpot contact.
 - **Accommodation cards** ready for real photos, status badges and "last updated" dates; tasteful drawn placeholders until photos exist.
 - **SEO**: per-page titles/descriptions/OG images, canonical URLs, `sitemap.xml`, `robots.txt`, JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList).
 - **Accessibility**: skip link, focus rings, keyboard menus, pausable slideshow with progress, reduced-motion support, illustration cards hidden from screen readers (as the accessibility statement promises), print stylesheet.

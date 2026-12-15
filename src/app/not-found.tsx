@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { serviceNav, site } from "@/content/site";
 import { Icon } from "@/components/Icon";
+import { SiteChrome } from "@/components/SiteChrome";
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <section className="bg-mint-50 py-24 md:py-32 xl:pt-56">
       <div className="container-x max-w-3xl text-center">
         <p className="font-serif text-7xl italic text-brand-600">404</p>
@@ -20,5 +22,6 @@ export default function NotFound() {
         </ul>
       </div>
     </section>
+    </SiteChrome>
   );
 }

@@ -14,6 +14,7 @@ const pages: SearchEntry[] = [
   { title: "About & Standards", href: "/about/", section: "Page", text: "Who we are, what we believe and our values: choice, independence, dignity, respect, inclusion, quality of life." },
   { title: "Quality & safety", href: "/quality-and-safety/", section: "Page", text: "CQC rated Good in all five areas. Registration, safeguarding and how to raise a concern." },
   { title: "How we work", href: "/how-we-work/", section: "Page", text: "Six steps from first contact to agreed support. Choice, independence, quality of life." },
+  { title: "Blog", href: "/blog/", section: "Page", text: "News, guides and stories from Helpers Avenue." },
   { title: "Contact us", href: "/contact/", section: "Page", text: "Telephone 01603 555220, email info@helpersavenue.co.uk, 33 Earlham West Centre, Norwich NR5 8AD." },
   { title: "Compliments and complaints", href: "/complaints/", section: "Page", text: "How to raise a concern, the Ombudsman, telling the CQC and safeguarding." },
   { title: "Privacy notice", href: "/privacy/", section: "Page", text: "What we collect, why, who sees it, how long we keep it and your rights." },
