@@ -42,7 +42,7 @@ Deep indigo `#5140c4` (headings, links, trust), coral `#ff8a6b` (buttons and hig
 - **Desktop navigation** with a services mega-menu (the old site only had a hamburger), plus a full-screen mobile menu.
 - **Instant site search** (⌘K or `/`) across every page, section and FAQ, keyboard-navigable.
 - **"Find the right support"** on the home page: three questions → a suggested service, then pre-fills the enquiry form.
-- **Adaptive two-step enquiry form**: fields change for family / professional / cleaning enquirers, inline validation with plain-English errors, honeypot, success screen. Contact-page cards and every service page pre-select the right form.
+- **Adaptive two-step enquiry form**: fields change for family and professional enquirers, inline validation with plain-English errors, honeypot, success screen. Contact-page cards and every service page pre-select the right form.
 - **Working enquiry API** (`/api/enquiry`): zod validation, rate limit, emails via Brevo, optional HubSpot contact.
 - **Accommodation cards** ready for real photos, status badges and "last updated" dates; tasteful drawn placeholders until photos exist.
 - **SEO**: per-page titles/descriptions/OG images, canonical URLs, `sitemap.xml`, `robots.txt`, JSON-LD (LocalBusiness, Service, FAQPage, BreadcrumbList).

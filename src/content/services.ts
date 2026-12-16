@@ -1,22 +1,20 @@
 import type { Faq } from "./faqs";
-import { cleaningFaqs, complexCareFaqs, ldaFaqs, respiteFaqs, supportedLivingFaqs } from "./faqs";
+import { complexCareFaqs, ldaFaqs, respiteFaqs, supportedLivingFaqs } from "./faqs";
 
 export type ServiceSlug =
   | "specialist-supported-living"
   | "specialist-complex-care"
   | "learning-disability-autism-support"
-  | "respite-short-breaks"
-  | "specialist-cleaning";
+  | "respite-short-breaks";
 
 export type EnquiryService =
   | "Supported Living"
   | "Complex Care"
   | "Learning Disability & Autism"
   | "Respite & Short Breaks"
-  | "Specialist Cleaning"
   | "Unsure, please advise";
 
-export type ExampleCardKind = "week" | "plan" | "about" | "break" | "cleaning";
+export type ExampleCardKind = "week" | "plan" | "about" | "break";
 
 export type Block =
   | { kind: "prose"; id: string; nav: string; title: string; paras: string[] }
@@ -671,142 +669,6 @@ export const services: Service[] = [
       eyebrow: "Respite and Short Breaks",
       title: "A thoughtfully planned break can make *a meaningful difference.*",
       lead: "Tell us what you need, and we’ll explore whether a suitable short break may be available.",
-    },
-  },
-
-  {
-    slug: "specialist-cleaning",
-    number: "05",
-    name: "Specialist Cleaning",
-    shortName: "Specialist Cleaning",
-    enquiryService: "Specialist Cleaning",
-    metaTitle: "Specialist Cleaning Norwich",
-    metaDescription:
-      "Professional, discreet cleaning in Norwich and Norfolk for private homes, supported living settings and managed properties. Scope and price agreed first.",
-    home: {
-      kicker: "Also from Helpers Avenue",
-      tagline: "Clean Environments. Professional Standards. Peace of Mind.",
-      summary:
-        "Professional cleaning services delivered with attention to hygiene, reliability and respect for the environments we serve. We understand the work required, agree the service, then deliver it with professionalism and consideration.",
-      whoFor: "Private homes, supported living settings and managed properties that need a reliable, discreet clean to an agreed scope.",
-      cta: "Request a cleaning quotation",
-      explore: "Explore Cleaning Services",
-    },
-    relatedBlurb: "Professional, discreet cleaning for homes, supported living settings and managed properties.",
-    hero: {
-      image: "cleaning-vacuum",
-      alt: "A Helpers Avenue cleaner vacuuming the carpet in a bright living room",
-      h1: "Specialist Cleaning for Homes & Supported Environments in Norfolk",
-      tagline: ["Clean environments.", "Professional standards.", "Peace of mind."],
-      lead:
-        "Professional, discreet cleaning tailored to the needs of private homes, supported environments and suitable managed properties. We agree the scope, access arrangements, standards and quotation in advance.",
-      cta: "Request a cleaning quotation",
-      cqcBadge: false,
-    },
-    card: "cleaning",
-    cardCaption: "How each clean is planned: scope agreed first.",
-    sidebarTitle: "Talk to us about cleaning",
-    intro: [
-      "A clean, well-kept environment adds to comfort, wellbeing and a positive everyday experience.",
-      "Our specialist cleaning service offers professional, respectful and carefully planned cleaning for suitable homes and premises.",
-      "Every place is different. We start by understanding the work needed, agree the right service, then deliver it with professionalism and care.",
-    ],
-    blocks: [
-      {
-        kind: "features",
-        id: "our-cleaning-approach",
-        nav: "Our approach",
-        title: "Our cleaning *approach.*",
-        items: [
-          { icon: "search", title: "Understanding your needs", text: "The type of premises, what needs cleaning, and any access, safety or environmental points." },
-          { icon: "home", title: "Respect for homes", text: "Privacy, dignity and care for people’s belongings and surroundings." },
-          { icon: "sparkles", title: "Attention to detail", text: "An organised, professional approach that meets the standard we agreed." },
-          { icon: "file", title: "A clear scope", text: "Tasks, timing, access and price agreed in writing before any work begins." },
-        ],
-      },
-      {
-        kind: "checklist",
-        id: "cleaning-we-provide",
-        nav: "Cleaning we provide",
-        title: "Cleaning we *provide.*",
-        items: [
-          "Supported living homes",
-          "Private homes",
-          "Communal areas and hallways",
-          "Deep cleans and periodic cleans",
-          "Cleaning between occupants",
-          "Regular or one-off visits",
-        ],
-        note: "We confirm exactly what’s included when we review your enquiry.",
-      },
-      {
-        kind: "checklist",
-        id: "who-can-enquire",
-        nav: "Who can enquire",
-        title: "Who can *enquire?*",
-        items: [
-          "Individuals and families",
-          "Supported living providers",
-          "Property owners and managers",
-          "Organisations managing accommodation",
-          "Suitable commercial or communal premises",
-        ],
-      },
-      {
-        kind: "illustrated",
-        id: "requesting-a-quote",
-        nav: "Requesting a quote",
-        title: "Requesting *a quote.*",
-        bullets: [
-          "We like to understand the premises and the cleaning you need before we prepare a quotation.",
-          "Some requests need a site visit or a little more information so we can agree the right scope. Either way, you get a clear price before any work begins.",
-        ],
-        image: "illustration-cleaning",
-        alt: "Illustration: a cleaner in gloves wiping a marble counter",
-        illustration: true,
-      },
-      {
-        kind: "notOffered",
-        id: "what-we-do-not-offer",
-        nav: "What we don’t offer",
-        title: notOfferedTitle,
-        items: [
-          "Hazardous waste removal or biohazard cleaning",
-          "Clinical decontamination or infection-control certification",
-          "Care or support: our cleaning service is separate from our CQC-registered support",
-        ],
-      },
-      {
-        kind: "callout",
-        id: "for-providers",
-        title: "For providers and property managers",
-        paras: [
-          "Supported living providers, landlords and organisations managing accommodation can arrange regular or one-off cleaning with a clearly agreed scope.",
-          "Tell us about the premises and we’ll come back with a proposal and a price.",
-        ],
-        cta: "Request a cleaning quotation",
-      },
-    ],
-    approach: {
-      title: "How a cleaning job *comes together.*",
-      steps: [
-        { title: "Tell us about it", text: "The premises, what needs doing and when." },
-        { title: "We agree the scope", text: "With a site visit if it helps." },
-        { title: "A clear quote", text: "One price, agreed before we start." },
-        { title: "Reliable cleaning", text: "To the standard and scope we agreed with you." },
-      ],
-    },
-    faqTitle: "Questions people *often ask.*",
-    faqs: cleaningFaqs,
-    related: {
-      eyebrow: "Also from Helpers Avenue",
-      title: "Our specialist *support services.*",
-      slugs: ["specialist-supported-living", "specialist-complex-care", "respite-short-breaks"],
-    },
-    contact: {
-      eyebrow: "Specialist Cleaning",
-      title: "Looking for a professional *cleaning service?*",
-      lead: "Tell us about your premises and the work you need, and we’ll prepare a clear quote.",
     },
   },
 ];

@@ -7,14 +7,13 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
 
-export type Enquirer = "support" | "family" | "professional" | "cleaning" | "other";
+export type Enquirer = "support" | "family" | "professional" | "other";
 export type EnquiryPreset = { as?: Enquirer; service?: EnquiryService };
 
 const enquirers: { value: Enquirer; label: string; hint: string; icon: string }[] = [
   { value: "support", label: "Myself", hint: "Seeking support", icon: "user" },
   { value: "family", label: "Family", hint: "For a loved one", icon: "heart" },
   { value: "professional", label: "Professional", hint: "Referrer", icon: "building" },
-  { value: "cleaning", label: "Cleaning", hint: "Request a quote", icon: "spray" },
   { value: "other", label: "Other", hint: "Something else", icon: "message" },
 ];
 
@@ -23,14 +22,11 @@ const servicesList: EnquiryService[] = [
   "Complex Care",
   "Learning Disability & Autism",
   "Respite & Short Breaks",
-  "Specialist Cleaning",
   "Unsure, please advise",
 ];
 const broadNeeds = ["Learning disability", "Autism", "Learning disability and autism", "Complex physical needs", "Multiple or changing needs", "Other or not sure"];
 const timescales = ["As soon as possible", "Within a month", "In 1 to 3 months", "Planning ahead"];
 const funding = ["Local authority", "NHS continuing healthcare", "Joint funding", "Personal or direct payment budget", "Privately funded", "Not yet known"];
-const propertyTypes = ["Private home", "Supported living home", "Communal or managed property", "Office or other premises"];
-const cleaningTypes = ["Deep clean", "Change of occupancy clean", "Regular cleaning", "Communal areas", "Not sure yet"];
 
 type Values = Record<string, string>;
 type Errors = Record<string, string>;
@@ -39,7 +35,7 @@ const DEMO = process.env.NEXT_PUBLIC_DEMO_FORM === "1";
 
 export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
   const uid = useId();
-  const [as, setAs] = useState<Enquirer>(preset?.as ?? (preset?.service === "Specialist Cleaning" ? "cleaning" : "family"));
+  const [as, setAs] = useState<Enquirer>(preset?.as ?? "family");
   const [step, setStep] = useState<1 | 2>(1);
   const [v, setV] = useState<Values>({ service: preset?.service ?? "", contactBy: "Phone" });
   const [errors, setErrors] = useState<Errors>({});
@@ -58,14 +54,15 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
     const params = new URLSearchParams(window.location.search);
     const qAs = params.get("as") as Enquirer | null;
     const qService = params.get("service") as EnquiryService | null;
-    if (qAs || qService) apply({ as: qAs ?? undefined, service: qService ?? undefined });
+    const okAs = enquirers.some((e) => e.value === qAs) ? qAs! : undefined;
+    const okService = servicesList.includes(qService!) ? qService! : undefined;
+    if (okAs || okService) apply({ as: okAs, service: okService });
     const onPreset = (e: Event) => apply((e as CustomEvent<EnquiryPreset>).detail);
     window.addEventListener("enquiry:preset", onPreset);
     return () => window.removeEventListener("enquiry:preset", onPreset);
   }, []);
 
   const isPro = as === "professional";
-  const isClean = as === "cleaning";
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setV((x) => ({ ...x, [k]: e.target.value }));
     if (errors[k]) setErrors((x) => ({ ...x, [k]: "" }));
@@ -74,10 +71,8 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
   const validate = (s: 1 | 2): Errors => {
     const e: Errors = {};
     if (s === 1) {
-      if (!isClean && !v.service) e.service = "Choose the service you need, or ‘Unsure, please advise’.";
+      if (!v.service) e.service = "Choose the service you need, or ‘Unsure, please advise’.";
       if (!v.area?.trim()) e.area = "Tell us the town or postcode district, for example ‘Norwich’ or ‘NR5’.";
-      if (isClean && !v.propertyType) e.propertyType = "Choose the type of property.";
-      if (isClean && !v.cleaningType) e.cleaningType = "Choose the type of cleaning, or ‘Not sure yet’.";
     } else {
       if (!v.name?.trim()) e.name = "Enter your full name.";
       if (isPro && !v.role?.trim()) e.role = "Tell us your role, for example ‘Social worker’.";
@@ -111,7 +106,7 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
     setErrors(e);
     if (Object.values(e).some(Boolean)) return focusFirstError(e);
     setStatus("sending");
-    const payload = { ...v, as, service: isClean ? "Specialist Cleaning" : v.service, page: window.location.pathname };
+    const payload = { ...v, as, page: window.location.pathname };
     try {
       if (DEMO) await new Promise((r) => setTimeout(r, 900));
       else {
@@ -229,7 +224,7 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
             <>
               <fieldset>
                 <legend className="field-label">I am contacting you as</legend>
-                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {enquirers.map((e) => (
                     <label
                       key={e.value}
@@ -250,18 +245,15 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
               </fieldset>
 
               <div className="grid gap-5 sm:grid-cols-2">
-                {!isClean && select("service", "Which service do you need?", servicesList, { required: true })}
+                {select("service", "Which service do you need?", servicesList, { required: true })}
                 {field("area", "General area (town or postcode district)", { required: true, autoComplete: "address-level2" })}
-                {isClean && select("propertyType", "Type of property", propertyTypes, { required: true })}
-                {isClean && select("cleaningType", "Type of cleaning", cleaningTypes, { required: true })}
-                {!isClean && select("broadNeeds", "Broad needs (no identifying details)", broadNeeds)}
-                {!isClean && select("timescale", "Timescale", timescales)}
-                {!isClean && (isPro || as === "family" || as === "support") && select("funding", "Funding route (if known)", funding)}
+                {select("broadNeeds", "Broad needs (no identifying details)", broadNeeds)}
+                {select("timescale", "Timescale", timescales)}
+                {(isPro || as === "family" || as === "support") && select("funding", "Funding route (if known)", funding)}
               </div>
-              {isClean && field("size", "Approximate size and scope", { hint: "For example “3-bedroom house, kitchen and bathrooms”." })}
               <div>
                 <label htmlFor={`${uid}-message`} className="field-label">
-                  {isClean ? "Anything else we should know?" : "What are you looking for?"} <span className="font-normal text-ink-500">(optional)</span>
+                  What are you looking for? <span className="font-normal text-ink-500">(optional)</span>
                 </label>
                 <textarea id={`${uid}-message`} name="message" rows={4} value={v.message ?? ""} onChange={set("message")} className="field resize-y" aria-describedby={`${uid}-msg-hint`} />
                 <p id={`${uid}-msg-hint`} className="mt-1.5 flex items-center gap-2 text-sm text-ink-500">
@@ -275,7 +267,7 @@ export function EnquiryForm({ preset }: { preset?: EnquiryPreset }) {
             <>
               <div className="grid gap-5 sm:grid-cols-2">
                 {field("name", "Full name", { required: true, autoComplete: "name" })}
-                {(isPro || isClean) && field("organisation", "Organisation", { autoComplete: "organization" })}
+                {isPro && field("organisation", "Organisation", { autoComplete: "organization" })}
                 {isPro && field("role", "Your role", { required: true, autoComplete: "organization-title" })}
                 {field("phone", "Phone", { type: "tel", required: v.contactBy === "Phone", autoComplete: "tel", inputMode: "tel" })}
                 {field("email", isPro ? "Work email" : "Email", { type: "email", required: v.contactBy === "Email", autoComplete: "email", inputMode: "email" })}

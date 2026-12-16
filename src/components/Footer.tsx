@@ -29,7 +29,7 @@ export function Footer() {
 
         <div className="grid gap-12 py-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo variant="white" className="h-16" />
+            <Logo variant="white" className="h-28" />
             <p className="mt-5 max-w-xs text-lg font-semibold text-white/90">{site.tagline}</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
               <div>

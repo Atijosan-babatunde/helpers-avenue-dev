@@ -65,12 +65,6 @@ export const serviceNav: (NavLink & { icon: string })[] = [
     description: "Time to recharge. Opportunities to enjoy.",
     icon: "sun",
   },
-  {
-    label: "Specialist Cleaning",
-    href: "/specialist-cleaning/",
-    description: "Clean environments. Professional standards.",
-    icon: "spray",
-  },
 ];
 
 export const aboutNav: NavLink[] = [

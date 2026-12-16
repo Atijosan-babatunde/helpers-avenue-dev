@@ -7,9 +7,9 @@ import { Icon } from "./Icon";
 import { Rich } from "./Rich";
 
 export function Logo({ variant = "color", className }: { variant?: "color" | "white"; className?: string }) {
-  const src = USE_SVG_LOGO && variant === "color" ? "/brand/logo.svg" : variant === "white" ? "/brand/logo-white.png" : "/brand/logo.png";
+  const src = USE_SVG_LOGO && variant === "color" ? "/brand/logo.svg" : variant === "white" ? "/brand/helpers-avenue-logo-white.png" : "/brand/helpers-avenue-logo.png";
   return (
-    <Image src={src} alt="" width={212} height={264} priority className={cn("h-14 w-auto", className)} />
+    <Image src={src} alt="" width={648} height={800} sizes="96px" priority className={cn("h-14 w-auto", className)} />
   );
 }
 

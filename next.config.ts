@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
   ...(isPreview
     ? { output: "export" as const }
     : {
+        // The cleaning service was withdrawn: send old links and search results to the home page.
+        async redirects() {
+          return [{ source: "/specialist-cleaning", destination: "/", permanent: true }];
+        },
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];
         },

@@ -63,7 +63,7 @@ export default function ProfessionalReferrals() {
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {[
               { icon: "shieldCheck", t: "Rated Good by the CQC", d: `Good in all five areas in the report published ${site.cqc.published}. ${site.cqc.note}`, link: true },
-              { icon: "hand", t: "Registered for personal care", d: "Personal care is our CQC-regulated activity. We are not a nursing provider, and our cleaning service is not CQC-regulated." },
+              { icon: "hand", t: "Registered for personal care", d: "Personal care is our CQC-regulated activity. We are not a nursing provider." },
               { icon: "stethoscope", t: "Clinical and delegated tasks", d: "We only take on activities within our registration, and only where the right clinical governance, staffing, training, competence checks and professional sign-off are in place." },
             ].map((c, i) => (
               <Reveal as="li" key={c.t} delay={i * 90} className="card p-7">

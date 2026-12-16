@@ -203,31 +203,6 @@ export const homeServices: HomeService[] = [
     focus: "50% 40%",
     alt: "A daughter with her elderly father at home, then a Helpers Avenue support worker sitting with him while she takes a break",
   },
-  {
-    id: "division-cleaning",
-    name: "Specialist Cleaning Services",
-    shortName: "Specialist Cleaning",
-    href: "/specialist-cleaning/",
-    tagline: "Clean, comfortable and welcoming environments.",
-    paras: [
-      "A clean and well-maintained environment contributes to comfort, wellbeing and a positive everyday living experience.",
-      "Helpers Avenue provides specialist cleaning services designed to support clean, hygienic and welcoming spaces.",
-    ],
-    listIntro: "Our cleaning support can be tailored to the requirements of the environment and may include:",
-    items: [
-      "General domestic cleaning.",
-      "Kitchen and bathroom cleaning.",
-      "Cleaning of living areas and shared spaces.",
-      "Household surface cleaning.",
-      "Routine cleaning arrangements.",
-      "Tailored cleaning support.",
-    ],
-    closing: "We approach every environment with professionalism, respect and attention to detail, helping create spaces where people can feel comfortable.",
-    cta: { label: "Enquire About Our Cleaning Services", href: "/specialist-cleaning/#contact" },
-    image: "cleaning-kitchen",
-    focus: "45% 40%",
-    alt: "A Helpers Avenue cleaner in blue gloves wiping down a kitchen counter",
-  },
 ];
 
 export const servicesClosing = {

@@ -14,7 +14,6 @@ const who: { value: Enquirer; label: string; icon: string }[] = [
   { value: "support", label: "Me", icon: "user" },
   { value: "family", label: "A family member", icon: "heart" },
   { value: "professional", label: "Someone I support professionally", icon: "building" },
-  { value: "cleaning", label: "A property that needs cleaning", icon: "spray" },
 ];
 
 const needs: { slug: ServiceSlug; label: string }[] = [
@@ -29,8 +28,8 @@ export function FindSupport({ services }: { services: Svc[] }) {
   const [need, setNeed] = useState<ServiceSlug | null>(null);
   const [home, setHome] = useState<"yes" | "no" | "unsure" | null>(null);
 
-  const result = as === "cleaning" ? services.find((s) => s.slug === "specialist-cleaning") : need ? services.find((s) => s.slug === need) : undefined;
-  const step = !as ? 1 : as !== "cleaning" && !need ? 2 : as !== "cleaning" && !home ? 3 : 4;
+  const result = need ? services.find((s) => s.slug === need) : undefined;
+  const step = !as ? 1 : !need ? 2 : !home ? 3 : 4;
   const reset = () => {
     setAs(null);
     setNeed(null);
@@ -70,14 +69,8 @@ export function FindSupport({ services }: { services: Svc[] }) {
                 key={w.value}
                 type="button"
                 aria-pressed={as === w.value}
-                onClick={() => {
-                  setAs(w.value);
-                  if (w.value === "cleaning") {
-                    setNeed(null);
-                    setHome(null);
-                  }
-                }}
-                className={opt(as === w.value)}
+                onClick={() => setAs(w.value)}
+                className={cn(opt(as === w.value), "sm:last:col-span-2")}
               >
                 <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", as === w.value ? "bg-ink-950/10" : "bg-white/10 text-gold-300")}>
                   <Icon name={w.icon} />
@@ -88,7 +81,7 @@ export function FindSupport({ services }: { services: Svc[] }) {
           </div>
         </fieldset>
 
-        {as && as !== "cleaning" && (
+        {as && (
           <fieldset className="animate-fade-up">
             <legend className="text-lg font-bold text-white">2. What matters most right now?</legend>
             <div className="mt-4 grid gap-2">
@@ -104,7 +97,7 @@ export function FindSupport({ services }: { services: Svc[] }) {
           </fieldset>
         )}
 
-        {need && as !== "cleaning" && (
+        {need && (
           <fieldset className="animate-fade-up">
             <legend className="text-lg font-bold text-white">3. Is finding a home part of the picture?</legend>
             <div className="mt-4 grid grid-cols-3 gap-2">

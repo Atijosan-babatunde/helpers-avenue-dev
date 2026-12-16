@@ -13,15 +13,12 @@ const str = (max = 200) => z.string().trim().max(max).optional().default("");
 
 const Enquiry = z
   .object({
-    as: z.enum(["support", "family", "professional", "cleaning", "other"]),
+    as: z.enum(["support", "family", "professional", "other"]),
     service: str(60),
     area: z.string().trim().min(1).max(80),
     broadNeeds: str(80),
     timescale: str(40),
     funding: str(60),
-    propertyType: str(60),
-    cleaningType: str(60),
-    size: str(200),
     message: str(2000),
     name: z.string().trim().min(1).max(120),
     organisation: str(160),
@@ -49,7 +46,7 @@ const limited = (ip: string) => {
 };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const labels: Record<string, string> = { support: "Seeking support", family: "Family", professional: "Professional", cleaning: "Cleaning", other: "Other" };
+const labels: Record<string, string> = { support: "Seeking support", family: "Family", professional: "Professional", other: "Other" };
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -70,14 +67,11 @@ export async function POST(req: Request) {
 
   const rows: [string, string][] = [
     ["Contacting as", labels[d.as]],
-    ["Service", d.as === "cleaning" ? "Specialist Cleaning" : d.service],
+    ["Service", d.service],
     ["Area", d.area],
     ["Broad needs", d.broadNeeds],
     ["Timescale", d.timescale],
     ["Funding route", d.funding],
-    ["Property type", d.propertyType],
-    ["Cleaning type", d.cleaningType],
-    ["Size and scope", d.size],
     ["Message", d.message],
     ["Name", d.name],
     ["Organisation", d.organisation],
@@ -88,7 +82,7 @@ export async function POST(req: Request) {
     ["Sent from page", d.page],
   ].filter(([, v]) => v) as [string, string][];
 
-  const subject = `New ${labels[d.as].toLowerCase()} enquiry: ${d.as === "cleaning" ? "Specialist Cleaning" : d.service || "General"} (${d.area})`;
+  const subject = `New ${labels[d.as].toLowerCase()} enquiry: ${d.service || "General"} (${d.area})`;
   const html = `<h2 style="font-family:sans-serif">${esc(subject)}</h2><table style="font-family:sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#555;vertical-align:top">${esc(k)}</td><td style="padding:6px 12px;white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join("")}</table><p style="font-family:sans-serif;color:#777;font-size:12px">Consent to contact given. Delete after 12 months if this does not lead to support (Privacy Notice).</p>`;

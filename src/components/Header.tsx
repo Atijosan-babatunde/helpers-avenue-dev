@@ -133,7 +133,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               scrolled ? "-mt-0 h-16 rounded-tl-2xl" : "-mt-[3.25rem] h-[7.2rem]",
             )}
           >
-            <Logo className={cn("w-auto transition-all duration-300", scrolled ? "h-12" : "h-[4.6rem]")} />
+            <Logo className={cn("w-auto transition-all duration-300", scrolled ? "h-14" : "h-[6.1rem]")} />
           </Link>
 
           <nav
@@ -255,7 +255,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
       <header className={cn("sticky top-0 z-50 border-b bg-white transition-shadow xl:hidden", scrolled ? "border-ink-900/[0.06] shadow-[0_8px_30px_-12px_rgb(28_24_64/0.18)]" : "border-transparent")}>
         <div className="container-x flex h-[4.75rem] items-center gap-3">
           <Link href="/" aria-label="Helpers Avenue, home" className="mr-auto">
-            <Logo className="h-12 w-auto" />
+            <Logo className="h-16 w-auto" />
           </Link>
           <button type="button" onClick={() => setSearch(true)} className="grid size-12 place-items-center rounded-full bg-mint-100 text-ink-900" aria-label="Search this site">
             <Icon name="search" />
@@ -287,7 +287,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
           className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto bg-ink-950 text-white shadow-lift animate-fade-up"
         >
           <div className="flex h-20 shrink-0 items-center justify-between px-6">
-            <Logo variant="white" className="h-12" />
+            <Logo variant="white" className="h-16" />
             <button type="button" onClick={() => setPanel(false)} className="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Close menu">
               <Icon name="x" />
             </button>

@@ -23,7 +23,7 @@ export default function Complaints() {
             <>
               <p>Raising a concern will never affect the support you or your family member receive. We are always glad to hear what has gone well, too.</p>
               <p>
-                Anyone affected by our support, our cleaning service or this website can raise a concern, including people we support, families, representatives and professionals. If you are
+                Anyone affected by our support or this website can raise a concern, including people we support, families, representatives and professionals. If you are
                 raising a concern for someone else, we may need their agreement before we discuss their support.
               </p>
             </>

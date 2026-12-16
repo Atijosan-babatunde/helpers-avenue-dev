@@ -113,7 +113,6 @@ export default function Quality() {
               </ul>
             </div>
           </div>
-          <p className="mt-6 text-ink-600">Our specialist cleaning service is a separate line of work and is not regulated by the CQC.</p>
         </div>
       </section>
 

@@ -146,21 +146,6 @@ export const respiteFaqs: Faq[] = [
   },
 ];
 
-export const cleaningFaqs: Faq[] = [
-  {
-    q: "Do you provide one-off or regular cleaning?",
-    a: "Both, depending on what you need. We’ll confirm what suits you when we review your enquiry.",
-  },
-  {
-    q: "Can you clean supported living homes?",
-    a: "Yes, we can discuss cleaning for supported living homes and their communal areas.",
-  },
-  {
-    q: "Do you provide quotes?",
-    a: "Yes. Tell us about the premises and the work needed, and we’ll prepare a clear quotation.",
-  },
-];
-
 export const privateFaqs: Faq[] = [
   { ...referral, q: "Do I need a referral from a professional to enquire?" },
   discuss,
@@ -199,10 +184,6 @@ export const qualityFaqs: Faq[] = [
     a: "The report behind our rating was published on 19 September 2019. A review in 2023 did not reassess the rating. You can read the report on the CQC website.",
   },
   nursing,
-  {
-    q: "Is the cleaning service regulated by the CQC?",
-    a: "No. Specialist cleaning is a separate service and is not a CQC-regulated activity.",
-  },
   {
     q: "Who is responsible for the service?",
     a: "Our Registered Manager, Abimbola Akinsiku, is responsible for the regulated service day to day. You can ask for them when you call.",

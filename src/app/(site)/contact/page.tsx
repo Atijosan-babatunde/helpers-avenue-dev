@@ -74,16 +74,14 @@ export default function Contact() {
       <section className="py-20 md:py-24">
         <div className="container-x">
           <SectionHeader eyebrow="How can we help?" title="The right way in *for your enquiry.*" />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {[
               ["family", "heart", "For you or your family", "Individuals, family members and representatives exploring specialist support.", "Start a family enquiry"],
               ["professional", "building", "For professionals", "Case managers, social workers, NHS teams, solicitors, deputies and commissioners.", "Start a placement enquiry"],
-              ["cleaning", "spray", "For specialist cleaning", "Individuals, supported living providers, property owners and managers.", "Request a cleaning quotation"],
             ].map(([as, icon, t, d, cta], i) => (
               <Reveal as="li" key={as} delay={i * 90}>
                 <PresetLink
                   as={as}
-                  service={as === "cleaning" ? "Specialist Cleaning" : undefined}
                   className="group card flex h-full flex-col p-7 transition hover:-translate-y-1 hover:shadow-lift"
                 >
                   <div className="flex items-center justify-between">

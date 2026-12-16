@@ -21,7 +21,7 @@ export function organisationLd() {
     name: site.name,
     legalName: site.legalName,
     url: site.url,
-    logo: `${site.url}/brand/logo.png`,
+    logo: `${site.url}/brand/helpers-avenue-logo.png`,
     image: `${site.url}/images/family.jpg`,
     telephone: site.phone.e164,
     email: site.email,

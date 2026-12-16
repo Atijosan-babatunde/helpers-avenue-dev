@@ -107,7 +107,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <ApproachSteps title={s.approach?.title} steps={s.approach?.steps} />
       <FaqSection faqs={s.faqs} title={s.faqTitle} />
       <RelatedServices {...s.related} />
-      <ContactSection {...s.contact} preset={{ service: s.enquiryService, as: s.slug === "specialist-cleaning" ? "cleaning" : "family" }} />
+      <ContactSection {...s.contact} preset={{ service: s.enquiryService, as: "family" }} />
 
       <JsonLd data={[serviceLd(s.name, s.metaDescription, `/${s.slug}/`), breadcrumbLd([{ name: s.name, path: `/${s.slug}/` }])]} />
     </>
@@ -258,7 +258,7 @@ function BlockView({ block: b, service: s }: { block: Block; service: Service })
             <div aria-hidden className="absolute -right-20 -top-20 size-72 rounded-full bg-brand-600/40 blur-3xl" />
             <div className="relative grid gap-8 md:grid-cols-[auto_1fr]">
               <span className="grid size-14 place-items-center rounded-2xl bg-gold-400 text-ink-950">
-                <Icon name={s.slug === "specialist-cleaning" ? "building" : "users"} className="size-6" />
+                <Icon name="users" className="size-6" />
               </span>
               <div>
                 <h2 id={`${b.id}-title`} className="text-3xl font-extrabold tracking-tight">

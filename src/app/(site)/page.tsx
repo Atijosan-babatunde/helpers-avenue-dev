@@ -21,7 +21,7 @@ import { cn, img, pad } from "@/lib/utils";
 export const metadata = pageMeta({
   title: "Supported Living & Complex Care Norfolk | Helpers Avenue",
   description:
-    "Specialist supported living, complex care, learning disability and autism support, respite and specialist cleaning in Norwich, Watton and Norfolk. CQC rated Good.",
+    "Specialist supported living, complex care, learning disability and autism support, and respite in Norwich, Watton and Norfolk. CQC rated Good.",
   path: "/",
 });
 

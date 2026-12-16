@@ -1,6 +1,6 @@
 import type { SearchEntry } from "@/components/Search";
 import {
-  cleaningFaqs, complexCareFaqs, homeFaqs, howWeWorkFaqs, ldaFaqs, privateFaqs, professionalFaqs, qualityFaqs,
+  complexCareFaqs, homeFaqs, howWeWorkFaqs, ldaFaqs, privateFaqs, professionalFaqs, qualityFaqs,
   respiteFaqs, supportedLivingFaqs, type Faq,
 } from "@/content/faqs";
 import { services } from "@/content/services";
@@ -28,7 +28,6 @@ const faqSets: [string, Faq[]][] = [
   ["/specialist-complex-care/#questions", complexCareFaqs],
   ["/learning-disability-autism-support/#questions", ldaFaqs],
   ["/respite-short-breaks/#questions", respiteFaqs],
-  ["/specialist-cleaning/#questions", cleaningFaqs],
   ["/private-support/#questions", privateFaqs],
   ["/professional-referrals/#questions", professionalFaqs],
   ["/quality-and-safety/#questions", qualityFaqs],
