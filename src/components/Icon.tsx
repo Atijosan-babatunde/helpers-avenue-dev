@@ -1,6 +1,6 @@
 import {
   Accessibility, ArrowRight, ArrowUpRight, Bell, Building2, Calendar, Check, ChevronDown, ClipboardList, Compass,
-  Ear, FileText, Gauge, Hand, Heart, Home, Image, Layers, Lock, Mail, MapPin, MessageCircle, Phone, Route,
+  Ear, FileText, Gauge, Hand, Heart, Home, Image, Layers, Lock, Mail, Maximize2, MapPin, MessageCircle, Phone, Play, Route,
   Scale, Search, Shield, ShieldCheck, SlidersHorizontal, SprayCan, Sprout, Stethoscope, Sun, Sparkles, User, Users, X,
   type LucideIcon,
 } from "lucide-react";
@@ -8,8 +8,8 @@ import {
 const map: Record<string, LucideIcon> = {
   accessibility: Accessibility, arrow: ArrowRight, external: ArrowUpRight, bell: Bell, building: Building2,
   calendar: Calendar, check: Check, chevron: ChevronDown, clipboard: ClipboardList, compass: Compass, ear: Ear,
-  file: FileText, gauge: Gauge, hand: Hand, heart: Heart, home: Home, image: Image, layers: Layers, lock: Lock,
-  mail: Mail, pin: MapPin, message: MessageCircle, phone: Phone, route: Route, scale: Scale, search: Search,
+  file: FileText, gauge: Gauge, hand: Hand, heart: Heart, home: Home, expand: Maximize2, image: Image, layers: Layers, lock: Lock,
+  mail: Mail, pin: MapPin, message: MessageCircle, phone: Phone, play: Play, route: Route, scale: Scale, search: Search,
   shield: Shield, shieldCheck: ShieldCheck, sliders: SlidersHorizontal, spray: SprayCan, sprout: Sprout,
   stethoscope: Stethoscope, sun: Sun, sparkles: Sparkles, user: User, users: Users, x: X,
 };

@@ -63,7 +63,11 @@ export function PropertyCard({ p, compact }: { p: Property; compact?: boolean })
             <Icon name="image" className="size-4 text-brand-600" /> Photos to follow
           </span>
         )}
-        {hasPhotos && p.photos.length > 1 && <span className="chip absolute bottom-4 right-4 bg-ink-950/75 text-white">{p.photos.length} photos</span>}
+        {p.rooms.length > 0 && (
+          <span className="chip absolute bottom-4 right-4 bg-ink-950/75 text-white">
+            <Icon name="image" className="size-3.5" /> {p.rooms.length + p.photos.length} photos
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-3">
@@ -89,9 +93,16 @@ export function PropertyCard({ p, compact }: { p: Property; compact?: boolean })
             Last updated {new Date(p.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
           </p>
         )}
-        <Link href="/accommodation-opportunities/#contact" className="link-arrow mt-auto pt-5 text-sm">
-          Discuss this home <Icon name="arrow" className="size-4" />
-        </Link>
+        <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-5">
+          {p.rooms.length > 0 && (
+            <Link href={`/accommodation-opportunities/#inside-${p.id}`} className="link-arrow text-sm">
+              See inside <Icon name="arrow" className="size-4" />
+            </Link>
+          )}
+          <Link href="/accommodation-opportunities/#contact" className="link-arrow text-sm">
+            Discuss this home <Icon name="arrow" className="size-4" />
+          </Link>
+        </div>
       </div>
     </article>
   );

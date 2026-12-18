@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { properties } from "@/content/properties";
 import { FindSupport } from "@/components/FindSupport";
 import { HeroSlider } from "@/components/HeroSlider";
+import { IntroVideo } from "@/components/IntroVideo";
 import { Icon } from "@/components/Icon";
 import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/client";
@@ -41,11 +42,22 @@ export default function Home() {
 
       {/* Introduction */}
       <section aria-labelledby="intro-title" className="py-16 md:py-24">
-        <div className="container-x grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <h2 id="intro-title" className="h-section">
-            <Rich text={homeIntro.title} />
-          </h2>
-          <p className="lead">{homeIntro.text}</p>
+        <div className="container-x grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-20">
+          <div>
+            <h2 id="intro-title" className="h-section">
+              <Rich text={homeIntro.title} />
+            </h2>
+            <p className="lead mt-6">{homeIntro.text}</p>
+            <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-600">
+              <Icon name="play" className="size-4" /> Watch our one-minute introduction
+            </p>
+          </div>
+          <IntroVideo
+            src="/videos/helpers-avenue-intro.mp4"
+            poster={img("video-poster")}
+            label="Helpers Avenue introduction video, 1 minute, with captions"
+            className="mx-auto w-full max-w-[19rem] md:w-[19rem] lg:max-w-[21rem] lg:w-[21rem]"
+          />
         </div>
       </section>
 

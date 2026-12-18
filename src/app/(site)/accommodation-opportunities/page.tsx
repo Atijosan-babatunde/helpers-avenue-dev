@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { properties } from "@/content/properties";
 import { Icon } from "@/components/Icon";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/client";
 import { ContactSection, PageHero } from "@/components/sections";
@@ -40,24 +40,26 @@ export default function Accommodation() {
             ))}
           </ul>
 
-          <figure className="mt-16 rounded-[2rem] bg-sand-50 p-6 md:p-10">
-            <figcaption className="max-w-2xl">
-              <h3 className="text-2xl font-extrabold tracking-tight">A look inside</h3>
-              <p className="mt-3 text-ink-600">Calm, light rooms with space to relax, room for a person’s own things and routines, and an accessible bathroom.</p>
-            </figcaption>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                ["inside-bedroom", "Bedroom", "A bright single bedroom with a wardrobe, a chest of drawers and a turquoise armchair by the window", "15% 50%"],
-                ["inside-lounge", "Living area", "A living area with a grey sofa, wooden floor and glass doors out to the garden", "50% 60%"],
-                ["inside-bathroom", "Accessible bathroom", "An arched doorway into a bathroom with a walk-in bath, a shower and a basin", "50% 55%"],
-              ].map(([src, label, alt, pos]) => (
-                <li key={src} className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft">
-                  <Image src={img(src)} alt={alt} fill sizes="(min-width:640px) 30vw, 100vw" className="object-cover" style={{ objectPosition: pos }} />
-                  <span className="chip absolute bottom-3 left-3 bg-white/95 text-ink-900 shadow-sm">{label}</span>
-                </li>
-              ))}
-            </ul>
-          </figure>
+          {properties
+            .filter((p) => p.rooms.length > 0)
+            .map((p) => (
+              <section key={p.id} id={`inside-${p.id}`} aria-labelledby={`inside-${p.id}-title`} className="mt-16 scroll-mt-32 rounded-[2rem] bg-sand-50 p-5 md:p-10">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div className="max-w-2xl">
+                    <p className="chip bg-white text-ink-700">
+                      <Icon name="pin" className="size-3.5 text-brand-600" /> {p.town}
+                    </p>
+                    <h3 id={`inside-${p.id}-title`} className="mt-3 text-2xl font-extrabold tracking-tight md:text-3xl">
+                      Inside the {p.town} {p.title.toLowerCase()}
+                    </h3>
+                  </div>
+                  <p className="text-sm font-semibold text-ink-500">{p.rooms.length} photos · tap any photo to see it larger</p>
+                </div>
+                <div className="mt-6 md:mt-8">
+                  <PhotoGallery photos={p.rooms} home={`${p.town} ${p.title.toLowerCase()}`} />
+                </div>
+              </section>
+            ))}
         </div>
       </section>
 
