@@ -20,7 +20,7 @@ import { pageMeta } from "@/lib/seo";
 import { cn, img } from "@/lib/utils";
 
 export const metadata = pageMeta({
-  title: "Specialist Supported Living & Complex Care Norfolk | Helpers Avenue",
+  title: "Helpers Avenue | Specialist Supported Living & Complex Care in Norfolk",
   description:
     "Personalised supported living and complex care for adults with learning disabilities, autism, mental health conditions and complex needs in Norwich, Watton and Norfolk.",
   path: "/",

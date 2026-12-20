@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Specialist Supported Living & Complex Care Norfolk | Helpers Avenue", template: `%s | ${site.name}` },
+  title: { default: "Helpers Avenue | Specialist Supported Living & Complex Care in Norfolk", template: `%s | ${site.name}` },
   description:
     "Personalised supported living and complex care for adults with learning disabilities, autism, mental health conditions and complex needs in Norwich, Watton and Norfolk.",
   applicationName: site.name,
