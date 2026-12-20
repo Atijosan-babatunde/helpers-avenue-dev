@@ -1,19 +1,28 @@
 import { howWeWorkFaqs } from "@/content/faqs";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/client";
-import { ContactSection, FaqSection, Journey, PageHero, SplitImage } from "@/components/sections";
+import { ContactSection, FaqSection, JourneySteps, PageHero, SplitImage } from "@/components/sections";
 import { CheckItem, Note, SectionHeader } from "@/components/ui";
 import { Rich } from "@/components/Rich";
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
-import { img, pad } from "@/lib/utils";
+import { img } from "@/lib/utils";
 
 export const metadata = pageMeta({
   title: "How We Work",
   description:
-    "A clear, structured client journey: six steps from first contact to agreed support, built on choice, independence and quality of life.",
+    "Your journey with Helpers Avenue: Connect, Understand, Personalise, Prepare and Flourish. Personalised from the first conversation, thoughtfully supported at every stage.",
   path: "/how-we-work/",
   image: img("our-approach"),
 });
+
+const guides = [
+  ["user", "Person-Centred Support", "We see the individual before the support need. We listen, understand personal preferences and tailor our support to reflect what matters most to each person."],
+  ["compass", "Choice and Control", "People should have a voice in decisions about their own lives. We encourage individuals to express their preferences, make informed choices and remain involved in decisions that affect them."],
+  ["sprout", "Independence and Confidence", "We believe in supporting people to do as much as they can for themselves, at their own pace, building confidence and everyday skills."],
+  ["shield", "Dignity and Respect", "Every individual deserves to feel valued, respected and understood. We protect personal dignity, respect privacy and treat everyone with compassion."],
+  ["heart", "Meaningful Relationships", "Good support is built on trust. We value positive relationships, clear communication and consistency."],
+  ["users", "Collaboration and Partnership", "We work together with families, advocates, healthcare professionals and others involved in an individual’s support, where appropriate."],
+];
 
 export default function HowWeWork() {
   return (
@@ -22,8 +31,8 @@ export default function HowWeWork() {
         image="our-approach"
         alt="A young man choosing between activities on a picture board with his support worker"
         h1="How We Work"
-        tagline="A thoughtful approach *from the first conversation.*"
-        lead="Finding suitable specialist support should not require families to navigate an unnecessarily complicated process."
+        tagline="Your Journey with *Helpers Avenue.*"
+        lead="Personalised from the first conversation. Thoughtfully supported at every stage."
         cta="Begin your enquiry"
         crumb="How we work"
       />
@@ -58,25 +67,31 @@ export default function HowWeWork() {
         </div>
       </section>
 
-      <Journey
-        eyebrow="Our client journey"
-        title="Six steps, from first contact *to agreed support.*"
-        steps={[
-          { title: "Tell us what you need", text: "Contact us with a brief overview of the individual and the type of support being considered." },
-          { title: "Let’s talk", text: "We arrange an initial conversation to understand expectations, requirements and the circumstances." },
-          { title: "Explore suitability", text: "We review whether Helpers Avenue may be appropriate and identify any assessments, information or professional input required." },
-          { title: "Develop the support proposal", text: "Where suitable, we prepare an individualised proposal outlining the intended support arrangements." },
-          { title: "Agree the arrangements", text: "We discuss staffing, schedules, costs, responsibilities and other relevant practical considerations." },
-          { title: "Plan and review", text: "Where an arrangement proceeds, implementation and review reflect the agreed support plan and changing needs." },
-        ]}
-      />
+      <JourneySteps id="journey" />
+
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <SectionHeader eyebrow="What guides our approach" title="Support that starts *with the individual.*" />
+          <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {guides.map(([i, t, d], n) => (
+              <Reveal as="li" key={t} delay={(n % 3) * 80} className="card p-7">
+                <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
+                  <Icon name={i} />
+                </span>
+                <h3 className="mt-5 text-xl font-bold">{t}</h3>
+                <p className="mt-2 text-ink-600">{d}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <SplitImage image="kitchen-tray" alt="A man bringing tea on a tray to a woman on her sofa, her wheelchair beside her" reverse>
         <h2 className="h-section">
           <Rich text="What we look at *before we propose support.*" />
         </h2>
         <p className="prose-body mt-4">Every situation is different, so before we propose any support, we look at:</p>
-        <ol className="mt-6 grid gap-2">
+        <ul className="mt-6 grid gap-2">
           {[
             "The person’s specific support needs",
             "Their preferences, abilities and hopes",
@@ -85,13 +100,13 @@ export default function HowWeWork() {
             "Any risks and safeguarding considerations",
             "Which professionals should be involved",
             "Whether the arrangement is practical and sustainable",
-          ].map((t, i) => (
-            <li key={t} className="flex items-center gap-4 rounded-xl bg-mint-50 px-4 py-3 font-semibold text-ink-800">
-              <span className="font-serif text-lg italic text-brand-600">{pad(i + 1)}</span>
+          ].map((t) => (
+            <li key={t} className="flex items-center gap-3 rounded-xl bg-mint-50 px-4 py-3 font-semibold text-ink-800">
+              <Icon name="check" className="size-4 shrink-0 text-brand-600" strokeWidth={3} />
               {t}
             </li>
           ))}
-        </ol>
+        </ul>
         <Note className="mt-6">Only after looking at all of these can we propose support that is safe and right for the person.</Note>
       </SplitImage>
 
@@ -113,7 +128,7 @@ export default function HowWeWork() {
       </SplitImage>
 
       <FaqSection faqs={howWeWorkFaqs} title="Questions about *getting started.*" />
-      <ContactSection eyebrow="How we work" title="Begin *your enquiry.*" lead="Tell us what you are looking for, and we can discuss your circumstances, the type of support required and whether Helpers Avenue may be suitable." />
+      <ContactSection eyebrow="How we work" title="Let’s Start *a Conversation.*" lead="Tell us what you are looking for, and we can discuss your circumstances, the type of support required and whether Helpers Avenue may be suitable." />
       <JsonLd data={breadcrumbLd([{ name: "How we work", path: "/how-we-work/" }])} />
     </>
   );

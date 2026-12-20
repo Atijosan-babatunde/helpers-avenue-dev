@@ -14,15 +14,12 @@ const str = (max = 200) => z.string().trim().max(max).optional().default("");
 const Enquiry = z
   .object({
     as: z.enum(["support", "family", "professional", "other"]),
-    service: str(60),
-    area: z.string().trim().min(1).max(80),
-    broadNeeds: str(80),
+    service: z.enum(["Supported living", "Complex support", "Accommodation", "Future service", "Other"]),
+    area: str(80),
     timescale: str(40),
-    funding: str(60),
     message: str(2000),
     name: z.string().trim().min(1).max(120),
     organisation: str(160),
-    role: str(120),
     phone: str(40),
     email: z.union([z.literal(""), z.string().trim().email().max(200)]).optional().default(""),
     contactBy: z.enum(["Phone", "Email"]),
@@ -67,22 +64,19 @@ export async function POST(req: Request) {
 
   const rows: [string, string][] = [
     ["Contacting as", labels[d.as]],
-    ["Service", d.service],
-    ["Area", d.area],
-    ["Broad needs", d.broadNeeds],
+    ["Enquiry type", d.service],
+    ["Broad location", d.area],
     ["Timescale", d.timescale],
-    ["Funding route", d.funding],
     ["Message", d.message],
     ["Name", d.name],
     ["Organisation", d.organisation],
-    ["Role", d.role],
     ["Phone", d.phone],
     ["Email", d.email],
     ["Best way to reach", d.contactBy],
     ["Sent from page", d.page],
   ].filter(([, v]) => v) as [string, string][];
 
-  const subject = `New ${labels[d.as].toLowerCase()} enquiry: ${d.service || "General"} (${d.area})`;
+  const subject = `New ${labels[d.as].toLowerCase()} enquiry: ${d.service}${d.area ? ` (${d.area})` : ""}`;
   const html = `<h2 style="font-family:sans-serif">${esc(subject)}</h2><table style="font-family:sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#555;vertical-align:top">${esc(k)}</td><td style="padding:6px 12px;white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join("")}</table><p style="font-family:sans-serif;color:#777;font-size:12px">Consent to contact given. Delete after 12 months if this does not lead to support (Privacy Notice).</p>`;
@@ -119,7 +113,7 @@ export async function POST(req: Request) {
     fetch("https://api.hubapi.com/crm/v3/objects/contacts", {
       method: "POST",
       headers: { Authorization: `Bearer ${hub}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ properties: { email: d.email, firstname, lastname: rest.join(" "), phone: d.phone, company: d.organisation, jobtitle: d.role, hs_lead_status: "NEW" } }),
+      body: JSON.stringify({ properties: { email: d.email, firstname, lastname: rest.join(" "), phone: d.phone, company: d.organisation, hs_lead_status: "NEW" } }),
     }).catch((e) => console.error("[enquiry] HubSpot error", e));
   }
 

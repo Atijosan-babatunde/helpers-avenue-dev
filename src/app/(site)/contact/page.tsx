@@ -4,10 +4,10 @@ import { PresetLink, Reveal } from "@/components/client";
 import { ContactSection, PageHero } from "@/components/sections";
 import { SectionHeader } from "@/components/ui";
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
-import { img, pad } from "@/lib/utils";
+import { img } from "@/lib/utils";
 
 export const metadata = pageMeta({
-  title: "Contact Helpers Avenue | Norwich, Norfolk",
+  title: "Contact & Make a Referral",
   description: `Call ${site.phone.display}, email ${site.email} or send a confidential enquiry. Based at 33 Earlham West Centre, Norwich, supporting Norwich, Watton and Norfolk.`,
   path: "/contact/",
   image: img("contact-chat"),
@@ -20,9 +20,9 @@ export default function Contact() {
         image="contact-chat"
         focus="30% 30%"
         alt="A smiling man chatting with a Helpers Avenue team member across a table in a bright room"
-        h1="Contact Helpers Avenue"
-        tagline="Let’s talk about *what matters to you.*"
-        lead="Whether you are seeking specialist support for yourself, exploring options for a family member or making a professional enquiry, we welcome the opportunity to understand your requirements."
+        h1="Contact & Make a Referral"
+        tagline="Let’s Start *a Conversation.*"
+        lead="Whether you are looking for support for yourself, a family member or an individual you support professionally, we welcome an initial conversation."
         cta="Send us an enquiry"
         crumb="Contact"
       />
@@ -67,7 +67,7 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-center text-sm text-ink-600">If you require emergency assistance, please use the appropriate emergency or urgent service rather than this website form.</p>
+          <p className="mt-5 text-center text-sm text-ink-600">This is not an emergency service. If someone is in immediate danger, call 999.</p>
         </div>
       </section>
 
@@ -76,20 +76,17 @@ export default function Contact() {
           <SectionHeader eyebrow="How can we help?" title="The right way in *for your enquiry.*" />
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {[
-              ["family", "heart", "For you or your family", "Individuals, family members and representatives exploring specialist support.", "Start a family enquiry"],
-              ["professional", "building", "For professionals", "Case managers, social workers, NHS teams, solicitors, deputies and commissioners.", "Start a placement enquiry"],
+              ["family", "heart", "For you or your family", "Individuals, family members, advocates and representatives exploring specialist support.", "Talk to Our Team"],
+              ["professional", "building", "For professionals", "Commissioners, NHS teams, social workers, case managers, solicitors and deputies.", "Make a Professional Referral"],
             ].map(([as, icon, t, d, cta], i) => (
               <Reveal as="li" key={as} delay={i * 90}>
                 <PresetLink
                   as={as}
                   className="group card flex h-full flex-col p-7 transition hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white">
-                      <Icon name={icon} />
-                    </span>
-                    <span className="font-serif text-3xl italic text-ink-900/15">{pad(i + 1)}</span>
-                  </div>
+                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white">
+                    <Icon name={icon} />
+                  </span>
                   <h3 className="mt-6 text-xl font-bold">{t}</h3>
                   <p className="mt-2 flex-1 text-ink-600">{d}</p>
                   <span className="link-arrow mt-6">
@@ -108,9 +105,9 @@ export default function Contact() {
             <SectionHeader eyebrow="Next steps" title="What happens *after you get in touch.*" align="left" />
             <ol className="mt-8 grid gap-4">
               {[
-                "We review your enquiry and get back to you to arrange a conversation.",
-                "We talk through the person, their needs and the support considered.",
-                "Where suitable, you receive a clear proposal before anything begins.",
+                "A member of our team responds using the contact details you provided.",
+                "We listen to your requirements and explain the next steps.",
+                "We agree a secure process for sharing any detailed assessment information.",
               ].map((t, i) => (
                 <li key={t} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-soft">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-600 font-bold text-white">{i + 1}</span>
@@ -143,7 +140,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <ContactSection eyebrow="Contact" title="Tell us *what you are looking for.*" lead="We can discuss your circumstances, the type of support required and whether Helpers Avenue may be suitable." />
+      <ContactSection
+        eyebrow="Contact & make a referral"
+        title="Let’s Start *a Conversation.*"
+        lead="Tell us the broad type of arrangement you are exploring and how we can contact you. We will agree an appropriate secure route for any further information needed."
+      />
       <JsonLd data={breadcrumbLd([{ name: "Contact", path: "/contact/" }])} />
     </>
   );

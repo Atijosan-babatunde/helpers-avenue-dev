@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { vacancy } from "./vacancy";
 
 const altField = defineField({
   name: "alt",
@@ -70,4 +71,4 @@ export const post = defineType({
   preview: { select: { title: "title", subtitle: "category", media: "mainImage" } },
 });
 
-export const schemaTypes = [post];
+export const schemaTypes = [post, vacancy];

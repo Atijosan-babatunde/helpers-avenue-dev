@@ -5,7 +5,8 @@
 export const site = {
   name: "Helpers Avenue",
   legalName: "Helpers Avenue Ltd",
-  tagline: "Empowering Independence. Enriching Lives.",
+  tagline: "Exceptional Support. A Life of Possibilities.",
+  founded: 2018,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://helpersavenue.co.uk",
   phone: { display: "01603 555220", href: "tel:+441603555220", e164: "+441603555220" },
   email: "info@helpersavenue.co.uk",
@@ -31,7 +32,8 @@ export const site = {
     short: "Sep 2019",
     url: "https://www.cqc.org.uk/location/1-5469111509",
     locationId: "1-5469111509",
-    note: "A 2023 review did not reassess the rating.",
+    registrationUrl: "https://www.cqc.org.uk/location/1-5469111509/registration-info",
+    note: "A review on 6 July 2023 did not reassess the rating.",
   },
 };
 
@@ -48,49 +50,68 @@ export const serviceNav: (NavLink & { icon: string })[] = [
     icon: "home",
   },
   {
-    label: "Specialist Complex Care and Support",
+    label: "Specialist Complex Care & Support",
     href: "/specialist-complex-care/",
     description: "Complex needs. Personalised solutions.",
     icon: "heart",
   },
   {
-    label: "Learning Disability and Autism Support",
+    label: "Learning Disability & Autism Support",
     href: "/learning-disability-autism-support/",
     description: "Celebrating individuality. Building confidence.",
     icon: "sparkles",
   },
+];
+
+/** Shown beside the three core services in menus: who we support, and services still in development. */
+export const moreServiceNav: (NavLink & { icon: string })[] = [
   {
-    label: "Respite and Short Breaks",
+    label: "Who We Support",
+    href: "/who-we-support/",
+    description: "Learning disabilities, autism, mental health and complex needs.",
+    icon: "users",
+  },
+  {
+    label: "Our Development",
     href: "/respite-short-breaks/",
-    description: "Time to recharge. Opportunities to enjoy.",
-    icon: "sun",
+    description: "Residential care and short breaks, in development.",
+    icon: "sprout",
   },
 ];
 
 export const aboutNav: NavLink[] = [
   { label: "About & Standards", href: "/about/", description: "Who we are and what we believe." },
   { label: "Our leadership", href: "/about/#leadership", description: "The people guiding our vision." },
-  { label: "Quality & safety", href: "/quality-and-safety/", description: "Our CQC rating, registration and safeguarding." },
-  { label: "How we work", href: "/how-we-work/", description: "Six clear steps from first contact." },
-  { label: "Blog", href: "/blog/", description: "News, guides and stories from our team." },
+  { label: "Quality & safety", href: "/quality-and-safety/", description: "Our CQC registration, rating and safeguarding." },
+  { label: "How we work", href: "/how-we-work/", description: "Five steps, from the first conversation." },
+  { label: "FAQs", href: "/frequently-asked-questions/", description: "Clear answers to common questions." },
+  { label: "Careers", href: "/careers/", description: "Exceptional people. Meaningful careers." },
+  { label: "Insights & Resources", href: "/blog/", description: "Guides and news from our team." },
 ];
 
 export const primaryNav: NavLink[] = [
+  { label: "Who We Support", href: "/who-we-support/" },
+  { label: "Accommodation", href: "/accommodation-opportunities/" },
+  { label: "For Families", href: "/private-support/" },
+  { label: "For Professionals", href: "/professional-referrals/" },
+];
+
+/** The header's main call to action. */
+export const referralLink: NavLink = { label: "Make a Referral", href: "/professional-referrals/#contact" };
+
+export const footerExplore: NavLink[] = [
+  { label: "Who we support", href: "/who-we-support/" },
   { label: "Accommodation", href: "/accommodation-opportunities/" },
   { label: "For families", href: "/private-support/" },
   { label: "For professionals", href: "/professional-referrals/" },
-];
-
-export const footerExplore: NavLink[] = [
   { label: "About & Standards", href: "/about/" },
   { label: "Quality & safety", href: "/quality-and-safety/" },
   { label: "How we work", href: "/how-we-work/" },
-  { label: "Accommodation", href: "/accommodation-opportunities/" },
-  { label: "For families", href: "/private-support/" },
-  { label: "For professionals", href: "/professional-referrals/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "Questions", href: "/#faq" },
-  { label: "Contact", href: "/contact/" },
+  { label: "FAQs", href: "/frequently-asked-questions/" },
+  { label: "Careers", href: "/careers/" },
+  { label: "Insights & Resources", href: "/blog/" },
+  { label: "Our development", href: "/respite-short-breaks/" },
+  { label: "Contact & make a referral", href: "/contact/" },
 ];
 
 export const legalNav: NavLink[] = [

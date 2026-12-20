@@ -6,9 +6,9 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Supported Living & Complex Care Norfolk | Helpers Avenue", template: `%s | ${site.name}` },
+  title: { default: "Specialist Supported Living & Complex Care Norfolk | Helpers Avenue", template: `%s | ${site.name}` },
   description:
-    "Specialist supported living, complex care, learning disability and autism support, and respite in Norwich, Watton and Norfolk. CQC rated Good.",
+    "Personalised supported living and complex care for adults with learning disabilities, autism, mental health conditions and complex needs in Norwich, Watton and Norfolk.",
   applicationName: site.name,
   formatDetection: { telephone: true, email: true, address: true },
   icons: { icon: "/brand/icon.png", apple: "/brand/apple-icon.png" },

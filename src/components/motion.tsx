@@ -62,7 +62,7 @@ export function BackToTop() {
  * The "jump to a service" chips on the home page. They stay pinned under the menu while you read
  * the services, and the chip for the service on screen lights up.
  */
-export function ServiceJumpNav({ items }: { items: { id: string; label: string; n: string }[] }) {
+export function ServiceJumpNav({ items }: { items: { id: string; label: string }[] }) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -101,7 +101,7 @@ export function ServiceJumpNav({ items }: { items: { id: string; label: string; 
                   on ? "border-brand-600 bg-brand-600 text-white shadow-soft" : "border-ink-900/10 bg-white text-ink-800 hover:border-brand-600 hover:text-brand-700",
                 )}
               >
-                <span className={cn("font-serif italic", on ? "text-white/80" : "text-brand-600")}>{s.n}</span> {s.label}
+                {s.label}
               </a>
             </li>
           );

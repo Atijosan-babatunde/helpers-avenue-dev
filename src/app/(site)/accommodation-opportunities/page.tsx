@@ -1,17 +1,16 @@
 import { properties } from "@/content/properties";
 import { Icon } from "@/components/Icon";
-import { PhotoGallery } from "@/components/PhotoGallery";
 import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/client";
 import { ContactSection, PageHero } from "@/components/sections";
 import { CtaLink, Note, SectionHeader } from "@/components/ui";
 import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
-import { img, pad } from "@/lib/utils";
+import { img } from "@/lib/utils";
 
 export const metadata = pageMeta({
-  title: "Supported Living Accommodation in Norwich & Watton",
+  title: "Supported Living Accommodation Norfolk",
   description:
-    "Accommodation and bespoke placement opportunities in Norwich and Watton for suitable supported living arrangements. Housing, tenancy rights and support discussed separately.",
+    "Explore potential supported living accommodation in Watton and Norwich, Norfolk. Housing and care agreed separately, with choice, suitability and housing rights at the centre.",
   path: "/accommodation-opportunities/",
   image: img("kitchen-tray"),
 });
@@ -22,16 +21,20 @@ export default function Accommodation() {
       <PageHero
         image="kitchen-tray"
         alt="A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her"
-        h1="Accommodation & Bespoke Placement Opportunities in Norfolk"
-        tagline="The right home, *explored around the person.*"
-        lead="We can explore accommodation opportunities in Norwich and Watton for individuals whose assessed needs may be suitable for a tailored supported living arrangement. Housing provision, tenancy rights and care support are discussed transparently and separately."
-        cta="Discuss a potential placement"
-        crumb="Accommodation opportunities"
+        h1="Supported Living Accommodation in Norfolk"
+        tagline="A Place to *Feel at Home.*"
+        lead="We recognise the importance of living somewhere that feels comfortable, secure and personal. We can explore potential housing opportunities in Watton and Norwich for individuals considering a tailored supported living arrangement."
+        cta="Discuss a Placement"
+        crumb="Accommodation"
       />
 
       <section className="py-20 md:py-28">
         <div className="container-x">
-          <SectionHeader eyebrow="Opportunities we can discuss" title="Norwich *and Watton.*" lead="Each home is considered for a suitable arrangement only after assessment. Ask us what is currently available." />
+          <SectionHeader
+            eyebrow="Our homes"
+            title="Watton *and Norwich.*"
+            lead="Housing and care are agreed separately, with individual choice, suitability and housing rights at the centre. Availability and suitability are considered through individual assessment."
+          />
           <ul className="mt-12 grid gap-6 md:grid-cols-2">
             {properties.map((p, i) => (
               <Reveal as="li" key={p.id} delay={i * 100}>
@@ -39,27 +42,10 @@ export default function Accommodation() {
               </Reveal>
             ))}
           </ul>
-
-          {properties
-            .filter((p) => p.rooms.length > 0)
-            .map((p) => (
-              <section key={p.id} id={`inside-${p.id}`} aria-labelledby={`inside-${p.id}-title`} className="mt-16 scroll-mt-32 rounded-[2rem] bg-sand-50 p-5 md:p-10">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="max-w-2xl">
-                    <p className="chip bg-white text-ink-700">
-                      <Icon name="pin" className="size-3.5 text-brand-600" /> {p.town}
-                    </p>
-                    <h3 id={`inside-${p.id}-title`} className="mt-3 text-2xl font-extrabold tracking-tight md:text-3xl">
-                      Inside the {p.town} {p.title.toLowerCase()}
-                    </h3>
-                  </div>
-                  <p className="text-sm font-semibold text-ink-500">{p.rooms.length} photos · tap any photo to see it larger</p>
-                </div>
-                <div className="mt-6 md:mt-8">
-                  <PhotoGallery photos={p.rooms} home={`${p.town} ${p.title.toLowerCase()}`} />
-                </div>
-              </section>
-            ))}
+          <p className="mt-6 flex items-start gap-3 text-sm text-ink-600">
+            <Icon name="image" className="mt-0.5 size-4 shrink-0 text-brand-600" />
+            All photographs are genuine and show the actual homes. Open a home to see every room.
+          </p>
         </div>
       </section>
 
@@ -90,19 +76,18 @@ export default function Accommodation() {
               <Icon name="scale" className="size-4" /> Agreed separately
             </span>
           </div>
-          <ol className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
             {[
               ["Your home, your tenancy", "Where a home is part of an arrangement, the housing agreement and its rights are separate from the support, and we explain both clearly."],
               ["Assessment comes first", "We assess needs and suitability before any home is offered. We cannot promise a placement before then."],
-              ["Nothing assumed", "Whether a home is shared or lived in alone is decided after assessment, with the person’s own views at the centre."],
-            ].map(([t, d], i) => (
+              ["Genuine choice", "Individuals should have genuine choice over their care provider. Whether a home is shared is decided after assessment, with the person’s own views at the centre."],
+            ].map(([t, d]) => (
               <li key={t} className="rounded-3xl bg-white/70 p-6">
-                <span className="font-serif text-3xl italic text-brand-600">{pad(i + 1)}</span>
-                <h3 className="h-card mt-3">{t}</h3>
+                <h3 className="h-card">{t}</h3>
                 <p className="mt-2 text-ink-600">{d}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -116,7 +101,7 @@ export default function Accommodation() {
               <Note>Each enquiry is considered individually. We cannot promise a home or a start date before assessment.</Note>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <CtaLink href="#contact">Discuss a potential placement</CtaLink>
+              <CtaLink href="#contact">Discuss a Placement</CtaLink>
               <CtaLink href="/professional-referrals/" variant="ghost">
                 How referrals work
               </CtaLink>
@@ -126,7 +111,7 @@ export default function Accommodation() {
             {[
               ["clipboard", "The person’s assessed support needs"],
               ["users", "Their wishes, and how they would get on with anyone they might live with"],
-              ["accessibility", "Accessibility and any adaptations"],
+              ["accessibility", "Accessibility needs and any adaptations required"],
               ["user", "The staffing the arrangement would need"],
               ["file", "Funding for the housing and the support"],
               ["scale", "The housing agreement itself"],
@@ -143,12 +128,12 @@ export default function Accommodation() {
       </section>
 
       <ContactSection
-        eyebrow="Accommodation opportunities"
-        title="Discuss a *potential placement.*"
+        eyebrow="Accommodation"
+        title="Discuss a placement *or arrange a viewing.*"
         lead="Tell us about the person and the arrangement you are exploring. Please do not include names or medical details: we agree a secure way to share those after a first conversation."
-        preset={{ as: "professional", service: "Supported Living" }}
+        preset={{ service: "Accommodation" }}
       />
-      <JsonLd data={breadcrumbLd([{ name: "Accommodation opportunities", path: "/accommodation-opportunities/" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Accommodation", path: "/accommodation-opportunities/" }])} />
     </>
   );
 }

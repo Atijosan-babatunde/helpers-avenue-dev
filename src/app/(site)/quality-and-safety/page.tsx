@@ -10,12 +10,23 @@ import { breadcrumbLd, JsonLd, pageMeta } from "@/lib/seo";
 import { img } from "@/lib/utils";
 
 export const metadata = pageMeta({
-  title: "Quality & Safety: Rated Good by the CQC",
+  title: "Quality, Safety & Governance",
   description:
-    "Helpers Avenue is rated Good by the CQC in all five areas. What our registration covers, how we keep people safe and how to raise a concern.",
+    "Helpers Avenue Ltd is registered with the CQC for personal care and rated Good. Safer recruitment, training, safeguarding, consent, quality improvement and how to raise a concern.",
   path: "/quality-and-safety/",
   image: img("hero-tablet"),
 });
+
+/** Quality areas from the implementation pack, section 24. Management to verify before each update. */
+const practice = [
+  ["Safer recruitment", "Identity, right-to-work and suitability checks, references and appropriate DBS checks.", "user"],
+  ["Training and competence", "Induction, specialist learning, assessed role-specific competence, supervision and review.", "graduation"],
+  ["Safeguarding", "Recognising and reporting concerns, following safeguarding procedures and local routes.", "shield"],
+  ["Consent and rights", "The Mental Capacity Act, individual preferences, least restrictive practice and reasonable adjustments.", "scale"],
+  ["Healthcare tasks", "Only within our confirmed scope, with appropriate oversight, lawful delegation where required, training and clear escalation.", "stethoscope"],
+  ["Quality improvement", "Reviews, audits, supervision, feedback and action plans.", "gauge"],
+  ["Complaints", "Clear ways to raise concerns, with set response times and independent escalation.", "message"],
+];
 
 const fiveQuestions = [
   ["Safe", "People are protected from abuse and avoidable harm.", "shield"],
@@ -31,9 +42,9 @@ export default function Quality() {
       <PageHero
         image="hero-tablet"
         alt="A young woman wearing pink headphones smiling at a tablet on the sofa with her support worker"
-        h1="Quality & Safety"
-        tagline="Safe, honest support *you can check for yourself.*"
-        lead="Our CQC rating, what we are registered to do, how we keep people safe and how to raise a concern, all in one place."
+        h1="Quality, Safety & Governance"
+        tagline="Quality That Starts *With the Individual.*"
+        lead="Our commitment is to deliver support that is safe, compassionate, respectful and responsive."
         cta="Ask us a question"
         crumb="Quality & safety"
       />
@@ -41,18 +52,40 @@ export default function Quality() {
       <section className="py-20 md:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-2">
           <p className="text-3xl font-extrabold leading-tight tracking-tight">
-            Families and professionals need to know that support is <em className="accent text-brand-600">safe, well run and honest about its limits.</em>
+            Our commitment is to deliver support that is <em className="accent text-brand-600">safe, compassionate, respectful and responsive.</em>
           </p>
           <div className="prose-body grid gap-4">
-            <p>Helpers Avenue is registered with the Care Quality Commission (CQC), the independent regulator of health and social care in England. The CQC inspects our service and publishes what it finds.</p>
-            <p>This page sets out our rating, what our registration covers and does not cover, and what to do if you are worried about someone or unhappy with our support.</p>
+            <p>We recognise the importance of appropriate staffing, clear accountability, safeguarding, careful planning and learning from feedback.</p>
+            <p>
+              {site.legalName} is registered with the Care Quality Commission (CQC) for the regulated activity of personal care. Our focus is specialist supported living and personalised support for
+              adults with learning disabilities, autism, mental health conditions and complex needs.
+            </p>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-20 md:pb-28">
+        <div className="container-x">
+          <SectionHeader eyebrow="Our practical approach" title="How quality *is built in.*" />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {practice.map(([t, d, i], n) => (
+              <Reveal as="li" key={t} delay={(n % 3) * 70} className="card flex gap-4 p-6">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                  <Icon name={i} />
+                </span>
+                <div>
+                  <h3 className="h-card">{t}</h3>
+                  <p className="mt-1.5 text-ink-600">{d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="bg-mint-50 py-20 md:py-28">
         <div className="container-x">
-          <SectionHeader eyebrow="Our CQC rating" title="Rated Good *in all five areas.*" lead="The CQC asks five questions of every service it inspects. At our last inspection, it rated us Good for each one." />
+          <SectionHeader eyebrow="Our CQC rating" title="Our CQC *rating.*" lead="Our public CQC profile records an overall rating of Good, with an inspection report published 19 September 2019. A review on 6 July 2023 did not reassess the rating." />
           <div className="mt-12 grid gap-6 lg:grid-cols-[22rem_1fr]">
             <a href={site.cqc.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col justify-between rounded-[2rem] bg-[#1f7a46] p-8 text-white shadow-lift transition hover:-translate-y-1">
               <div>
@@ -61,7 +94,7 @@ export default function Quality() {
                 <p className="mt-3 text-white/80">Report published {site.cqc.published}. {site.cqc.note}</p>
               </div>
               <span className="mt-10 inline-flex items-center gap-2 font-bold">
-                Read the full CQC report <Icon name="external" className="size-4 transition group-hover:translate-x-0.5" />
+                Read the CQC report <Icon name="external" className="size-4 transition group-hover:translate-x-0.5" />
               </span>
             </a>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
@@ -91,9 +124,9 @@ export default function Quality() {
               <ul className="mt-5 grid gap-3 text-ink-700">
                 {[
                   "Personal care, our CQC-regulated activity",
-                  "Supported living: support in the person’s own home, with housing arranged separately",
-                  "Specialist support for adults with learning disabilities, autism and complex needs",
-                  "Health-related tasks only when a qualified healthcare professional delegates them, after training and sign-off",
+                  "Supported living, listed as a service type: housing and care are arranged separately",
+                  "Specialist support for adults with learning disabilities, autism, mental health conditions and complex needs",
+                  "Healthcare-related tasks only within our confirmed scope, with lawful delegation, oversight, training and assessed competence",
                 ].map((t) => (
                   <CheckItem key={t}>{t}</CheckItem>
                 ))}
@@ -102,7 +135,12 @@ export default function Quality() {
             <div className="card bg-sand-50 p-8">
               <h3 className="text-xl font-bold">What we don’t offer</h3>
               <ul className="mt-5 grid gap-3 text-ink-700">
-                {["Nursing care or clinical treatment", "Residential care or a care home", "Housing as part of a support agreement: the two are agreed separately", "An emergency or same-day response service"].map((t) => (
+                {[
+                  "Nursing care or clinical treatment",
+                  "Residential care or short breaks: these are in development and not yet available",
+                  "Housing as part of a support agreement: the two are agreed separately",
+                  "An emergency or same-day response service",
+                ].map((t) => (
                   <li key={t} className="flex gap-3">
                     <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-red-50 text-red-700">
                       <Icon name="x" className="size-3.5" strokeWidth={3} />

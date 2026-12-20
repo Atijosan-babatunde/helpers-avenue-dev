@@ -26,7 +26,7 @@ export const imageUrl = (img: SanityImage | undefined, w: number, h?: number) =>
 async function query<T>(groq: string, params: Record<string, string> = {}, fallback: T): Promise<T> {
   if (!client) return fallback;
   try {
-    return await client.fetch<T>(groq, params, { next: { revalidate: 60, tags: ["post"] } });
+    return await client.fetch<T>(groq, params, { next: { revalidate: 60, tags: ["post", "vacancy"] } });
   } catch (err) {
     console.error("Sanity fetch failed", err);
     return fallback;
@@ -40,3 +40,13 @@ export const getPosts = () =>
 
 export const getPost = (slug: string) =>
   query<Post | null>(`*[_type == "post" && slug.current == $slug && publishedAt <= now()][0] { ${summary}, body }`, { slug }, null);
+
+export type Vacancy = { _id: string; title: string; location: string; pay: string; hours: string; closingDate: string; summary: string; eligibility: string; applyUrl?: string };
+
+/** Open vacancies only: anything past its closing date is hidden automatically. */
+export const getVacancies = () =>
+  query<Vacancy[]>(
+    `*[_type == "vacancy" && closingDate >= $today] | order(closingDate asc) { _id, title, location, pay, hours, closingDate, summary, eligibility, applyUrl }`,
+    { today: new Date().toISOString().slice(0, 10) },
+    [],
+  );

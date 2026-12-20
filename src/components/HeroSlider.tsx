@@ -3,14 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { HeroSlide } from "@/content/home";
+import { heroH1, type HeroSlide } from "@/content/home";
 import { cn, img } from "@/lib/utils";
 import { Icon } from "./Icon";
 
 const DURATION = 7000;
 
 /**
- * Home page photo slider. On large screens the photo fills the right of the hero and fades into
+ * Home page photo slider. No slide numbers: the current slide shows its name, the others a dot.
+ * On large screens the photo fills the right of the hero and fades into
  * the text on the left, so the words never cover anyone's face. On phones the photo sits on top.
  * Every slide's text shares one grid cell, so the height never jumps between slides.
  */
@@ -51,7 +52,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <section aria-roledescription="carousel" aria-label="Introducing Helpers Avenue" className="relative isolate overflow-hidden bg-ink-950 text-white">
-      <h1 className="sr-only">Helpers Avenue: specialist supported living and complex care in Norfolk</h1>
+      <h1 className="sr-only">{heroH1}</h1>
 
       {/* Photos */}
       <div className="relative -z-10 aspect-[4/3] w-full overflow-hidden sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[72%]">
@@ -134,12 +135,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                     setPaused(true);
                   }}
                   className={cn(
-                    "relative flex h-11 items-center gap-2 overflow-hidden rounded-full px-4 text-[0.95rem] font-semibold transition",
+                    "relative flex h-11 min-w-11 items-center justify-center gap-2 overflow-hidden rounded-full px-4 text-[0.95rem] font-semibold transition",
                     n === i ? "bg-white/15 text-white" : "text-white/80 hover:text-white",
                   )}
                 >
-                  <span className="tabular-nums">0{n + 1}</span>
-                  {n === i && <span className="whitespace-nowrap">{sl.label}</span>}
+                  {n === i ? <span className="whitespace-nowrap">{sl.label}</span> : <span aria-hidden className="block size-2 rounded-full bg-white/60" />}
                   {n === i && !paused && (
                     <span key={`p-${i}`} aria-hidden className="absolute inset-x-4 bottom-1 h-[2px] origin-left rounded-full bg-gold-300 animate-progress" style={{ animationDuration: `${DURATION}ms` }} />
                   )}

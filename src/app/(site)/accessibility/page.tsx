@@ -27,12 +27,12 @@ export default function Accessibility() {
                 <li>Use it on screens as narrow as a small phone (320 pixels).</li>
                 <li>Skip straight to the main content with the “Skip to main content” link, and see where you are with a clear focus outline.</li>
                 <li>Use every menu, the search and the enquiry form with a keyboard alone.</li>
-                <li>Turn movement off: the website follows the “reduce motion” setting on your phone or computer, and the home page slideshow can be paused.</li>
+                <li>Turn movement off: the website follows the “reduce motion” setting on your phone or computer, and nothing moves or plays by itself. Our introduction video has captions and only plays when you press play.</li>
                 <li>Read text with strong contrast against its background.</li>
                 <li>Fill in the enquiry form in short steps, with clear labels and error messages.</li>
                 <li>Print any page cleanly, without menus and forms.</li>
               </ul>
-              <p>The drawn “Example” support plans next to our services are illustrations, so screen readers skip them. The words beside them say the same thing.</p>
+              <p>Some pictures are illustrations rather than photographs, and are labelled “Illustration”. Photographs of our accommodation are genuine photographs of the actual homes.</p>
             </>
           ),
         },

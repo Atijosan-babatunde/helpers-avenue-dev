@@ -1,20 +1,14 @@
 import type { Faq } from "./faqs";
-import { complexCareFaqs, ldaFaqs, respiteFaqs, supportedLivingFaqs } from "./faqs";
+import { complexCareFaqs, ldaFaqs, supportedLivingFaqs } from "./faqs";
 
-export type ServiceSlug =
-  | "specialist-supported-living"
-  | "specialist-complex-care"
-  | "learning-disability-autism-support"
-  | "respite-short-breaks";
+/**
+ * The three current specialist services, with copy from the owner's implementation pack
+ * (sections 9 to 11). Residential care and short breaks are in development and have their
+ * own page at /respite-short-breaks/, so they are not listed here.
+ */
+export type ServiceSlug = "specialist-supported-living" | "specialist-complex-care" | "learning-disability-autism-support";
 
-export type EnquiryService =
-  | "Supported Living"
-  | "Complex Care"
-  | "Learning Disability & Autism"
-  | "Respite & Short Breaks"
-  | "Unsure, please advise";
-
-export type ExampleCardKind = "week" | "plan" | "about" | "break";
+export type EnquiryService = "Supported living" | "Complex support" | "Accommodation" | "Future service" | "Other";
 
 export type Block =
   | { kind: "prose"; id: string; nav: string; title: string; paras: string[] }
@@ -32,52 +26,38 @@ export type Block =
       note?: string;
       link?: { label: string; href: string };
     }
-  | { kind: "numbered"; id: string; nav: string; title: string; intro?: string; items: string[]; note?: string }
   | { kind: "notOffered"; id: string; nav: string; title: string; items: string[] }
   | { kind: "callout"; id: string; title: string; paras: string[]; cta: string; link?: { label: string; href: string } };
 
-export type Step = { title: string; text: string };
-
 export type Service = {
   slug: ServiceSlug;
-  number: string;
   name: string;
   shortName: string;
-  enquiryService: EnquiryService;
+  enquiryService?: EnquiryService;
+  /** Shown in the browser tab; " | Helpers Avenue" is added automatically. */
   metaTitle: string;
   metaDescription: string;
-  /** used on the home page service rail */
-  home: { kicker: string; tagline: string; summary: string; whoFor: string; cta: string; explore: string };
+  /** Used on home page cards and in the support finder. */
+  home: { tagline: string; summary: string; explore: string };
   relatedBlurb: string;
   hero: {
     image: string;
     alt: string;
     h1: string;
-    tagline: [string, string, string];
+    tagline: string;
     lead: string;
     cta: string;
-    cqcBadge: boolean;
+    secondary?: { label: string; href: string };
   };
-  card: ExampleCardKind;
-  cardCaption: string;
+  /** A short "at a glance" list beside the introduction. */
+  keyPoints: string[];
   sidebarTitle: string;
   intro: string[];
   blocks: Block[];
-  approach?: { title: string; steps: Step[] };
   faqTitle: string;
   faqs: Faq[];
   related: { eyebrow: string; title: string; slugs: ServiceSlug[] };
   contact: { eyebrow: string; title: string; lead: string };
-};
-
-export const defaultApproach: { title: string; steps: Step[] } = {
-  title: "How we approach *every arrangement.*",
-  steps: [
-    { title: "We listen", text: "To the person’s needs, history, communication preferences and personal goals." },
-    { title: "We explore", text: "Suitability, support needs, any risks and which professionals should be involved." },
-    { title: "We plan", text: "Where it’s right, an individual support proposal built around the person." },
-    { title: "We review", text: "Keeping support in step with the person’s needs and wishes as they change." },
-  ],
 };
 
 const notOfferedTitle = "What we *don’t offer.*";
@@ -85,54 +65,80 @@ const notOfferedTitle = "What we *don’t offer.*";
 export const services: Service[] = [
   {
     slug: "specialist-supported-living",
-    number: "01",
     name: "Specialist Supported Living",
     shortName: "Supported Living",
-    enquiryService: "Supported Living",
-    metaTitle: "Specialist Supported Living in Norfolk",
+    enquiryService: "Supported living",
+    metaTitle: "Specialist Supported Living Norfolk",
     metaDescription:
-      "Specialist supported living in Norwich, Watton and Norfolk for adults with learning disabilities, autism and other assessed needs. Your home. Your choices. Your life.",
+      "Explore individualised supported living for adults with learning disabilities, autism, mental health conditions and assessed complex needs in Norwich, Watton and Norfolk.",
     home: {
-      kicker: "Specialist support",
       tagline: "Your Home. Your Choices. Your Life.",
-      summary:
-        "Individualised support that helps people live as independently as possible, build confidence and participate in their communities. A place to live should be somewhere a person feels comfortable, secure and respected, and able to build a life of their own.",
-      whoFor:
-        "Adults with learning disabilities, autism or other assessed needs who want to live in their own home, with support built around them.",
-      cta: "Discuss your support needs",
+      summary: "Individually designed support to help people live as independently as possible.",
       explore: "Explore Supported Living",
     },
-    relatedBlurb:
-      "Individualised support that helps people live as independently as possible, build confidence and take part in their communities.",
+    relatedBlurb: "Individually designed support to help people live as independently as possible.",
     hero: {
       image: "hero-baking",
       alt: "A young woman mixing cake batter in her kitchen with her support worker beside her",
-      h1: "Specialist Supported Living for Adults in Norfolk",
-      tagline: ["Your home.", "Your choices.", "Your life."],
+      h1: "Specialist Supported Living in Norfolk",
+      tagline: "Your Home. Your Choices. *Your Life.*",
       lead:
-        "A home should feel like home. Our approach helps adults with learning disabilities, autism and other assessed support needs build independence, make choices and enjoy meaningful routines, relationships and community life. We explore the right support and suitable housing arrangements separately.",
-      cta: "Discuss supported living suitability",
-      cqcBadge: true,
+        "We believe a home is more than a place to live. It is somewhere a person belongs, feels respected and has the freedom to make everyday choices.",
+      cta: "Discuss Supported Living",
+      secondary: { label: "View Accommodation", href: "/accommodation-opportunities/" },
     },
-    card: "week",
-    cardCaption: "How support is planned: around the person.",
+    keyPoints: [
+      "Support designed around the individual",
+      "Housing and care are separate arrangements",
+      "Genuine choice over the care provider",
+      "Nothing confirmed before assessment and agreement",
+    ],
     sidebarTitle: "Talk to us about supported living",
     intro: [
-      "At Helpers Avenue, we believe the right support can make a real difference to how a person experiences everyday life.",
-      "Our specialist supported living approach helps adults with additional support needs live in suitable accommodation while keeping as much choice, independence and control as possible.",
-      "A place to live should be more than somewhere to receive support. It should be somewhere a person feels comfortable, secure and respected, and able to build a life of their own.",
+      "We believe a home is more than a place to live. It is somewhere a person belongs, feels respected and has the freedom to make everyday choices.",
+      "Our specialist supported living approach is designed around the individual, supporting adults with learning disabilities, autism, mental health conditions and other assessed needs to live as independently as possible.",
     ],
     blocks: [
       {
-        kind: "prose",
-        id: "what-is-supported-living",
-        nav: "What it is",
-        title: "What is *supported living?*",
-        paras: [
-          "Supported living means a person lives in their own home, or another suitable place, and receives support tailored to their needs. The aim is greater independence and real choice in everyday life.",
-          "Arrangements vary a great deal with each person’s needs, circumstances and assessed requirements. Some people benefit from help developing practical skills and routines. Others need more structured or continuous support.",
-          "We design support around the individual, rather than expecting the individual to fit a standard service model.",
+        kind: "features",
+        id: "what-support-may-include",
+        nav: "What support may include",
+        title: "What support *may include.*",
+        intro: "Depending on individual needs and preferences, support may include:",
+        items: [
+          { icon: "hand", title: "Personal care", text: "Respectful support with personal care, in the way the person prefers." },
+          { icon: "calendar", title: "Everyday routines", text: "Building and keeping the routines that make daily life work." },
+          { icon: "home", title: "Meal preparation and living skills", text: "Cooking, shopping, household tasks and other independent living skills." },
+          { icon: "message", title: "Communication and choices", text: "Understanding how the person communicates and supporting them to manage their own choices." },
+          { icon: "users", title: "Community participation", text: "Taking part in activities, interests and the life of the local community." },
+          { icon: "heart", title: "Meaningful relationships", text: "Keeping in touch with family and friends and building new connections." },
         ],
+      },
+      {
+        kind: "prose",
+        id: "staffing",
+        nav: "Staffing arrangements",
+        title: "Support at the *right level.*",
+        paras: [
+          "We can explore structured support, dedicated staffing, waking nights and 24-hour arrangements, where suitable, funded and operationally achievable.",
+          "Staffing is set by assessment and reviewed as needs change. It is never assumed.",
+        ],
+      },
+      {
+        kind: "illustrated",
+        id: "a-home-with-choice-and-control",
+        nav: "A home with choice and control",
+        title: "A home with *choice and control.*",
+        bullets: [
+          "Housing and care are separate arrangements.",
+          "We work with the person and relevant partners to explore housing suitability, tenancy rights, compatibility and separately agreed support.",
+          "Individuals should have genuine choice over their care provider.",
+          "No placement or start date is confirmed before the necessary assessments and agreements.",
+        ],
+        image: "illustration-cooking",
+        alt: "Illustration: a young man with Down’s syndrome mixing food in a bowl while a supporter laughs with him",
+        illustration: true,
+        link: { label: "Accommodation in Norwich and Watton", href: "/accommodation-opportunities/" },
       },
       {
         kind: "checklist",
@@ -142,62 +148,13 @@ export const services: Service[] = [
         intro: "Specialist supported living may suit adults who:",
         items: [
           "Have learning disabilities or are autistic",
+          "Live with a mental health condition",
           "Have complex or multiple support needs",
-          "Need help with everyday living and keeping routines",
-          "Benefit from structured, consistent support",
           "Want to develop or keep independent living skills",
-          "Would like support to take part in their community",
+          "Benefit from structured, consistent support",
           "Are exploring a move to a more independent way of living",
-          "Need a support arrangement built around their circumstances",
         ],
-        note: "Suitability is always agreed through assessment and discussion.",
-      },
-      {
-        kind: "features",
-        id: "what-support-involves",
-        nav: "What support involves",
-        title: "What support *may involve.*",
-        intro: "Depending on the person’s assessed needs and the agreed arrangement, support may include:",
-        items: [
-          { icon: "home", title: "Everyday living skills", text: "Confidence with daily routines, organisation, household tasks, shopping and other practical activities." },
-          { icon: "compass", title: "Choice and decision-making", text: "Help to express preferences, take part in decisions and have more control over everyday life." },
-          { icon: "users", title: "Community participation", text: "Taking part in activities, hobbies, social life, learning or other things that matter to the person." },
-          { icon: "message", title: "Communication and relationships", text: "Understanding each person’s communication needs and supporting positive relationships." },
-          { icon: "heart", title: "Health and wellbeing", text: "Healthy routines, emotional wellbeing and the right access to community and health services." },
-          { icon: "sprout", title: "Personal development", text: "Working towards personal goals, building confidence and celebrating achievements." },
-          { icon: "clipboard", title: "Structured support planning", text: "Support built on assessed needs, preferences, aspirations and any risks, written down and agreed." },
-        ],
-      },
-      {
-        kind: "illustrated",
-        id: "a-home-should-feel-like-home",
-        nav: "A home that feels like home",
-        title: "A home should *feel like home.*",
-        bullets: [
-          "Where a person lives plays an important part in their wellbeing and independence.",
-          "A good living arrangement respects privacy, personal choice, relationships, daily routines and the person’s identity: a place where they belong and make everyday decisions for themselves.",
-          "If accommodation is part of the picture, we explain clearly what is available, who provides the housing and who provides the support. Housing and support are always kept separate.",
-        ],
-        image: "illustration-cooking",
-        alt: "Illustration: a young man with Down’s syndrome mixing food in a bowl while a supporter laughs with him",
-        illustration: true,
-        link: { label: "Accommodation opportunities in Norwich and Watton", href: "/accommodation-opportunities/" },
-      },
-      {
-        kind: "checklist",
-        id: "example-week",
-        nav: "An example week",
-        title: "What a week of support *might include.*",
-        intro: "Every plan is different. As an example only, support in one week might include:",
-        items: [
-          "Planning the weekly shop and cooking together",
-          "Getting to college, work or a club by bus",
-          "Keeping on top of money and bills",
-          "Seeing family and friends",
-          "Getting to health appointments",
-          "Time alone, when the person wants it",
-        ],
-        note: "An illustration, not a real person’s plan.",
+        note: "Every enquiry is considered individually. Suitability is agreed through assessment and discussion.",
       },
       {
         kind: "notOffered",
@@ -205,177 +162,107 @@ export const services: Service[] = [
         nav: "What we don’t offer",
         title: notOfferedTitle,
         items: [
-          "Nursing care or clinical treatment: we are registered for personal care, not nursing",
-          "Housing as part of the support: where a home is involved, its agreement is separate",
+          "Nursing care or clinical treatment: our regulated activity is personal care",
+          "Housing as part of the support: where a home is involved, it is agreed separately",
           "A home, a placement or a start date before assessment",
         ],
       },
       {
         kind: "callout",
-        id: "for-private-families",
-        title: "For private families",
-        paras: [
-          "If you are considering supported living for an adult family member, you may have questions about independence, suitability, supervision, funding and how the process works.",
-          "We welcome conversations with families who want to understand their options. You don’t need every detail worked out before you get in touch.",
-        ],
-        cta: "Discuss supported living suitability",
-        link: { label: "How private support works", href: "/private-support/" },
+        id: "explore-supported-living",
+        title: "Let’s explore the right support for you or your loved one.",
+        paras: ["You don’t need every answer before the first conversation. We are here to listen and help you explore the options."],
+        cta: "Discuss Supported Living",
+        link: { label: "View Accommodation", href: "/accommodation-opportunities/" },
       },
     ],
-    faqTitle: "Questions families *often ask.*",
+    faqTitle: "Questions *people often ask.*",
     faqs: supportedLivingFaqs,
     related: {
       eyebrow: "Related services",
       title: "More specialist *support.*",
-      slugs: ["specialist-complex-care", "learning-disability-autism-support", "respite-short-breaks"],
+      slugs: ["specialist-complex-care", "learning-disability-autism-support"],
     },
     contact: {
       eyebrow: "Specialist Supported Living",
-      title: "Explore a more personal approach *to supported living.*",
-      lead: "Tell us about the person, their hopes and the support they may need. We’ll talk it through in confidence, with no obligation.",
+      title: "Let’s explore the right support *for you or your loved one.*",
+      lead: "Tell us the broad type of arrangement you are exploring and how we can contact you. A first conversation is not a commitment.",
     },
   },
 
   {
     slug: "specialist-complex-care",
-    number: "02",
-    name: "Specialist Complex Care and Support",
+    name: "Specialist Complex Care & Support",
     shortName: "Complex Care",
-    enquiryService: "Complex Care",
-    metaTitle: "Specialist Complex Care and Support in Norfolk",
+    enquiryService: "Complex support",
+    metaTitle: "Specialist Complex Care Norfolk",
     metaDescription:
-      "Bespoke complex care and support in Norfolk for adults with significant, multiple or changing needs. Careful planning, trained staff and joined-up working.",
+      "Discuss tailored complex support for adults with significant physical, neurological or multiple support needs in Norfolk, subject to assessment.",
     home: {
-      kicker: "Specialist support",
-      tagline: "Complex Needs. Personalised Solutions. Meaningful Lives.",
-      summary:
-        "Thoughtfully planned support for individuals with complex or multiple needs, with an emphasis on safety, continuity, dignity and quality of life. Complex support requires more than a standard approach: careful understanding, individualised planning and collaboration with relevant professionals.",
-      whoFor:
-        "Adults whose needs are significant, multiple or changing, where careful planning, the right staff skills and joined-up working matter.",
-      cta: "Discuss your support needs",
-      explore: "Explore Complex Support",
+      tagline: "Complex Needs. Personalised Solutions.",
+      summary: "Thoughtfully coordinated support for people with significant or multiple needs, subject to careful assessment and appropriate specialist arrangements.",
+      explore: "Explore Complex Care",
     },
-    relatedBlurb:
-      "Thoughtfully planned support for people with complex or multiple needs, with an emphasis on safety, dignity and quality of life.",
+    relatedBlurb: "Thoughtfully coordinated support for people with significant or multiple needs, subject to careful assessment.",
     hero: {
       image: "complex-care",
       alt: "A man who uses a wheelchair and breathing equipment laughing with his support worker at home",
-      h1: "Specialist Complex Care and Support",
-      tagline: ["Individual Needs.", "Specialist Support.", "Dignity Always."],
+      h1: "Specialist Complex Care & Support in Norfolk",
+      tagline: "Complex Needs. *Personalised Solutions.*",
       lead:
-        "Some adults have complex health, physical, neurological or behavioural support needs that require a more specialised and personalised approach.",
-      cta: "Discuss a complex support referral",
-      cqcBadge: true,
+        "People with significant or multiple physical, neurological and health-related needs may require carefully coordinated, individually designed support. We focus on understanding the person first.",
+      cta: "Discuss complex support requirements",
     },
-    card: "plan",
-    cardCaption: "How support is planned: around the person.",
+    keyPoints: [
+      "Individually designed, carefully coordinated support",
+      "1:1, 2:1 or 3:1 staffing where assessed",
+      "Healthcare-related tasks only within our confirmed scope",
+      "We do not offer nursing care",
+    ],
     sidebarTitle: "Talk to us about complex care and support",
     intro: [
-      "At Helpers Avenue, we understand that every individual is different. We take the time to understand each person’s circumstances, preferences and support requirements, providing tailored support that promotes dignity, comfort, independence and quality of life.",
-      "Our approach focuses on the whole person, ensuring that complex support needs do not prevent individuals from making choices, enjoying meaningful experiences and living life their way.",
+      "At Helpers Avenue, we recognise that people with significant or multiple physical, neurological and health-related needs may require carefully coordinated, individually designed support.",
+      "We focus on understanding the person, their routines, strengths, preferences, risks and aspirations, working collaboratively with relevant professionals to explore safe, sustainable arrangements.",
     ],
     blocks: [
       {
         kind: "illustrated",
-        id: "what-support-may-include",
-        nav: "What support may include",
-        title: "Our complex care support *may include:*",
+        id: "what-we-can-explore",
+        nav: "What we can explore",
+        title: "What we *can explore.*",
         bullets: [
-          "Support with complex physical needs.",
-          "Mobility and daily living assistance.",
-          "Support for individuals who use specialist equipment.",
-          "Personalised care and support routines.",
-          "Support for individuals with neurological conditions.",
-          "Collaboration with families and relevant professionals.",
-          "Individual support planning and regular reviews.",
+          "We welcome preliminary enquiries for adults with complex mobility requirements, epilepsy, nutritional support needs, PEG feeding and respiratory support requirements, where appropriate.",
+          "Any healthcare-related task is considered individually within our confirmed regulatory scope.",
+          "Before delivery, we need the necessary professional authorisation, clinical oversight, appropriate staffing, training and assessed competence.",
         ],
-        note: "Complex needs deserve thoughtful support, skilled professionals and a plan built around the individual.",
+        note: "This is not an offer of nursing care or a guarantee that a particular intervention is available.",
         image: "kitchen-tray",
         alt: "A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her",
-        link: { label: "Discuss Your Complex Care Needs", href: "#contact" },
+      },
+      {
+        kind: "features",
+        id: "staffing-and-continuity",
+        nav: "Staffing and continuity",
+        title: "Staffing *and continuity.*",
+        intro: "Staffing can be tailored to assessed requirements, where individually assessed, agreed and operationally achievable.",
+        items: [
+          { icon: "users", title: "1:1, 2:1 or 3:1 support", text: "Dedicated staffing arrangements set by assessment, never assumed." },
+          { icon: "calendar", title: "Waking nights and 24-hour support", text: "Day and night arrangements, where individually assessed and agreed." },
+          { icon: "handshake", title: "Agreed responsibilities", text: "We work with relevant professionals to agree who does what, and how." },
+          { icon: "bell", title: "Escalation arrangements", text: "Clear routes for raising concerns, agreed before support begins." },
+          { icon: "route", title: "Safe transitions", text: "Moves from hospital, another service or a family home planned with everyone involved." },
+          { icon: "clipboard", title: "Ongoing reviews", text: "Support is reviewed regularly and as the person’s needs change." },
+        ],
       },
       {
         kind: "prose",
-        id: "understanding-complex-needs",
-        nav: "Understanding complex needs",
-        title: "Understanding complex *support needs.*",
-        paras: [
-          "Complex care can describe situations where a person needs more intensive, specialist or coordinated support because of multiple or significant needs.",
-          "That may involve physical disabilities, neurological conditions, communication differences, complex learning disabilities or other substantial support needs.",
-          "Every situation is different. We start by understanding the person’s circumstances, then consider what it would take to provide safe, appropriate and personal support.",
-        ],
-      },
-      {
-        kind: "checklist",
-        id: "who-may-benefit",
-        nav: "Who may benefit",
-        title: "Who may *benefit?*",
-        intro: "Our specialist complex care and support is for adults who may:",
-        items: [
-          "Have multiple or substantial support needs",
-          "Need enhanced help with daily living",
-          "Have complex physical disabilities",
-          "Have a neurological condition that affects daily life",
-          "Need structured support for combined needs",
-          "Benefit from support coordinated with professionals",
-          "Need consistent, individual support arrangements",
-        ],
-        note: "Every enquiry depends on suitability, our registration, staffing and assessment.",
-      },
-      {
-        kind: "features",
-        id: "areas-of-support",
-        nav: "Our areas of support",
-        title: "Our areas *of support.*",
-        items: [
-          { icon: "hand", title: "Daily living support", text: "The help a person needs to keep their comfort, dignity, routines and part in everyday life." },
-          { icon: "accessibility", title: "Complex physical needs", text: "Support planned around mobility, physical limitations and other assessed needs." },
-          { icon: "message", title: "Communication and choice", text: "People communicate in different ways; their voice stays at the centre of every plan." },
-          { icon: "stethoscope", title: "Health and wellbeing", text: "Working with healthcare professionals and representatives where support needs coordinating." },
-          { icon: "layers", title: "Structured arrangements", text: "The consistency, supervision, staffing and risk management each arrangement needs." },
-          { icon: "sun", title: "Quality of life", text: "Keeping relationships, interests and the activities that matter to the person." },
-        ],
-      },
-      {
-        kind: "illustrated",
         id: "clinical-and-delegated-tasks",
-        nav: "Clinical and delegated tasks",
-        title: "Clinical and *delegated tasks.*",
-        bullets: [
+        nav: "Healthcare-related tasks",
+        title: "Healthcare-related *tasks.*",
+        paras: [
           "Some people need tasks that involve extra training, clinical oversight or formal delegation from a qualified healthcare professional. We assess any such support individually.",
-          "We only take on activities that sit within our CQC registration, and only where the right clinical governance, staffing, training, competence checks and professional sign-off are in place.",
-          "We are not a nursing provider, and we will always tell you plainly what we can and cannot do.",
-        ],
-        image: "complex-laugh",
-        alt: "A man in his wheelchair laughing with his support worker in a living room",
-      },
-      {
-        kind: "numbered",
-        id: "individual-approach",
-        nav: "What we consider",
-        title: "Our individual *approach.*",
-        intro: "Before we propose any support, we look at:",
-        items: [
-          "The person’s specific support needs",
-          "Their preferences, abilities and hopes",
-          "Where the support would be delivered",
-          "The staffing and skills it would need",
-          "Any risks and safeguarding considerations",
-          "Which professionals should be involved",
-          "Whether the arrangement is practical and sustainable",
-        ],
-        note: "Only after looking at all of these can we propose support that is safe and right for the person.",
-      },
-      {
-        kind: "features",
-        id: "planning-for-change",
-        nav: "Planning for change",
-        title: "Planning *for change.*",
-        items: [
-          { icon: "shield", title: "Contingency plans", text: "What happens if health, needs or staffing change suddenly is agreed in the plan, with who to contact." },
-          { icon: "route", title: "Transitions", text: "Moves from hospital, another service or a family home are planned with the professionals involved." },
-          { icon: "gauge", title: "Support levels", text: "Hours and staffing levels are set by assessment and reviewed, never assumed." },
-          { icon: "bell", title: "Escalation", text: "Concerns go to the right professionals, and urgent ones to the emergency services." },
+          "We only take on activities that sit within our confirmed registration, and only where lawful delegation, professional oversight, training and demonstrated staff competence are in place.",
+          "We do not offer nursing care or clinical treatment, and we will always tell you plainly what we can and cannot do.",
         ],
       },
       {
@@ -384,112 +271,100 @@ export const services: Service[] = [
         nav: "What we don’t offer",
         title: notOfferedTitle,
         items: [
-          "Nursing care: we are not a nursing provider",
-          "Health-related tasks we have not agreed after assessment, with the right training, competence checks and sign-off from a qualified professional",
+          "Nursing care or clinical treatment: our regulated activity is personal care",
+          "Healthcare-related tasks we have not agreed after assessment, with the right authorisation, oversight, training and competence",
           "An emergency response service",
         ],
       },
       {
         kind: "callout",
-        id: "for-families-and-representatives",
-        title: "For families and representatives",
-        paras: [
-          "Families exploring complex support often want clarity about safety, suitability, staffing and communication. A first conversation is a chance to talk openly and agree realistic next steps.",
-          "People with complex needs deserve choice, belonging, enjoyment and a life that reflects who they are.",
-        ],
-        cta: "Discuss a complex support referral",
-        link: { label: "How private support works", href: "/private-support/" },
+        id: "discuss-complex-support",
+        title: "Discuss complex support requirements.",
+        paras: ["We welcome a preliminary conversation to explore whether an arrangement may be suitable."],
+        cta: "Discuss complex support requirements",
+        link: { label: "How professional referrals work", href: "/professional-referrals/" },
       },
     ],
-    faqTitle: "Questions families *often ask.*",
+    faqTitle: "Questions *people often ask.*",
     faqs: complexCareFaqs,
     related: {
       eyebrow: "Related services",
       title: "More specialist *support.*",
-      slugs: ["specialist-supported-living", "learning-disability-autism-support", "respite-short-breaks"],
+      slugs: ["specialist-supported-living", "learning-disability-autism-support"],
     },
     contact: {
-      eyebrow: "Specialist Complex Care and Support",
-      title: "The right conversation can be the first step *towards better support.*",
-      lead: "If you are exploring specialist support for someone with complex needs, talk to our team about the circumstances. In confidence, with no obligation.",
+      eyebrow: "Specialist Complex Care & Support",
+      title: "Discuss complex *support requirements.*",
+      lead: "We welcome a preliminary conversation to explore whether an arrangement may be suitable. Please do not include names or medical details in the form.",
     },
   },
 
   {
     slug: "learning-disability-autism-support",
-    number: "03",
-    name: "Learning Disability and Autism Support",
+    name: "Learning Disability & Autism Support",
     shortName: "Learning Disability & Autism",
-    enquiryService: "Learning Disability & Autism",
-    metaTitle: "Learning Disability and Autism Support in Norfolk",
-    metaDescription:
-      "Personalised learning disability and autism support in Norfolk, built around each person’s strengths, communication, sensory preferences, routines and goals.",
+    metaTitle: "Learning Disability & Autism Support Norfolk",
+    metaDescription: "Respectful, individualised support for adults with learning disabilities and autism, promoting choice, communication and independence.",
     home: {
-      kicker: "Specialist support",
-      tagline: "Celebrating Individuality. Building Confidence. Supporting Independence.",
-      summary:
-        "Personalised approaches that recognise individual communication styles, preferences, strengths and aspirations. We do not believe in defining people by a diagnosis: we seek to understand the individual.",
-      whoFor: "Adults with learning disabilities or autism who want support that starts with their strengths, communication and routines.",
-      cta: "Discuss your support needs",
-      explore: "Explore Specialist Support",
+      tagline: "Celebrating Individuality. Building Confidence.",
+      summary: "Respectful, strengths-based support that recognises individual communication, sensory needs and personal goals.",
+      explore: "Explore Personalised Support",
     },
-    relatedBlurb:
-      "Personalised approaches that recognise each person’s communication style, preferences, strengths and aspirations.",
+    relatedBlurb: "Respectful, strengths-based support that recognises individual communication, sensory needs and personal goals.",
     hero: {
       image: "hero-painting",
       alt: "A young woman painting a landscape on an easel with her support worker encouraging her",
-      h1: "Learning Disability & Autism Support Built Around the Individual",
-      tagline: ["Celebrating individuality.", "Building confidence.", "Supporting independence."],
+      h1: "Learning Disability & Autism Support in Norfolk",
+      tagline: "Celebrating Individuality. *Building Confidence.*",
       lead:
-        "We begin with each person’s strengths, communication, preferences, routines and goals. Support is planned to promote choice, belonging, confidence and meaningful everyday life, with attention to sensory and communication needs.",
-      cta: "Explore personalised support",
-      cqcBadge: true,
+        "Every person has their own identity, abilities, communication preferences, experiences and aspirations. Our approach begins by getting to know the person.",
+      cta: "Explore Personalised Support",
     },
-    card: "about",
-    cardCaption: "How support is planned: around the person.",
+    keyPoints: [
+      "Strengths-based and individually planned",
+      "Accessible communication and sensory adjustments",
+      "Least restrictive practice",
+      "Specialist approaches only where assessed and trained",
+    ],
     sidebarTitle: "Talk to us about learning disability and autism support",
     intro: [
-      "Every adult deserves to be understood, respected and supported to live life in a way that is meaningful to them.",
-      "Each person has their own personality, communication style, interests, routines, sensory preferences and goals. We don’t define people by a diagnosis.",
-      "Instead, we get to know the individual and explore how the right support can help them enjoy more independence, wellbeing and everyday participation.",
+      "Every person has their own identity, abilities, communication preferences, experiences and aspirations. Our approach begins by getting to know the person.",
+      "We work towards support that respects individual strengths and preferences, enables meaningful participation and promotes dignity, choice and independence.",
     ],
     blocks: [
       {
         kind: "prose",
-        id: "understanding-individual-needs",
-        nav: "Understanding the person",
-        title: "Understanding *individual needs.*",
+        id: "learning-disability-support",
+        nav: "Learning disability support",
+        title: "Learning disability *support.*",
         paras: [
-          "Adults with learning disabilities and autistic adults have different strengths and support needs.",
-          "Some benefit from help with routines, communication or everyday skills. Others have more complex needs that call for a carefully structured environment or enhanced support.",
-          "The best approach starts with listening, observing, understanding preferences and involving the person in decisions wherever possible.",
+          "We aim to help adults develop or maintain everyday skills, make informed choices, pursue interests, participate in the community and build confidence.",
+          "Support is individually planned in line with the person’s needs, preferences and goals.",
         ],
       },
       {
         kind: "features",
-        id: "how-support-may-help",
-        nav: "How support may help",
-        title: "How support *may help.*",
+        id: "autism-support",
+        nav: "Autism support",
+        title: "Autism *support.*",
+        intro: "We recognise that every autistic person experiences the world differently. We listen, adapt and avoid unnecessary restrictions. Support may involve:",
         items: [
-          { icon: "home", title: "Everyday independence", text: "Confidence with practical tasks, personal routines, household skills and making choices." },
-          { icon: "message", title: "Communication", text: "Recognising each person’s communication style and using methods that help them be heard." },
-          { icon: "ear", title: "Sensory preferences", text: "Understanding how noise, light, busy places, routines or change affect the person." },
-          { icon: "calendar", title: "Predictable routines", text: "Structure and familiarity where they help, while respecting choice and flexibility." },
-          { icon: "users", title: "Community", text: "Recreation, social time, learning, work-related activities and being part of the community." },
-          { icon: "sprout", title: "Confidence and growth", text: "Recognising strengths, setting achievable goals and celebrating progress." },
-          { icon: "heart", title: "Relationships", text: "Positive relationships, respected boundaries and emotional wellbeing." },
-          { icon: "compass", title: "Choice and involvement", text: "Listening, understanding preferences and involving the person in decisions wherever possible." },
+          { icon: "message", title: "Accessible communication", text: "Using the methods that help the person understand and be heard." },
+          { icon: "ear", title: "Sensory adjustments", text: "Understanding how noise, light, busy places and change affect the person." },
+          { icon: "calendar", title: "Familiar routines", text: "Structure and familiarity where they help, while respecting choice." },
+          { icon: "route", title: "Preparing for transitions", text: "Planning changes gradually, at a pace that suits the person." },
+          { icon: "puzzle", title: "Activities suited to interests", text: "Time spent on the things the person enjoys and cares about." },
         ],
       },
       {
         kind: "illustrated",
         id: "positive-and-respectful-support",
-        nav: "Positive, respectful support",
+        nav: "Positive and respectful support",
         title: "Positive and *respectful support.*",
         bullets: [
-          "People should be supported in ways that protect their dignity, independence and rights.",
-          "Support planning takes account of communication differences, the environment, personal preferences and the importance of avoiding unnecessary restrictions.",
-          "Where someone needs extra behavioural or specialist input, we work with the right professionals and assessments.",
+          "Where appropriate, we work with relevant professionals to explore individualised Positive Behaviour Support approaches.",
+          "Our emphasis is on understanding distress, communication and the environment, promoting rights and least restrictive practice.",
+          "Specialist interventions are subject to assessment, training and appropriate competency checks.",
         ],
         image: "illustration-painting",
         alt: "Illustration: a young man painting at an easel in a garden",
@@ -503,7 +378,6 @@ export const services: Service[] = [
         items: [
           { icon: "sliders", title: "Reasonable adjustments", text: "Changes to how we communicate, plan and support, made around the person rather than the service." },
           { icon: "image", title: "Communication aids", text: "Pictures, objects, signing, easy read or whatever the person uses, built into everyday support." },
-          { icon: "route", title: "Transitions", text: "Big changes, such as leaving college or a family home, planned gradually with the person." },
           { icon: "scale", title: "Capacity and consent", text: "People make their own decisions wherever they can; otherwise we follow the Mental Capacity Act." },
         ],
       },
@@ -514,161 +388,30 @@ export const services: Service[] = [
         title: notOfferedTitle,
         items: [
           "Nursing care or clinical treatment",
-          "Positive behaviour support or other specialist approaches our team is not trained in: after assessment, we tell you plainly what we can and cannot offer",
+          "Specialist interventions our team has not been assessed, trained and checked as competent to provide",
           "A placement or start date before assessment",
         ],
       },
       {
         kind: "callout",
-        id: "supporting-families",
-        title: "Supporting families",
-        paras: [
-          "Families often know a person’s preferences, communication and life story best. With consent or the right legal authority, that knowledge helps shape person-centred planning.",
-          "Adulthood also brings the right to build independence, make choices and form relationships beyond the family home, and we support that too.",
-        ],
-        cta: "Explore personalised support",
-        link: { label: "How private support works", href: "/private-support/" },
+        id: "talk-to-us",
+        title: "Talk to us about the individual.",
+        paras: ["Tell us about the person, their interests and the support they may need."],
+        cta: "Explore Personalised Support",
+        link: { label: "For families", href: "/private-support/" },
       },
     ],
-    faqTitle: "Questions families *often ask.*",
+    faqTitle: "Questions *people often ask.*",
     faqs: ldaFaqs,
     related: {
       eyebrow: "Related services",
       title: "More specialist *support.*",
-      slugs: ["specialist-supported-living", "specialist-complex-care", "respite-short-breaks"],
+      slugs: ["specialist-supported-living", "specialist-complex-care"],
     },
     contact: {
-      eyebrow: "Learning Disability and Autism Support",
-      title: "Every individual has a story, *strengths and aspirations.*",
-      lead: "Let’s explore what meaningful, personalised support could look like. In confidence, with no obligation.",
-    },
-  },
-
-  {
-    slug: "respite-short-breaks",
-    number: "04",
-    name: "Respite and Short Breaks",
-    shortName: "Respite & Short Breaks",
-    enquiryService: "Respite & Short Breaks",
-    metaTitle: "Specialist Respite and Short Breaks in Norfolk",
-    metaDescription:
-      "Thoughtfully planned respite and short breaks in Norfolk: a positive change of routine for the person, and time to recharge for families and usual supporters.",
-    home: {
-      kicker: "Specialist support",
-      tagline: "Time to Recharge. Opportunities to Enjoy. Support You Can Trust.",
-      summary:
-        "Planned opportunities for individuals to enjoy a change of routine and new experiences while families and usual supporters have time to recharge. Respite should be more than temporary cover: it should be positive for the person too.",
-      whoFor: "Families and usual supporters who need a planned break, with support for the person at home or out in the community.",
-      cta: "Discuss your support needs",
-      explore: "Explore Respite Options",
-    },
-    relatedBlurb:
-      "Planned support for a set time, so the person enjoys a change of routine while families and usual supporters recharge.",
-    hero: {
-      image: "respite-handover",
-      alt: "A daughter with her elderly father at home, then a Helpers Avenue support worker sitting with him while she takes a break",
-      h1: "Thoughtfully Planned Respite & Short Breaks",
-      tagline: ["Time to recharge.", "Opportunities to enjoy.", "Support you can trust."],
-      lead:
-        "A good short break should feel reassuring for those arranging it and meaningful for the person receiving support. We can discuss planned support arrangements following an individual assessment, subject to service scope, availability and appropriate regulatory arrangements.",
-      cta: "Enquire about respite suitability",
-      cqcBadge: true,
-    },
-    card: "break",
-    cardCaption: "How support is planned: around the person.",
-    sidebarTitle: "Talk to us about respite and short breaks",
-    intro: [
-      "Supporting a loved one can be rewarding, but families and usual supporters also need time to rest, attend to other commitments or simply take time for themselves.",
-      "We value planned breaks that consider the needs and wellbeing of everyone involved.",
-      "Respite should be more than temporary cover. Where it suits the person, it can bring enjoyable activities, new experiences and time with other people.",
-    ],
-    blocks: [
-      {
-        kind: "prose",
-        id: "what-are-short-breaks",
-        nav: "What short breaks are",
-        title: "What are respite and *short breaks?*",
-        paras: [
-          "Respite and short breaks are planned support for a set period, so the person is well supported while their usual supporters have a break.",
-          "We provide this support in the person’s own home or supported living home, and out in the community. We do not currently offer overnight respite in a property of our own.",
-          "The form and length of each break depend on the person’s circumstances, availability and suitability.",
-        ],
-      },
-      {
-        kind: "checklist",
-        id: "who-may-benefit",
-        nav: "Who may benefit",
-        title: "Who may *benefit?*",
-        intro: "Respite may help when:",
-        items: [
-          "A family supports an adult with a learning disability or autism",
-          "Someone has complex or ongoing support needs",
-          "Usual supporters need a planned break",
-          "The person would enjoy a change of routine",
-          "A family wants a short-term specialist arrangement",
-          "Support is needed around a family commitment",
-        ],
-      },
-      {
-        kind: "features",
-        id: "our-approach-to-breaks",
-        nav: "How we plan breaks",
-        title: "Our approach to *short breaks.*",
-        items: [
-          { icon: "user", title: "Understanding the person", text: "Their needs, preferences, routines, communication and expectations come first." },
-          { icon: "clipboard", title: "Thoughtful planning", text: "Safety, staffing and support needs are planned before any break begins." },
-          { icon: "heart", title: "Familiarity and reassurance", text: "Helping the person feel comfortable and respected, especially when routines change." },
-          { icon: "sparkles", title: "Meaningful experiences", text: "Relaxing activities, hobbies, outings and time with others, depending on interests." },
-          { icon: "message", title: "Family communication", text: "Updates agreed in advance, so families know what to expect." },
-        ],
-      },
-      {
-        kind: "illustrated",
-        id: "respite-for-the-individual",
-        nav: "A break that works for them",
-        title: "Respite should work for *the individual too.*",
-        bullets: [
-          "A good short break isn’t simply temporary cover.",
-          "It respects the person’s identity, routines and preferences, with real opportunities for enjoyment and choice.",
-          "Our goal is a break that is positive for the person and reassuring for their family.",
-        ],
-        image: "garden",
-        alt: "A woman in a wheelchair watering plants in her garden",
-      },
-      {
-        kind: "notOffered",
-        id: "what-we-do-not-offer",
-        nav: "What we don’t offer",
-        title: notOfferedTitle,
-        items: [
-          "Overnight respite in a property of our own: we do not currently offer this",
-          "Nursing care or clinical treatment",
-          "Dates promised before assessment and planning",
-        ],
-      },
-      {
-        kind: "callout",
-        id: "planning-ahead",
-        title: "Planning ahead",
-        paras: [
-          "We encourage families to get in touch as early as possible, so needs and availability can be discussed in good time.",
-          "You don’t need every detail worked out. A first conversation is enough to start.",
-        ],
-        cta: "Enquire about respite suitability",
-        link: { label: "How private support works", href: "/private-support/" },
-      },
-    ],
-    faqTitle: "Questions families *often ask.*",
-    faqs: respiteFaqs,
-    related: {
-      eyebrow: "Related services",
-      title: "More specialist *support.*",
-      slugs: ["specialist-supported-living", "learning-disability-autism-support", "specialist-complex-care"],
-    },
-    contact: {
-      eyebrow: "Respite and Short Breaks",
-      title: "A thoughtfully planned break can make *a meaningful difference.*",
-      lead: "Tell us what you need, and we’ll explore whether a suitable short break may be available.",
+      eyebrow: "Learning Disability & Autism Support",
+      title: "Talk to us about the individual, *their interests and the support they may need.*",
+      lead: "In confidence, with no obligation. Please do not include names or medical details in the form.",
     },
   },
 ];

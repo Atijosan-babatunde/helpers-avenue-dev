@@ -4,14 +4,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getService, services, type Block, type Service } from "@/content/services";
 import { site } from "@/content/site";
-import { ExampleCard } from "@/components/ExampleCard";
 import { Icon } from "@/components/Icon";
 import { Rich } from "@/components/Rich";
 import { OnThisPage, Reveal } from "@/components/client";
-import { ApproachSteps, ContactSection, FaqSection, PageHero, RelatedServices } from "@/components/sections";
+import { ContactSection, FaqSection, JourneySteps, PageHero, RelatedServices } from "@/components/sections";
 import { CheckItem, CtaLink, IllustrationTag, Note, PhoneLink } from "@/components/ui";
 import { breadcrumbLd, JsonLd, pageMeta, serviceLd } from "@/lib/seo";
-import { img, pad, plain } from "@/lib/utils";
+import { img, plain } from "@/lib/utils";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -32,7 +31,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     { id: "our-approach", label: "Our approach" },
     { id: "questions", label: "Questions" },
   ];
-  const [a, b, c] = s.hero.tagline;
 
   return (
     <>
@@ -40,11 +38,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         image={s.hero.image}
         alt={s.hero.alt}
         h1={s.hero.h1}
-        tagline={`${a} ${b} *${c}*`}
+        tagline={s.hero.tagline}
         lead={s.hero.lead}
         cta={s.hero.cta}
+        secondary={s.hero.secondary}
         crumb={s.name}
-        cqc={s.hero.cqcBadge}
       />
 
       <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-[17rem_1fr] lg:gap-16 xl:gap-24">
@@ -90,10 +88,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </p>
               ))}
             </div>
-            <figure className="mx-auto w-full max-w-[22rem]">
-              <ExampleCard kind={s.card} />
-              <figcaption className="mt-4 text-center text-sm font-medium text-ink-600">{s.cardCaption}</figcaption>
-            </figure>
+            <div className="rounded-[1.75rem] bg-mint-50 p-6 ring-1 ring-ink-900/[0.05]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">At a glance</p>
+              <ul className="mt-4 grid gap-3 font-semibold text-ink-800">
+                {s.keyPoints.map((k) => (
+                  <CheckItem key={k}>{k}</CheckItem>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="mt-6 grid">
@@ -104,7 +106,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
-      <ApproachSteps title={s.approach?.title} steps={s.approach?.steps} />
+      <JourneySteps closing={false} />
       <FaqSection faqs={s.faqs} title={s.faqTitle} />
       <RelatedServices {...s.related} />
       <ContactSection {...s.contact} preset={{ service: s.enquiryService, as: "family" }} />
@@ -205,24 +207,6 @@ function BlockView({ block: b, service: s }: { block: Block; service: Service })
               <div aria-hidden className="absolute -bottom-4 -left-4 -z-10 size-2/3 rounded-[2rem] bg-mint-100" />
             </Reveal>
           </div>
-        </section>
-      );
-    case "numbered":
-      return (
-        <section id={b.id} aria-labelledby={`${b.id}-title`} className={wrap}>
-          <Reveal>
-            <H2 id={b.id} title={b.title} />
-            {b.intro && <p className="prose-body mt-4">{b.intro}</p>}
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
-              {b.items.map((it, i) => (
-                <li key={it} className="flex items-center gap-4 rounded-2xl bg-mint-50 px-5 py-4 font-semibold text-ink-800">
-                  <span className="font-serif text-2xl italic text-brand-600">{pad(i + 1)}</span>
-                  {it}
-                </li>
-              ))}
-            </ol>
-            {b.note && <Note className="mt-6">{b.note}</Note>}
-          </Reveal>
         </section>
       );
     case "notOffered":

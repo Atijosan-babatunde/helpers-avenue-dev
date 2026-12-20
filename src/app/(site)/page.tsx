@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { homeFaqs } from "@/content/faqs";
-import { approach, heroSlides, homeIntro, homeServices, servicesClosing, servicesIntro } from "@/content/home";
+import { approach, contactIntro, families, faqIntro, heroSlides, homeIntro, homeServices, servicesClosing, servicesIntro } from "@/content/home";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { properties } from "@/content/properties";
@@ -12,28 +12,19 @@ import { Icon } from "@/components/Icon";
 import { PropertyCard } from "@/components/PropertyCard";
 import { Reveal } from "@/components/client";
 import { ServiceJumpNav } from "@/components/motion";
-import { ContactSection, FaqSection } from "@/components/sections";
+import { ContactSection, FaqSection, JourneySteps } from "@/components/sections";
 import { ProfessionalsBlock } from "@/components/ProfessionalsBlock";
 import { CheckItem, CtaLink, Eyebrow, SectionHeader } from "@/components/ui";
 import { Rich } from "@/components/Rich";
 import { pageMeta } from "@/lib/seo";
-import { cn, img, pad } from "@/lib/utils";
+import { cn, img } from "@/lib/utils";
 
 export const metadata = pageMeta({
-  title: "Supported Living & Complex Care Norfolk | Helpers Avenue",
+  title: "Specialist Supported Living & Complex Care Norfolk | Helpers Avenue",
   description:
-    "Specialist supported living, complex care, learning disability and autism support, and respite in Norwich, Watton and Norfolk. CQC rated Good.",
+    "Personalised supported living and complex care for adults with learning disabilities, autism, mental health conditions and complex needs in Norwich, Watton and Norfolk.",
   path: "/",
 });
-
-const journey = [
-  { title: "Tell us what you need", text: "Contact us with a brief overview of the individual and the type of support being considered." },
-  { title: "Let’s talk it through", text: "An initial conversation to understand the circumstances, the requirements and your expectations." },
-  { title: "Explore suitability", text: "Whether we may be the right fit, and any assessment or professional input needed." },
-  { title: "Develop the proposal", text: "Where suitable, an individualised proposal that sets out the intended support arrangements." },
-  { title: "Agree the arrangements", text: "Staffing, schedules, costs, responsibilities and other practical details, all discussed together." },
-  { title: "Implement and review", text: "Support begins as agreed, with regular reviews that reflect the plan and any changing needs." },
-];
 
 export default function Home() {
   return (
@@ -42,8 +33,8 @@ export default function Home() {
 
       {/* Introduction */}
       <section aria-labelledby="intro-title" className="py-16 md:py-24">
-        <div className="container-x grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-20">
-          <div>
+        <div className="container-x">
+          <div className="mx-auto max-w-3xl text-center">
             <h2 id="intro-title" className="h-section">
               <Rich text={homeIntro.title} />
             </h2>
@@ -56,7 +47,7 @@ export default function Home() {
             src="/videos/helpers-avenue-intro.mp4"
             poster={img("video-poster")}
             label="Helpers Avenue introduction video, 1 minute, with captions"
-            className="mx-auto w-full max-w-[19rem] md:w-[19rem] lg:max-w-[21rem] lg:w-[21rem]"
+            className="mx-auto mt-10 w-full max-w-md sm:max-w-none md:mt-14"
           />
         </div>
       </section>
@@ -65,9 +56,9 @@ export default function Home() {
       <section aria-label="Registration and rating" className="border-y border-ink-900/[0.07] bg-white">
         <ul className="container-x grid divide-ink-900/[0.07] py-2 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
           {[
-            { icon: "shieldCheck", t: "Rated Good by the CQC", d: `Inspection report published ${site.cqc.published}.`, href: site.cqc.url, green: true },
-            { icon: "hand", t: "Registered for personal care", d: "Our regulated activity. We are not a nursing provider." },
-            { icon: "users", t: "Adults with complex needs", d: "Learning disabilities, autism and other complex needs." },
+            { icon: "shieldCheck", t: "CQC registered, rated Good", d: `Inspection report published ${site.cqc.published}.`, href: site.cqc.url, green: true },
+            { icon: "calendar", t: `Established ${site.founded}`, d: "Registered for personal care. We do not provide nursing care." },
+            { icon: "users", t: "Individualised support", d: "Adults with learning disabilities, autism, mental health conditions and complex needs." },
             { icon: "pin", t: "Norwich, Watton and Norfolk", d: "Based in Norwich, supporting Watton and nearby areas." },
           ].map((x) => (
             <li key={x.t} className="flex items-start gap-4 px-2 py-6 lg:px-8 lg:first:pl-0">
@@ -105,7 +96,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <ServiceJumpNav items={homeServices.map((s, i) => ({ id: s.id, label: s.shortName, n: pad(i + 1) }))} />
+          <ServiceJumpNav items={homeServices.map((s) => ({ id: s.id, label: s.shortName }))} />
           <ol className="mt-6 grid gap-8">
             {homeServices.map((s, i) => (
               <li key={s.id} id={s.id} className="scroll-mt-28">
@@ -113,9 +104,6 @@ export default function Home() {
                   {/* The photo fills its side of the top row, kept wide so nobody is cropped out. The list spans the card below. */}
                   <div className={cn("relative aspect-[4/3] md:aspect-video xl:aspect-auto xl:min-h-[25rem]", i % 2 === 1 && "xl:order-2")}>
                     <Image src={img(s.image)} alt={s.alt} fill sizes="(min-width: 1280px) 50vw, 100vw" className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.04]" style={{ objectPosition: s.focus }} />
-                    <span aria-hidden className="absolute left-5 top-5 grid size-14 place-items-center rounded-2xl bg-white font-serif text-2xl italic text-brand-600 shadow-soft">
-                      {pad(i + 1)}
-                    </span>
                   </div>
                   <div className="self-center p-7 md:p-10">
                     <h3 className="text-3xl font-extrabold tracking-tight">
@@ -160,6 +148,9 @@ export default function Home() {
                   <p key={t}>{t}</p>
                 ))}
               </div>
+              <Link href={servicesClosing.link.href} className="link-arrow mt-6">
+                {servicesClosing.link.label} <Icon name="arrow" className="size-4" />
+              </Link>
             </div>
             <div className="self-center rounded-3xl bg-white p-7 shadow-soft md:p-8">
               <h3 className="text-2xl font-extrabold">{servicesClosing.cta.title}</h3>
@@ -197,18 +188,18 @@ export default function Home() {
       <section aria-labelledby="accommodation-title" className="bg-sand-50 py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Eyebrow>Accommodation opportunities</Eyebrow>
+            <Eyebrow>Accommodation</Eyebrow>
             <h2 id="accommodation-title" className="h-section mt-4">
-              <Rich text="The right home, *explored around the person.*" />
+              <Rich text="A place to *feel at home.*" />
             </h2>
             <p className="lead mt-5">
-              Accommodation opportunities in Norwich and Watton may be considered for suitable placements, subject to assessment and the right housing arrangements.
+              Explore potential supported living accommodation in Watton and Norwich, subject to individual assessment, availability and separate housing arrangements.
             </p>
             <ul className="mt-8 grid gap-4 font-semibold">
               {[
-                ["home", "Your home, your tenancy"],
+                ["image", "Genuine photographs of both homes"],
+                ["scale", "Housing and care agreed separately"],
                 ["clipboard", "Assessment comes first"],
-                ["compass", "Nothing assumed"],
               ].map(([i, t]) => (
                 <li key={t} className="flex items-center gap-4">
                   <span className="grid size-11 place-items-center rounded-xl bg-white text-brand-600 shadow-soft">
@@ -219,9 +210,9 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-10 flex flex-wrap gap-3">
-              <CtaLink href="/accommodation-opportunities/#contact">Discuss a potential placement</CtaLink>
-              <CtaLink href="/accommodation-opportunities/" variant="ghost">
-                How accommodation works
+              <CtaLink href="/accommodation-opportunities/">Explore Our Accommodation</CtaLink>
+              <CtaLink href="/accommodation-opportunities/#contact" variant="ghost">
+                Discuss a Placement
               </CtaLink>
             </div>
           </div>
@@ -235,36 +226,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="py-20 md:py-28">
-        <div className="container-x">
-          <SectionHeader
-            eyebrow="How we work"
-            title="A thoughtful approach *from the first conversation.*"
-            lead="Finding suitable specialist support should not require families to navigate an unnecessarily complicated process. Our client journey is clear and structured."
-          />
-          <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
-            {journey.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={(i % 3) * 100} className="relative">
-                <div className="flex items-center gap-4">
-                  <span className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-brand-600 bg-white font-serif text-xl italic text-brand-600">
-                    {pad(i + 1)}
-                  </span>
-                  <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-brand-200 to-transparent" />
-                </div>
-                <h3 className="h-card mt-5 text-xl">{s.title}</h3>
-                <p className="mt-2 text-ink-600">{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-mint-50 p-8 md:flex-row md:items-center md:p-10">
-            <p className="max-w-xl text-xl font-bold leading-snug">Step one is a conversation. Tell us what you are looking for and we will take it from there.</p>
-            <CtaLink href="/how-we-work/" variant="blue">
-              See how we work
-            </CtaLink>
-          </div>
-        </div>
-      </section>
+      {/* How we work: the owner's five-step journey */}
+      <JourneySteps id="how-we-work" tone="white" cta={{ label: "See how we work", href: "/how-we-work/" }} />
 
       {/* Our approach */}
       <section id="our-approach" className="scroll-mt-24 bg-mint-50 py-20 md:py-28">
@@ -287,22 +250,26 @@ export default function Home() {
           </div>
 
           <h3 className="mt-20 text-3xl font-extrabold">{approach.guidesTitle}</h3>
-          <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {approach.guides.map((g, i) => (
               <Reveal as="li" key={g.title} delay={(i % 3) * 90} className="card p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
-                    <Icon name={g.icon} />
-                  </span>
-                  <span aria-hidden className="font-serif text-3xl italic text-brand-300">
-                    {i + 1}
-                  </span>
-                </div>
+                <span className="grid size-12 place-items-center rounded-2xl bg-brand-600 text-white">
+                  <Icon name={g.icon} />
+                </span>
                 <h4 className="mt-5 text-xl font-bold">{g.title}</h4>
                 <p className="mt-2 text-ink-600">{g.text}</p>
               </Reveal>
             ))}
-          </ol>
+          </ul>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="flex items-start gap-3 text-ink-600">
+              <Icon name="shield" className="mt-0.5 size-5 shrink-0 text-gold-600" />
+              {approach.guidesNote}
+            </p>
+            <CtaLink href="/who-we-support/" variant="ghost" className="shrink-0">
+              See who we support
+            </CtaLink>
+          </div>
 
           <div className="mt-16 grid gap-5 lg:grid-cols-2">
             <div className="rounded-[2rem] bg-white p-8 shadow-soft md:p-12">
@@ -339,32 +306,32 @@ export default function Home() {
 
           <div className="mt-16 grid gap-10 rounded-[2rem] bg-white p-8 shadow-soft md:p-12 lg:grid-cols-[1fr_1.6fr]">
             <div>
-              <Eyebrow>What sets us apart</Eyebrow>
+              <Eyebrow>Quality and safety</Eyebrow>
               <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight">
-                Flexible, safe and joined-up, <em className="accent text-brand-600">by design.</em>
+                Quality that starts <em className="accent text-brand-600">with the individual.</em>
               </h3>
-              <p className="mt-4 text-ink-600">How we work with every person, family and professional team, from the first enquiry.</p>
-              <Link href="/about/" className="link-arrow mt-6">
-                Our standards <Icon name="arrow" className="size-4" />
+              <p className="mt-4 text-ink-600">{site.legalName} is registered with the Care Quality Commission (CQC) for the regulated activity of personal care.</p>
+              <Link href="/quality-and-safety/" className="link-arrow mt-6">
+                Quality, safety and governance <Icon name="arrow" className="size-4" />
               </Link>
             </div>
-            <ol className="grid gap-px overflow-hidden rounded-2xl bg-ink-900/[0.07]">
+            <ul className="grid gap-px overflow-hidden rounded-2xl bg-ink-900/[0.07]">
               {[
                 ["Assessed individually", "Every enquiry is assessed on its own merits. We do not offer fixed, one-size-fits-all packages."],
-                ["Staffing built around the person", "We consider the staffing each arrangement needs, including 1:1 or 2:1 support and bespoke shift patterns where assessed."],
+                ["Staffing built around the person", "1:1, 2:1 or 3:1 support, waking nights or 24-hour arrangements, where assessed and operationally achievable."],
                 ["Safety planned in", "Risks are talked through with the person and those around them, written into the support plan and reviewed as needs change."],
                 ["Joined-up working", "We work openly with commissioners, families and the professionals who know the person, from the first conversation onwards."],
-                ["Homes in Norwich and Watton", "Accommodation opportunities may be explored for suitable placements, subject to assessment, availability and the right housing arrangements."],
-              ].map(([t, d], i) => (
-                <li key={t} className="flex gap-5 bg-white p-5">
-                  <span className="font-serif text-2xl italic text-brand-600">{pad(i + 1)}</span>
+                ["Homes in Norwich and Watton", "Supported living accommodation may be explored, subject to assessment, availability and separate housing arrangements."],
+              ].map(([t, d]) => (
+                <li key={t} className="flex gap-4 bg-white p-5">
+                  <Icon name="check" className="mt-1 size-5 shrink-0 text-brand-600" strokeWidth={3} />
                   <div>
                     <h4 className="font-bold">{t}</h4>
                     <p className="mt-1 text-ink-600">{d}</p>
                   </div>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </div>
       </section>
@@ -377,17 +344,18 @@ export default function Home() {
               <Image src={img("family-hug")} alt="Two parents with their arms around their adult son, all three smiling" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -right-4 max-w-[16rem] rounded-3xl bg-white p-5 shadow-lift md:-right-8">
-              <p className="font-serif text-lg italic leading-snug text-ink-900">“You do not need every detail before that first conversation.”</p>
+              <p className="font-serif text-lg italic leading-snug text-ink-900">“{families.short.split(".")[0]}.”</p>
             </div>
           </Reveal>
           <div>
-            <Eyebrow>Private specialist support</Eyebrow>
+            <Eyebrow>{families.eyebrow}</Eyebrow>
             <h2 className="h-section mt-4">
-              <Rich text="Exploring private support? *Start with a conversation.*" />
+              <Rich text={families.title} />
             </h2>
-            <p className="lead mt-5">Arranging support for you or someone close is a big decision. You do not need every detail before that first conversation.</p>
+            <p className="mt-3 font-serif text-lg italic text-brand-700">{families.strap}</p>
+            <p className="lead mt-5">{families.text}</p>
             <ul className="mt-7 flex flex-wrap gap-2">
-              {["We listen first", "Clear options", "Around your needs"].map((t) => (
+              {families.pillars.map((t) => (
                 <li key={t} className="chip bg-mint-100 py-2 text-sm text-ink-800">
                   <Icon name="check" className="size-3.5 text-brand-600" strokeWidth={3} /> {t}
                 </li>
@@ -397,7 +365,7 @@ export default function Home() {
               {[
                 ["home", "Independent living", "For an adult family member", "/specialist-supported-living/"],
                 ["heart", "More complex support", "As someone’s needs change", "/specialist-complex-care/"],
-                ["sun", "Planned respite", "Short breaks, planned ahead", "/respite-short-breaks/"],
+                ["smile", "Mental health support", "Stability, confidence and wellbeing", "/who-we-support/#mental-health"],
                 ["file", "Privately funded", "Clear costs before you agree", "/private-support/#costs"],
               ].map(([i, t, d, href]) => (
                 <li key={t}>
@@ -414,9 +382,9 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <CtaLink href="#contact">Arrange a confidential conversation</CtaLink>
+              <CtaLink href="#contact">Start a Confidential Conversation</CtaLink>
               <CtaLink href="/private-support/" variant="ghost">
-                How it works
+                For Families
               </CtaLink>
             </div>
           </div>
@@ -424,15 +392,11 @@ export default function Home() {
       </section>
 
       {/* Professionals */}
-      <ProfessionalsBlock />
+      <ProfessionalsBlock contactHref="#contact" />
 
-      <FaqSection id="faq" faqs={homeFaqs} title="Good *questions.*" lead="The things families and professionals most often ask before getting in touch. Anything else, just ask." />
+      <FaqSection id="faq" faqs={homeFaqs} eyebrow={faqIntro.eyebrow} title={faqIntro.title} lead={faqIntro.lead} />
 
-      <ContactSection
-        eyebrow="Contact"
-        title="Let’s start with *a conversation.*"
-        lead="Finding the right support can feel complicated. We aim to make the first step straightforward. Tell us what you are looking for, and we can discuss your circumstances, the type of support required and whether Helpers Avenue may be suitable."
-      />
+      <ContactSection eyebrow={contactIntro.eyebrow} title={contactIntro.title} lead={contactIntro.lead} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerExplore, legalNav, serviceNav, site } from "@/content/site";
+import { footerExplore, legalNav, moreServiceNav, referralLink, serviceNav, site } from "@/content/site";
 import { Icon } from "./Icon";
 import { Logo } from "./ui";
 
@@ -15,7 +15,7 @@ export function Footer() {
             <p className="text-2xl font-extrabold tracking-tight md:text-3xl">
               Talk to us <em className="accent text-gold-300">in confidence.</em>
             </p>
-            <p className="mt-2 text-white/70">Call or email our team about the support you are looking for.</p>
+            <p className="mt-2 text-white/70">Call, email or make a referral. This is not an emergency service: if someone is in immediate danger, call 999.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href={site.phone.href} className="btn btn-gold">
@@ -24,6 +24,9 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="btn btn-ghost-light">
               <Icon name="mail" className="size-4" /> Email us
             </a>
+            <Link href={referralLink.href} className="btn btn-ghost-light">
+              {referralLink.label}
+            </Link>
           </div>
         </div>
 
@@ -95,7 +98,7 @@ export function Footer() {
             <nav aria-label="Our services">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-300">Our services</p>
               <ul className="mt-5 grid gap-3 text-[0.95rem] text-white/80">
-                {serviceNav.map((l) => (
+                {[...serviceNav, ...moreServiceNav].map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="hover:text-white">
                       {l.label}

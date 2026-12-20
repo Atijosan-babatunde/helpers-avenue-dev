@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { aboutNav, primaryNav, serviceNav, site } from "@/content/site";
+import { aboutNav, moreServiceNav, primaryNav, referralLink, serviceNav, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Icon } from "./Icon";
 import { Logo } from "./ui";
@@ -79,8 +79,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
   };
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href);
-  const servicesActive = serviceNav.some((s) => pathname === s.href);
-  const navLinks = [{ label: "Home", href: "/" }, ...primaryNav.map((l) => ({ ...l, label: l.label.replace(/\b\w/g, (c) => c.toUpperCase()) })), { label: "About & Standards", href: "/about/" }, { label: "Contact", href: "/contact/" }];
+  const servicesActive = [...serviceNav, ...moreServiceNav].some((s) => pathname === s.href);
+  const navLinks = [...primaryNav, { label: "About", href: "/about/" }, { label: "Contact", href: "/contact/" }];
   const linkCls = (active: boolean) =>
     cn(
       "relative inline-flex h-full items-center gap-1 whitespace-nowrap px-2.5 text-[0.95rem] font-semibold text-white/90 transition hover:text-white 2xl:px-3",
@@ -141,11 +141,6 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             className="pointer-events-auto -ml-6 flex h-16 flex-1 items-center justify-center bg-brand-600 px-10 shadow-[0_18px_40px_-20px_rgb(28_24_64/0.5)] [clip-path:polygon(1.75rem_0,100%_0,calc(100%-1.75rem)_100%,0_100%)]"
           >
             <ul className="flex h-full items-center">
-              <li className="h-full">
-                <Link href="/" className={linkCls(isActive("/"))} aria-current={isActive("/") ? "page" : undefined}>
-                  Home
-                </Link>
-              </li>
               <li
                 className="relative h-full"
                 ref={servicesRef}
@@ -169,7 +164,7 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
                   <Icon name="chevron" className={cn("size-4 transition-transform", services && "rotate-180")} />
                 </button>
               </li>
-              {navLinks.slice(1).map((l) => (
+              {navLinks.map((l) => (
                 <li key={l.href} className="h-full">
                   <Link href={l.href} className={linkCls(isActive(l.href))} aria-current={isActive(l.href) ? "page" : undefined}>
                     {l.label}
@@ -179,7 +174,10 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
             </ul>
           </nav>
 
-          <div className="pointer-events-auto -ml-3 flex h-16 items-center gap-1 bg-brand-600 pl-9 pr-7 shadow-[0_18px_40px_-20px_rgb(28_24_64/0.5)] [clip-path:polygon(1.75rem_0,100%_0,100%_100%,0_100%)] rounded-r-xl">
+          <div className="pointer-events-auto -ml-3 flex h-16 items-center gap-1 bg-brand-600 pl-8 pr-5 shadow-[0_18px_40px_-20px_rgb(28_24_64/0.5)] [clip-path:polygon(1.75rem_0,100%_0,100%_100%,0_100%)] rounded-r-xl">
+            <Link href={referralLink.href} className="btn btn-gold mr-2 min-h-11 whitespace-nowrap px-4 text-sm">
+              {referralLink.label}
+            </Link>
             <button type="button" onClick={() => setSearch(true)} className="grid size-11 place-items-center rounded-full text-white hover:bg-white/10" aria-label="Search this site">
               <Icon name="search" className="size-5" />
             </button>
@@ -215,17 +213,14 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
           >
             <div className="grid grid-cols-[1fr_15rem] overflow-hidden rounded-3xl border border-ink-900/[0.08] bg-white shadow-lift animate-fade-up">
               <ul className="grid gap-1 p-3">
-                {serviceNav.map((s, i) => (
-                  <li key={s.href}>
+                {[...serviceNav, ...moreServiceNav].map((s, i) => (
+                  <li key={s.href} className={cn(i === serviceNav.length && "mt-2 border-t border-ink-900/[0.07] pt-2")}>
                     <Link href={s.href} className={cn("group flex items-start gap-4 rounded-2xl p-3.5 transition hover:bg-mint-50", isActive(s.href) && "bg-brand-50")}>
                       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
                         <Icon name={s.icon} />
                       </span>
                       <span>
-                        <span className="flex items-center gap-2 font-bold text-ink-900">
-                          <span className="text-xs font-bold tabular-nums text-ink-500">0{i + 1}</span>
-                          {s.label}
-                        </span>
+                        <span className="block font-bold text-ink-900">{s.label}</span>
                         <span className="mt-0.5 block text-sm text-ink-600">{s.description}</span>
                       </span>
                     </Link>
@@ -295,22 +290,19 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <div className="px-6 pb-12 pt-2">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-300">Our services</p>
             <ul className="mt-4 grid gap-2">
-              {serviceNav.map((s, i) => (
+              {[...serviceNav, ...moreServiceNav].map((s) => (
                 <li key={s.href}>
                   <Link href={s.href} className="flex items-center gap-4 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10 hover:bg-white/10">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-600/40 text-brand-200">
                       <Icon name={s.icon} />
                     </span>
-                    <span className="font-bold">
-                      <span className="mr-2 text-xs text-white/50">0{i + 1}</span>
-                      {s.label}
-                    </span>
+                    <span className="font-bold">{s.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <ul className="mt-8 grid gap-1 text-xl font-bold">
-              {[...navLinks, ...aboutNav.filter((a) => a.href !== "/about/")].map((l) => (
+              {[{ label: "Home", href: "/" }, ...primaryNav.filter((l) => l.href !== "/who-we-support/"), ...aboutNav, { label: "Contact", href: "/contact/" }].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={cn("block py-2 hover:text-gold-300", isActive(l.href) && "text-gold-300")}>
                     {l.label}
@@ -319,8 +311,8 @@ export function Header({ searchIndex }: { searchIndex: SearchEntry[] }) {
               ))}
             </ul>
             <div className="mt-10 grid gap-3">
-              <Link href="/contact/#contact" className="btn btn-gold">
-                Arrange a consultation
+              <Link href={referralLink.href} className="btn btn-gold">
+                {referralLink.label}
               </Link>
               <div className="grid grid-cols-2 gap-3">
                 <a href={site.phone.href} className="btn btn-ghost-light">

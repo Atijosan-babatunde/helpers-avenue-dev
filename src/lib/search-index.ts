@@ -1,20 +1,23 @@
 import type { SearchEntry } from "@/components/Search";
-import {
-  complexCareFaqs, homeFaqs, howWeWorkFaqs, ldaFaqs, privateFaqs, professionalFaqs, qualityFaqs,
-  respiteFaqs, supportedLivingFaqs, type Faq,
-} from "@/content/faqs";
+import { complexCareFaqs, coreFaqs, futureFaqs, ldaFaqs, type Faq } from "@/content/faqs";
+import { properties } from "@/content/properties";
 import { services } from "@/content/services";
 import { plain } from "./utils";
 
 const pages: SearchEntry[] = [
   { title: "Home", href: "/", section: "Page", text: "Specialist supported living and complex care in Norfolk." },
-  { title: "Accommodation opportunities", href: "/accommodation-opportunities/", section: "Page", text: "Two-bedroom bungalow in Watton and a five-bedroom property in Norwich. Housing and support kept separate." },
-  { title: "For families: private support", href: "/private-support/", section: "Page", text: "Privately funded supported living, complex support or respite. Five clear steps and costs explained." },
-  { title: "For professionals: referrals", href: "/professional-referrals/", section: "Page", text: "Case managers, social workers, NHS teams, solicitors, deputies and commissioners. Placement enquiries." },
-  { title: "About & Standards", href: "/about/", section: "Page", text: "Who we are, what we believe and our values: choice, independence, dignity, respect, inclusion, quality of life." },
-  { title: "Quality & safety", href: "/quality-and-safety/", section: "Page", text: "CQC rated Good in all five areas. Registration, safeguarding and how to raise a concern." },
-  { title: "How we work", href: "/how-we-work/", section: "Page", text: "Six steps from first contact to agreed support. Choice, independence, quality of life." },
-  { title: "Blog", href: "/blog/", section: "Page", text: "News, guides and stories from Helpers Avenue." },
+  { title: "Who we support", href: "/who-we-support/", section: "Page", text: "Learning disabilities, autism, mental health conditions, complex physical health needs, acquired brain injury, neurological conditions, PMLD." },
+  { title: "Mental health support", href: "/who-we-support/#mental-health", section: "Section", text: "Supporting wellbeing. Building independence. Mental health supported living." },
+  { title: "Accommodation", href: "/accommodation-opportunities/", section: "Page", text: "A place to feel at home. Two-bedroom bungalow in Watton and a five-bedroom bungalow in Norwich. Housing and care agreed separately." },
+  { title: "For families", href: "/private-support/", section: "Page", text: "Personalised support. Exceptional attention. All funding routes welcome. Confidential consultation." },
+  { title: "For professionals: referrals", href: "/professional-referrals/", section: "Page", text: "Trusted partnerships. Commissioners, NHS CHC, ICBs, social workers, case managers. Make a professional referral." },
+  { title: "About & Standards", href: "/about/", section: "Page", text: "More than care. Vision, mission and values: compassion, individuality, integrity, excellence, partnership, empowerment." },
+  { title: "Quality & safety", href: "/quality-and-safety/", section: "Page", text: "CQC registered for personal care, rated Good. Safer recruitment, training, safeguarding, complaints." },
+  { title: "How we work", href: "/how-we-work/", section: "Page", text: "Your journey: Connect, Understand, Personalise, Prepare, Flourish." },
+  { title: "Frequently asked questions", href: "/frequently-asked-questions/", section: "Page", text: "Clarity. Confidence. Peace of mind. All 17 questions answered." },
+  { title: "Careers", href: "/careers/", section: "Page", text: "Exceptional people. Meaningful careers. Current vacancies." },
+  { title: "Insights & Resources", href: "/blog/", section: "Page", text: "Guides and news from Helpers Avenue." },
+  { title: "Our development: residential care and short breaks", href: "/respite-short-breaks/", section: "Page", text: "In development. Not available for admission or booking. Respite." },
   { title: "Contact us", href: "/contact/", section: "Page", text: "Telephone 01603 555220, email info@helpersavenue.co.uk, 33 Earlham West Centre, Norwich NR5 8AD." },
   { title: "Compliments and complaints", href: "/complaints/", section: "Page", text: "How to raise a concern, the Ombudsman, telling the CQC and safeguarding." },
   { title: "Privacy notice", href: "/privacy/", section: "Page", text: "What we collect, why, who sees it, how long we keep it and your rights." },
@@ -23,15 +26,10 @@ const pages: SearchEntry[] = [
 ];
 
 const faqSets: [string, Faq[]][] = [
-  ["/#faq", homeFaqs],
-  ["/specialist-supported-living/#questions", supportedLivingFaqs],
+  ["/frequently-asked-questions/#questions", coreFaqs],
   ["/specialist-complex-care/#questions", complexCareFaqs],
   ["/learning-disability-autism-support/#questions", ldaFaqs],
-  ["/respite-short-breaks/#questions", respiteFaqs],
-  ["/private-support/#questions", privateFaqs],
-  ["/professional-referrals/#questions", professionalFaqs],
-  ["/quality-and-safety/#questions", qualityFaqs],
-  ["/how-we-work/#questions", howWeWorkFaqs],
+  ["/respite-short-breaks/#questions", futureFaqs],
 ];
 
 export function buildSearchIndex(): SearchEntry[] {
@@ -49,11 +47,12 @@ export function buildSearchIndex(): SearchEntry[] {
       out.push({ title: `${plain(b.title)} · ${s.shortName}`, href: `/${s.slug}/#${id}`, section: "Section", text });
     }
   }
+  for (const p of properties) out.push({ title: `${p.name}: ${p.title}`, href: `/accommodation/${p.slug}/`, section: "Page", text: p.description.join(" ") });
   out.unshift(...pages);
   const seen = new Set<string>();
   for (const [href, list] of faqSets)
     for (const f of list) {
-      const key = f.q + href.split("#")[0];
+      const key = f.q;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push({ title: f.q, href, section: "Question", text: f.a });

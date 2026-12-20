@@ -39,10 +39,10 @@ export default function Privacy() {
               <p>When you send an enquiry through our form, we collect:</p>
               <ul>
                 <li>who you are contacting us as (for example, a family member or a professional)</li>
-                <li>the services you are interested in, and broad details such as timescale and funding route if you choose to give them</li>
-                <li>your general area (town or postcode district)</li>
+                <li>the type of enquiry, and broad details such as timescale if you choose to give them</li>
+                <li>your broad location (town or area), if you choose to give it</li>
                 <li>any message you write</li>
-                <li>your name, organisation and role if relevant, contact details and how you prefer to be contacted</li>
+                <li>your name, your organisation if relevant, contact details and how you prefer to be contacted</li>
               </ul>
               <p>We ask you not to include medical details in the form. We can talk those through later, in a conversation.</p>
               <p>If you call or email us, we keep what you tell us so we can deal with your enquiry.</p>

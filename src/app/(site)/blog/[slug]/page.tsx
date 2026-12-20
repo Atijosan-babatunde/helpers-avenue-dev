@@ -36,7 +36,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <section aria-labelledby="page-title" className="bg-ink-950 text-white">
         <div className="container-x max-w-4xl pb-14 pt-6 lg:pb-20 lg:pt-16 xl:pt-44">
-          <Breadcrumb items={[{ label: "Blog", href: "/blog/" }, { label: post.title }]} />
+          <Breadcrumb items={[{ label: "Insights & Resources", href: "/blog/" }, { label: post.title }]} />
           {post.category && <p className="mt-8 inline-block rounded-full bg-gold-300 px-3 py-1 text-sm font-bold text-ink-950">{post.category}</p>}
           <h1 id="page-title" className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.1] tracking-[-0.02em]">{post.title}</h1>
           <p className="mt-5 text-xl leading-relaxed text-white/85">{post.excerpt}</p>
@@ -80,7 +80,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <ContactSection eyebrow="Get in touch" title="Have a question? *Let’s talk.*" lead="Whether you are a family member, a professional or the person looking for support, we are happy to help." />
       <JsonLd
         data={[
-          breadcrumbLd([{ name: "Blog", path: "/blog/" }, { name: post.title, path }]),
+          breadcrumbLd([{ name: "Insights & Resources", path: "/blog/" }, { name: post.title, path }]),
           {
             "@context": "https://schema.org",
             "@type": "BlogPosting",

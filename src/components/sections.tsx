@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Faq } from "@/content/faqs";
-import { defaultApproach, getService, type ServiceSlug, type Step } from "@/content/services";
+import { getService, type ServiceSlug } from "@/content/services";
+import { journey } from "@/content/journey";
 import { site } from "@/content/site";
-import { cn, img, pad } from "@/lib/utils";
+import { cn, img } from "@/lib/utils";
 import { faqLd, JsonLd } from "@/lib/seo";
 import { Icon } from "./Icon";
 import { Rich } from "./Rich";
@@ -27,6 +28,8 @@ export function PageHero({
   crumb,
   cqc = true,
   ctaHref = "#contact",
+  secondary,
+  crumbs,
 }: {
   image: string;
   alt: string;
@@ -39,6 +42,10 @@ export function PageHero({
   crumb: string;
   cqc?: boolean;
   ctaHref?: string;
+  /** A second button, shown instead of the phone button. */
+  secondary?: { label: string; href: string };
+  /** Breadcrumb trail above the current page, if it is not directly under Home. */
+  crumbs?: { label: string; href?: string }[];
 }) {
   return (
     <section aria-labelledby="page-title" className="relative isolate overflow-hidden bg-ink-950 text-white">
@@ -50,7 +57,7 @@ export function PageHero({
       </div>
       <div className="container-x flex items-center pb-14 pt-6 lg:min-h-[38rem] lg:py-16 xl:min-h-[46rem] xl:pt-44">
         <div className="max-w-[36rem] animate-fade-up lg:max-w-[min(32rem,38vw)]">
-          <Breadcrumb items={[{ label: crumb }]} />
+          <Breadcrumb items={[...(crumbs ?? []), { label: crumb }]} />
           <h1 id="page-title" className="mt-5 text-[clamp(2.1rem,3.3vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.02em]">
             {h1}
           </h1>
@@ -60,7 +67,13 @@ export function PageHero({
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-white/85">{lead}</p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <CtaLink href={ctaHref}>{cta}</CtaLink>
-            <PhoneLink light />
+            {secondary ? (
+              <CtaLink href={secondary.href} variant="ghost-light">
+                {secondary.label}
+              </CtaLink>
+            ) : (
+              <PhoneLink light />
+            )}
           </div>
           {cqc && <CqcBadge light className="mt-5" />}
         </div>
@@ -69,56 +82,88 @@ export function PageHero({
   );
 }
 
-/* ---------------------------------------------------------------- Approach steps */
-export function ApproachSteps({ title = defaultApproach.title, steps = defaultApproach.steps, eyebrow = "Our approach" }: { title?: string; steps?: Step[]; eyebrow?: string }) {
-  const icons = ["ear", "search", "clipboard", "route"];
+/* ---------------------------------------------------------------- The five-step journey */
+/**
+ * The signature five-step journey (Connect, Understand, Personalise, Prepare, Flourish), used on every
+ * page that explains how support begins. Five equal cards on desktop, a vertical timeline on phones.
+ * `professional` adds the referral detail under each stage.
+ */
+export function JourneySteps({
+  eyebrow = journey.eyebrow,
+  title = journey.title,
+  lead = journey.lead,
+  tone = "mint",
+  professional,
+  closing = true,
+  cta,
+  id = "our-approach",
+}: {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  tone?: "mint" | "white" | "dark";
+  professional?: boolean;
+  closing?: boolean;
+  cta?: { label: string; href: string };
+  id?: string;
+}) {
+  const dark = tone === "dark";
   return (
-    <section id="our-approach" className="bg-mint-50 py-20 md:py-28">
-      <div className="container-x">
-        <SectionHeader eyebrow={eyebrow} title={title} align="center" />
-        <ol className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <span aria-hidden className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-gradient-to-r from-transparent via-brand-300 to-transparent lg:block" />
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 90} className="card relative p-7">
-              <div className="flex items-center justify-between">
-                <span className="relative grid size-14 place-items-center rounded-2xl bg-brand-600 text-white shadow-[0_10px_24px_-10px_rgb(81_64_196/0.7)]">
-                  <Icon name={icons[i % icons.length]} className="size-6" />
-                </span>
-                <span className="font-serif text-4xl italic text-ink-900/10">{pad(i + 1)}</span>
-              </div>
-              <h3 className="h-card mt-6">{s.title}</h3>
-              <p className="mt-2 text-ink-600">{s.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------------------------------------------------------- Journey (6-step) */
-export function Journey({ steps, eyebrow, title, lead, footer }: { steps: Step[]; eyebrow: string; title: string; lead?: string; footer?: React.ReactNode }) {
-  const icons = ["message", "phone", "search", "file", "users", "route"];
-  return (
-    <section className="relative overflow-hidden bg-ink-950 py-20 text-white md:py-28">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[30rem] rounded-full bg-brand-600/25 blur-3xl" />
+    <section id={id} className={cn("relative scroll-mt-24 overflow-hidden py-20 md:py-28", tone === "mint" && "bg-mint-50", dark && "bg-ink-950 text-white")}>
+      {dark && <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[30rem] rounded-full bg-brand-600/25 blur-3xl" />}
       <div className="container-x relative">
-        <SectionHeader eyebrow={eyebrow} title={title} lead={lead} light />
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 70} className="group relative bg-ink-950 p-8 transition hover:bg-ink-900">
-              <div className="flex items-center gap-4">
-                <span className="grid size-12 place-items-center rounded-xl bg-white/10 text-gold-300 transition group-hover:bg-gold-400 group-hover:text-ink-950">
-                  <Icon name={icons[i % icons.length]} />
-                </span>
-                <span className="text-sm font-bold tabular-nums text-white/40">Step {pad(i + 1)}</span>
+        <SectionHeader eyebrow={eyebrow} title={title} lead={lead} light={dark} />
+        <ol className="relative mt-14 grid gap-0 md:grid-cols-2 md:gap-5 lg:grid-cols-5 lg:gap-4">
+          {journey.steps.map((s, i) => (
+            <Reveal
+              as="li"
+              key={s.title}
+              delay={i * 80}
+              className={cn(
+                "relative flex gap-5 pb-8 last:pb-0 md:flex-col md:gap-0 md:rounded-3xl md:p-6 md:pb-6",
+                dark ? "md:bg-white/[0.05] md:ring-1 md:ring-white/10" : "md:bg-white md:shadow-soft md:ring-1 md:ring-ink-900/[0.05]",
+              )}
+            >
+              {/* phone timeline line */}
+              {i < journey.steps.length - 1 && (
+                <span aria-hidden className={cn("absolute left-6 top-14 bottom-0 w-px md:hidden", dark ? "bg-white/15" : "bg-brand-200")} />
+              )}
+              <span className={cn("relative grid size-12 shrink-0 place-items-center rounded-2xl", dark ? "bg-gold-400 text-ink-950" : "bg-brand-600 text-white")}>
+                <Icon name={s.icon} className="size-5" />
+              </span>
+              <div className="md:mt-5">
+                <p className={cn("text-xs font-bold uppercase tracking-[0.16em]", dark ? "text-gold-300" : "text-brand-600")}>Stage {i + 1}</p>
+                <h3 className="mt-1 text-xl font-extrabold tracking-tight">{s.title}</h3>
+                <p className={cn("mt-2 font-serif text-[1.05rem] italic leading-snug", dark ? "text-white/90" : "text-brand-700")}>{s.lead}</p>
+                <p className={cn("mt-3 text-[0.95rem] leading-relaxed", dark ? "text-white/70" : "text-ink-600")}>{s.text}</p>
+                {professional && s.professional && (
+                  <p className={cn("mt-4 border-t pt-4 text-sm leading-relaxed", dark ? "border-white/10 text-white/80" : "border-ink-900/10 text-ink-700")}>
+                    <span className="font-bold">For referrals: </span>
+                    {s.professional}
+                  </p>
+                )}
               </div>
-              <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-white/70">{s.text}</p>
             </Reveal>
           ))}
         </ol>
-        {footer}
+        {closing && (
+          <div
+            className={cn(
+              "mt-12 flex flex-col items-start justify-between gap-6 rounded-[2rem] p-8 md:flex-row md:items-center md:p-10",
+              dark ? "bg-white/[0.06] ring-1 ring-white/10" : tone === "mint" ? "bg-white shadow-soft" : "bg-mint-50",
+            )}
+          >
+            <div className="max-w-2xl">
+              <p className="text-2xl font-extrabold leading-snug">{journey.closing.title}</p>
+              <p className={cn("mt-2 text-lg", dark ? "text-white/75" : "text-ink-700")}>{journey.closing.text}</p>
+            </div>
+            {cta && (
+              <CtaLink href={cta.href} variant={dark ? "gold" : "blue"} className="shrink-0">
+                {cta.label}
+              </CtaLink>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -132,6 +177,8 @@ export function FaqSection({
   lead,
   id = "questions",
   tone = "white",
+  more = true,
+  links,
 }: {
   faqs: Faq[];
   title: string;
@@ -139,6 +186,10 @@ export function FaqSection({
   lead?: string;
   id?: string;
   tone?: "white" | "sand";
+  /** Show a "View All Questions" link to the FAQ page. */
+  more?: boolean;
+  /** Optional "find out more" link under an answer, by its position in the list. */
+  links?: Record<number, { label: string; href: string }>;
 }) {
   return (
     <section id={id} className={cn("py-20 md:py-28", tone === "sand" ? "bg-sand-50" : "bg-white")}>
@@ -165,8 +216,7 @@ export function FaqSection({
             {faqs.map((f, i) => (
               <li key={f.q} id={`${id === "faq" ? "faq" : id}-${i + 1}`}>
                 <details className="group card overflow-hidden transition open:shadow-lift [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer list-none items-center gap-5 p-5 md:p-6">
-                    <span className="font-serif text-lg italic text-brand-600">{pad(i + 1)}</span>
+                  <summary className="flex cursor-pointer list-none items-center gap-5 rounded-3xl p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-300 md:p-6">
                     <span className="flex-1 text-[1.06rem] font-bold leading-snug">{f.q}</span>
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-mint-100 text-ink-700 transition group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
                       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
@@ -174,11 +224,28 @@ export function FaqSection({
                       </svg>
                     </span>
                   </summary>
-                  <div className="px-5 pb-6 pl-[4.4rem] text-[1.02rem] leading-relaxed text-ink-700 md:px-6 md:pl-[4.9rem]">{f.a}</div>
+                  <div className="px-5 pb-6 text-[1.02rem] leading-relaxed text-ink-700 md:px-6">
+                    <p>{f.a}</p>
+                    {links?.[i] &&
+                      (links[i].href.startsWith("http") ? (
+                        <a href={links[i].href} target="_blank" rel="noopener noreferrer" className="link-arrow mt-3 text-sm">
+                          {links[i].label} <Icon name="external" className="size-4" />
+                        </a>
+                      ) : (
+                        <Link href={links[i].href} className="link-arrow mt-3 text-sm">
+                          {links[i].label} <Icon name="arrow" className="size-4" />
+                        </Link>
+                      ))}
+                  </div>
                 </details>
               </li>
             ))}
           </ul>
+          {more && (
+            <Link href="/frequently-asked-questions/" className="link-arrow mt-8">
+              View All Questions <Icon name="arrow" className="size-4" />
+            </Link>
+          )}
         </div>
       </div>
       <JsonLd data={faqLd(faqs)} />
@@ -192,7 +259,7 @@ export function RelatedServices({ eyebrow, title, slugs }: { eyebrow: string; ti
     <section className="bg-sand-50 py-20 md:py-24">
       <div className="container-x">
         <SectionHeader eyebrow={eyebrow} title={title} />
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className={cn("mt-12 grid gap-5", slugs.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3")}>
           {slugs.map((slug, i) => {
             const s = getService(slug)!;
             return (
@@ -200,7 +267,6 @@ export function RelatedServices({ eyebrow, title, slugs }: { eyebrow: string; ti
                 <Link href={`/${slug}/`} className="group card flex h-full flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-lift">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={img(s.hero.image)} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="chip absolute left-4 top-4 bg-white/90 text-ink-900">{pad(i + 1)}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="text-xl font-bold">{s.shortName}</h3>

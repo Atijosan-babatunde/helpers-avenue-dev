@@ -8,7 +8,7 @@ import { cn, img } from "@/lib/utils";
 import type { Enquirer } from "./EnquiryForm";
 import { Icon } from "./Icon";
 
-type Svc = { slug: ServiceSlug; name: string; tagline: string; image: string; enquiry: EnquiryService };
+type Svc = { slug: ServiceSlug; name: string; tagline: string; image: string; enquiry?: EnquiryService };
 
 const who: { value: Enquirer; label: string; icon: string }[] = [
   { value: "support", label: "Me", icon: "user" },
@@ -16,19 +16,19 @@ const who: { value: Enquirer; label: string; icon: string }[] = [
   { value: "professional", label: "Someone I support professionally", icon: "building" },
 ];
 
-const needs: { slug: ServiceSlug; label: string }[] = [
-  { slug: "specialist-supported-living", label: "Living more independently, in a home of their own" },
-  { slug: "specialist-complex-care", label: "Support for significant, multiple or changing needs" },
-  { slug: "learning-disability-autism-support", label: "Support built around a learning disability or autism" },
-  { slug: "respite-short-breaks", label: "A planned break, so usual supporters can recharge" },
+const needs: { id: string; slug: ServiceSlug; label: string }[] = [
+  { id: "independent", slug: "specialist-supported-living", label: "Living more independently, in a home of their own" },
+  { id: "complex", slug: "specialist-complex-care", label: "Support for significant, multiple or changing needs" },
+  { id: "lda", slug: "learning-disability-autism-support", label: "Support built around a learning disability or autism" },
+  { id: "mental-health", slug: "specialist-supported-living", label: "Supported living alongside a mental health condition" },
 ];
 
 export function FindSupport({ services }: { services: Svc[] }) {
   const [as, setAs] = useState<Enquirer | null>(null);
-  const [need, setNeed] = useState<ServiceSlug | null>(null);
+  const [need, setNeed] = useState<string | null>(null);
   const [home, setHome] = useState<"yes" | "no" | "unsure" | null>(null);
 
-  const result = need ? services.find((s) => s.slug === need) : undefined;
+  const result = need ? services.find((s) => s.slug === needs.find((n) => n.id === need)?.slug) : undefined;
   const step = !as ? 1 : !need ? 2 : !home ? 3 : 4;
   const reset = () => {
     setAs(null);
@@ -38,7 +38,7 @@ export function FindSupport({ services }: { services: Svc[] }) {
 
   const startEnquiry = () => {
     if (!result) return;
-    window.dispatchEvent(new CustomEvent("enquiry:preset", { detail: { as, service: result.enquiry } }));
+    window.dispatchEvent(new CustomEvent("enquiry:preset", { detail: { as, service: home === "yes" ? "Accommodation" : result.enquiry } }));
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -86,9 +86,9 @@ export function FindSupport({ services }: { services: Svc[] }) {
             <legend className="text-lg font-bold text-white">2. What matters most right now?</legend>
             <div className="mt-4 grid gap-2">
               {needs.map((n) => (
-                <button key={n.slug} type="button" aria-pressed={need === n.slug} onClick={() => setNeed(n.slug)} className={opt(need === n.slug)}>
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", need === n.slug ? "border-ink-950 bg-ink-950 text-gold-400" : "border-white/30")}>
-                    {need === n.slug && <Icon name="check" className="size-3.5" strokeWidth={3} />}
+                <button key={n.id} type="button" aria-pressed={need === n.id} onClick={() => setNeed(n.id)} className={opt(need === n.id)}>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", need === n.id ? "border-ink-950 bg-ink-950 text-gold-400" : "border-white/30")}>
+                    {need === n.id && <Icon name="check" className="size-3.5" strokeWidth={3} />}
                   </span>
                   {n.label}
                 </button>
@@ -152,7 +152,7 @@ export function FindSupport({ services }: { services: Svc[] }) {
                   <li className="flex gap-3">
                     <Icon name="heart" className="mt-0.5 size-5 shrink-0 text-brand-600" />
                     <span>
-                      Exploring private support? <Link href="/private-support/" className="font-semibold text-brand-600 underline">See the five steps and how costs work.</Link>
+                      Arranging support for someone close? <Link href="/private-support/" className="font-semibold text-brand-600 underline">See our guidance for families.</Link>
                     </span>
                   </li>
                 )}
@@ -174,7 +174,7 @@ export function FindSupport({ services }: { services: Svc[] }) {
                 <button type="button" onClick={startEnquiry} className="btn btn-gold">
                   Start an enquiry, filled in <Icon name="arrow" className="size-4" />
                 </button>
-                <Link href={`/${result.slug}/`} className="btn btn-ghost">
+                <Link href={need === "mental-health" ? "/who-we-support/#mental-health" : `/${result.slug}/`} className="btn btn-ghost">
                   Read about it
                 </Link>
               </div>
