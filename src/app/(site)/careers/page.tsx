@@ -14,7 +14,7 @@ export const metadata = pageMeta({
   description:
     "Exceptional people. Meaningful careers. Join a team committed to dignity, choice and meaningful everyday life for adults with specialist support needs in Norfolk.",
   path: "/careers/",
-  image: img("about-team"),
+  image: img("careers-team"),
 });
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -24,9 +24,9 @@ export default async function Careers() {
   return (
     <>
       <PageHero
-        image="about-team"
-        alt="Four colleagues smiling and talking around a table in a bright office"
-        focus="50% 40%"
+        image="careers-team"
+        alt="Four smiling Helpers Avenue team members wearing staff lanyards outside"
+        focus="55% 30%"
         h1="Careers at Helpers Avenue"
         tagline="Exceptional People. *Meaningful Careers.*"
         lead="We are building a team of compassionate, dependable people who share our commitment to dignity, choice and meaningful everyday life."

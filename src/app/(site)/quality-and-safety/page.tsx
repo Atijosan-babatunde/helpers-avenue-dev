@@ -136,7 +136,6 @@ export default function Quality() {
               <h3 className="text-xl font-bold">What we don’t offer</h3>
               <ul className="mt-5 grid gap-3 text-ink-700">
                 {[
-                  "Nursing care or clinical treatment",
                   "Residential care or short breaks: these are in development and not yet available",
                   "Housing as part of a support agreement: the two are agreed separately",
                   "An emergency or same-day response service",

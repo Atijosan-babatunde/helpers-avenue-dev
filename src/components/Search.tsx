@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 
 export type SearchEntry = { title: string; href: string; section: string; text: string };
 
-const suggestions = ["Supported living", "Mental health", "Nursing", "Funding", "Accommodation", "Careers", "CQC rating"];
+const suggestions = ["Supported living", "Mental health", "Funding", "Accommodation", "Careers", "CQC rating"];
 
 function score(entry: SearchEntry, terms: string[]) {
   const t = entry.title.toLowerCase();

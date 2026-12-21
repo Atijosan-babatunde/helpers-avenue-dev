@@ -105,7 +105,6 @@ export function PhotoGallery({ photos, home }: { photos: RoomPhoto[]; home: stri
                 </>
               )}
             </div>
-            <p className="px-4 py-4 text-center text-sm text-white/70 md:px-8">{current.alt}</p>
           </div>
         )}
       </dialog>

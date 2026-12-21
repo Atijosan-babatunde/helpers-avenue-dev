@@ -9,7 +9,7 @@ export const aboutPhotos = {
 };
 
 export const whoWeAre = {
-  title: "More Than Care. *A Life of Possibilities.*",
+  title: "More Than Care.\n*A Life of Possibilities.*",
   paras: [
     "Helpers Avenue Ltd is an independent specialist supported living and complex care provider based in Norfolk. We are registered with the Care Quality Commission for the regulated activity of personal care. Our supported living focus includes adults with learning disabilities, autism, mental health conditions and complex support needs.",
     "Established in 2018, our approach is rooted in the belief that every individual deserves to feel safe, valued, understood and able to live a life that is meaningful to them.",
@@ -38,7 +38,7 @@ export const directorMessage = {
     "Our vision is to develop specialist services that bring together compassionate people, thoughtful environments, professional expertise and a genuine commitment to quality.",
     "As we continue to grow, our focus remains clear: to deliver personalised support that we can be proud of, and that individuals, families and professionals can place their confidence in.",
   ],
-  name: "Abimbola Akinsiku",
+  name: "AbiMbola Akinsiku",
   role: "Director, Helpers Avenue Ltd",
 };
 
@@ -50,19 +50,12 @@ export const leadership = {
   ],
   people: [
     {
-      name: "Abimbola Akinsiku",
+      name: "AbiMbola Akinsiku",
       role: "Director, Helpers Avenue Ltd",
       image: "director-abimbola",
-      alt: "Abimbola Akinsiku, Director of Helpers Avenue, smiling in a blue jacket",
+      alt: "AbiMbola Akinsiku, Director of Helpers Avenue, smiling in a blue jacket",
     },
   ],
-  commitments: [
-    "Keeping people and their individual needs at the heart of our decisions.",
-    "Promoting high standards of specialist support and service delivery.",
-    "Building meaningful relationships with families and professionals.",
-    "Encouraging a culture of dignity, respect, accountability and inclusion.",
-    "Supporting individuals to achieve greater independence and a better quality of life.",
-  ],
-  lookingAhead:
-    "At Helpers Avenue, leadership is about more than direction. It is about creating an environment where people feel heard, valued, respected and supported to live meaningful lives.",
+  commitments: ["Keeping people and their individual needs at the heart of our decisions.", "Promoting high standards of specialist support and service delivery.", "Building meaningful relationships with families and professionals.", "Encouraging a culture of dignity, respect, accountability and inclusion.", "Supporting individuals to achieve greater independence and a better quality of life."],
+  lookingAhead: "At Helpers Avenue, leadership is about more than direction. It is about creating an environment where people feel heard, valued, respected and supported to live meaningful lives.",
 };

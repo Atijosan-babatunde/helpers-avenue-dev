@@ -162,7 +162,6 @@ export const services: Service[] = [
         nav: "What we don’t offer",
         title: notOfferedTitle,
         items: [
-          "Nursing care or clinical treatment: our regulated activity is personal care",
           "Housing as part of the support: where a home is involved, it is agreed separately",
           "A home, a placement or a start date before assessment",
         ],
@@ -217,7 +216,6 @@ export const services: Service[] = [
       "Individually designed, carefully coordinated support",
       "1:1, 2:1 or 3:1 staffing where assessed",
       "Healthcare-related tasks only within our confirmed scope",
-      "We do not offer nursing care",
     ],
     sidebarTitle: "Talk to us about complex care and support",
     intro: [
@@ -235,7 +233,6 @@ export const services: Service[] = [
           "Any healthcare-related task is considered individually within our confirmed regulatory scope.",
           "Before delivery, we need the necessary professional authorisation, clinical oversight, appropriate staffing, training and assessed competence.",
         ],
-        note: "This is not an offer of nursing care or a guarantee that a particular intervention is available.",
         image: "kitchen-tray",
         alt: "A support worker bringing tea on a tray to a woman on her sofa at home, her wheelchair beside her",
       },
@@ -262,7 +259,7 @@ export const services: Service[] = [
         paras: [
           "Some people need tasks that involve extra training, clinical oversight or formal delegation from a qualified healthcare professional. We assess any such support individually.",
           "We only take on activities that sit within our confirmed registration, and only where lawful delegation, professional oversight, training and demonstrated staff competence are in place.",
-          "We do not offer nursing care or clinical treatment, and we will always tell you plainly what we can and cannot do.",
+          "We will always tell you plainly what we can and cannot do.",
         ],
       },
       {
@@ -271,7 +268,6 @@ export const services: Service[] = [
         nav: "What we don’t offer",
         title: notOfferedTitle,
         items: [
-          "Nursing care or clinical treatment: our regulated activity is personal care",
           "Healthcare-related tasks we have not agreed after assessment, with the right authorisation, oversight, training and competence",
           "An emergency response service",
         ],
@@ -387,7 +383,6 @@ export const services: Service[] = [
         nav: "What we don’t offer",
         title: notOfferedTitle,
         items: [
-          "Nursing care or clinical treatment",
           "Specialist interventions our team has not been assessed, trained and checked as competent to provide",
           "A placement or start date before assessment",
         ],

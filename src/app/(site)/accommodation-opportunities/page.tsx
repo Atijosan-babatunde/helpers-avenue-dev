@@ -42,10 +42,6 @@ export default function Accommodation() {
               </Reveal>
             ))}
           </ul>
-          <p className="mt-6 flex items-start gap-3 text-sm text-ink-600">
-            <Icon name="image" className="mt-0.5 size-4 shrink-0 text-brand-600" />
-            All photographs are genuine and show the actual homes. Open a home to see every room.
-          </p>
         </div>
       </section>
 

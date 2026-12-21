@@ -57,7 +57,7 @@ export default function Home() {
         <ul className="container-x grid divide-ink-900/[0.07] py-2 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
           {[
             { icon: "shieldCheck", t: "CQC registered, rated Good", d: `Inspection report published ${site.cqc.published}.`, href: site.cqc.url, green: true },
-            { icon: "calendar", t: `Established ${site.founded}`, d: "Registered for personal care. We do not provide nursing care." },
+            { icon: "calendar", t: `Established ${site.founded}`, d: "Registered with the Care Quality Commission for personal care." },
             { icon: "users", t: "Individualised support", d: "Adults with learning disabilities, autism, mental health conditions and complex needs." },
             { icon: "pin", t: "Norwich, Watton and Norfolk", d: "Based in Norwich, supporting Watton and nearby areas." },
           ].map((x) => (

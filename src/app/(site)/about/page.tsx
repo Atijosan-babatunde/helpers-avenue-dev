@@ -25,7 +25,7 @@ export default function About() {
         image={aboutPhotos.hero.image}
         alt={aboutPhotos.hero.alt}
         h1="About Helpers Avenue"
-        tagline="More Than Care. *A Life of Possibilities.*"
+        tagline={"More Than Care.\n*A Life of Possibilities.*"}
         lead="An independent specialist supported living and complex care provider based in Norfolk, established in 2018."
         cta="Discuss your support needs"
         crumb="About & Standards"
@@ -155,7 +155,7 @@ export default function About() {
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { icon: "shieldCheck", t: "Rated Good by the CQC", d: `Our public CQC profile records Good, with an inspection report published ${site.cqc.published}. ${site.cqc.note}`, href: site.cqc.url, label: "See our CQC report" },
-              { icon: "hand", t: "Registered for personal care", d: "Personal care is our regulated activity, with supported living listed as a service type. We do not offer nursing care." },
+              { icon: "hand", t: "Registered for personal care", d: "Personal care is our regulated activity, with supported living listed as a service type." },
               { icon: "bell", t: "Keeping people safe", d: `Worried someone is at risk? Call us on ${site.phone.display}, or Norfolk adult safeguarding on ${site.safeguarding.display}. In an emergency, call 999.` },
               { icon: "message", t: "Honest from the start", d: "We explain what we can and cannot provide, and how housing and support are kept separate, before anything is agreed." },
             ].map((c, i) => (

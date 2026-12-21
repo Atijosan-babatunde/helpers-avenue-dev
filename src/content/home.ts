@@ -41,7 +41,7 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 export const homeIntro = {
-  title: "More Than Care. *A Life of Possibilities.*",
+  title: "More Than Care.\n*A Life of Possibilities.*",
   text: "At Helpers Avenue, we believe that every person deserves to feel safe, valued and understood. We begin by listening to the individual, recognising their strengths, interests and aspirations. Our approach is to shape the right support around the person, rather than expecting the person to fit into a service.",
 };
 
@@ -117,7 +117,7 @@ export const homeServices: HomeService[] = [
       "Safe, planned transitions.",
       "Regular reviews as needs change.",
     ],
-    closing: "Any healthcare-related task is considered individually within our confirmed regulatory scope. We do not offer nursing care or clinical treatment.",
+    closing: "Any healthcare-related task is considered individually within our confirmed regulatory scope.",
     cta: { label: "Explore Complex Care", href: "/specialist-complex-care/" },
     image: "complex-care",
     focus: "56% 20%",
@@ -176,13 +176,13 @@ export const homeServices: HomeService[] = [
 ];
 
 export const servicesClosing = {
-  eyebrow: "Our development",
+  eyebrow: "Our next chapter",
   title: "Developing Our Specialist *Residential Care and Short Breaks.*",
   paras: [
-    "As part of our commitment to meeting the evolving needs of individuals and families, we are developing specialist residential care and short break services for adults with learning disabilities, autism, mental health conditions and complex needs.",
-    "These services are currently in development and are not available for admission or booking. We are happy to hear about future requirements.",
+    "As part of our continued development, we are working towards introducing specialist residential care and short-break services for adults who require individualised support within thoughtfully designed, homely environments.",
+    "Currently in development, subject to the required regulatory approvals. Not yet operational. We welcome early conversations with commissioners, professionals and families.",
   ],
-  link: { label: "Our development", href: "/respite-short-breaks/" },
+  link: { label: "Future Services", href: "/respite-short-breaks/" },
   cta: {
     title: "Let’s Start a Conversation.",
     paras: [
@@ -205,12 +205,12 @@ export const approach = {
   alt: "A young man pointing to a football picture in a book of activities while his support worker smiles with him",
   guidesTitle: "Who We Support",
   guides: [
-    { icon: "sprout", title: "Learning disabilities", text: "Promoting everyday choice, practical skills, relationships and meaningful participation." },
+    { icon: "sprout", title: "Learning Disabilities", text: "Promoting everyday choice, practical skills, relationships and meaningful participation." },
     { icon: "puzzle", title: "Autism", text: "Support that recognises communication, sensory preferences, routines and individuality." },
-    { icon: "smile", title: "Mental health conditions", text: "Person-centred supported living that promotes stability, choice, confidence and everyday independence." },
-    { icon: "accessibility", title: "Complex physical health needs", text: "Thoughtfully coordinated arrangements around assessed physical and daily living requirements." },
-    { icon: "activity", title: "Neurological conditions", text: "Considering support needs in collaboration with relevant healthcare and multidisciplinary professionals." },
-    { icon: "heart", title: "Profound and multiple learning disabilities", text: "Exploring tailored support that respects communication, comfort, preferences and complex needs." },
+    { icon: "smile", title: "Mental Health Conditions", text: "Person-centred supported living that promotes stability, choice, confidence and everyday independence." },
+    { icon: "accessibility", title: "Complex Physical Health Needs", text: "Thoughtfully coordinated arrangements around assessed physical and daily living requirements." },
+    { icon: "activity", title: "Neurological Conditions", text: "Considering support needs in collaboration with relevant healthcare and multidisciplinary professionals." },
+    { icon: "heart", title: "Profound and Multiple Learning Disabilities", text: "Exploring tailored support that respects communication, comfort, preferences and complex needs." },
   ],
   guidesNote: "These are enquiry categories, not guaranteed eligibility. Every enquiry is considered individually, through assessment.",
   beyond: {

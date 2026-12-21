@@ -83,7 +83,6 @@ export default function ProfessionalReferrals() {
               <h3 className="text-xl font-bold">What we don’t offer</h3>
               <ul className="mt-5 grid gap-3">
                 {[
-                  "Nursing care or clinical treatment: our regulated activity is personal care",
                   "Healthcare-related tasks not agreed after assessment, authorisation, training and competence checks",
                   "An emergency or same-day response service",
                   "Residential care or short breaks: these are in development and not yet available",

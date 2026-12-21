@@ -43,7 +43,7 @@ export default function WhoWeSupport() {
                   <h2 className="mt-5 text-xl font-bold">{c.title}</h2>
                   <p className="mt-2 flex-1 text-ink-600">{c.text}</p>
                   <span className="link-arrow mt-5 text-sm">
-                    Find out more <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" />
+                    Find Out More <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" />
                   </span>
                 </Link>
               </Reveal>

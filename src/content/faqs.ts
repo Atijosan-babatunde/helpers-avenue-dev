@@ -59,10 +59,6 @@ export const coreFaqs: Faq[] = [
     a: "Yes. Helpers Avenue Ltd is registered with the Care Quality Commission for the regulated activity of personal care, with supported living listed as a service type. Our existing public CQC profile records an overall rating of Good.",
   },
   {
-    q: "Do you provide nursing care?",
-    a: "Our current regulated activity is personal care. Specialist healthcare-related support may be considered where appropriate, subject to assessment, lawful delegation, professional oversight and demonstrated staff competence. We do not currently advertise registered nursing services.",
-  },
-  {
     q: "Which geographical areas do you serve?",
     a: "We are based in Norwich, Norfolk, with supported living accommodation opportunities in Norwich and Watton. We welcome enquiries from local and out-of-area commissioning teams seeking suitable arrangements in Norfolk.",
   },
@@ -86,9 +82,8 @@ export const coreFaqLinks: Record<number, { label: string; href: string }> = {
   8: { label: "Arrange a viewing", href: "/contact/#contact" },
   9: { label: "For families", href: "/private-support/" },
   12: { label: "Our CQC registration record", href: "https://www.cqc.org.uk/location/1-5469111509/registration-info" },
-  13: { label: "Quality and safety", href: "/quality-and-safety/" },
-  15: { label: "Make an enquiry", href: "/contact/#contact" },
-  16: { label: "Our development", href: "/respite-short-breaks/" },
+  14: { label: "Make an enquiry", href: "/contact/#contact" },
+  15: { label: "Future Services", href: "/respite-short-breaks/" },
 };
 
 const q = (n: number) => coreFaqs[n - 1];
@@ -108,12 +103,11 @@ export const supportedLivingFaqs: Faq[] = [
   },
   q(8),
   q(10),
-  q(16),
+  q(15),
 ];
 
 export const complexCareFaqs: Faq[] = [
   q(6),
-  q(14),
   q(7),
   {
     q: "Can you support someone with more than one condition?",
@@ -143,7 +137,7 @@ export const ldaFaqs: Faq[] = [
 ];
 
 export const futureFaqs: Faq[] = [
-  q(17),
+  q(16),
   {
     q: "Can we register an interest now?",
     a: "Yes. We welcome preliminary conversations with families and commissioning professionals about future service requirements. A conversation is not a booking and does not reserve a place.",
@@ -157,8 +151,7 @@ export const professionalFaqs: Faq[] = [
   q(6),
   q(7),
   q(10),
-  q(14),
-  q(16),
+  q(15),
   {
     q: "How should detailed documents be shared?",
     a: "Please do not send names, NHS numbers, diagnoses or reports through the website. Detailed personal or clinical documentation is shared only through a secure process we agree with you.",
@@ -171,10 +164,9 @@ export const qualityFaqs: Faq[] = [
     q: "What does “rated Good” mean?",
     a: "Good is the second-highest of the CQC’s four ratings. It means a service is performing well and meeting the CQC’s expectations. Our inspection report was published on 19 September 2019, and a review on 6 July 2023 did not reassess the rating.",
   },
-  q(14),
   {
     q: "Who is responsible for the service?",
-    a: "Our Registered Manager, Abimbola Akinsiku, is responsible for the regulated service day to day. You can ask for them when you call.",
+    a: "Our Registered Manager, AbiMbola Akinsiku, is responsible for the regulated service day to day. You can ask for them when you call.",
   },
   {
     q: "How do I report a safeguarding concern?",
@@ -182,4 +174,4 @@ export const qualityFaqs: Faq[] = [
   },
 ];
 
-export const howWeWorkFaqs: Faq[] = [q(4), q(3), q(16), q(11), q(12)];
+export const howWeWorkFaqs: Faq[] = [q(4), q(3), q(15), q(11), q(12)];

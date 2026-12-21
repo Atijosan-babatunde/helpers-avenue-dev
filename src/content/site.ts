@@ -16,15 +16,14 @@ export const site = {
     county: "Norfolk",
     postcode: "NR5 8AD",
     country: "GB",
-    directions:
-      "https://www.google.com/maps/search/?api=1&query=33%20Earlham%20West%20Centre%2C%20Norwich%20NR5%208AD",
+    directions: "https://www.google.com/maps/search/?api=1&query=33%20Earlham%20West%20Centre%2C%20Norwich%20NR5%208AD",
     geo: { lat: 52.6346, lng: 1.2387 },
   },
   areas: ["Norwich", "Watton", "Surrounding Norfolk"],
   companyNumber: "11300760",
   icoNumber: "ZA350784",
   registeredIn: "England & Wales",
-  registeredManager: "Abimbola Akinsiku",
+  registeredManager: "AbiMbola Akinsiku",
   safeguarding: { label: "Norfolk adult safeguarding", display: "0344 800 8020", href: "tel:+443448008020" },
   cqc: {
     rating: "Good",
@@ -72,9 +71,9 @@ export const moreServiceNav: (NavLink & { icon: string })[] = [
     icon: "users",
   },
   {
-    label: "Our Development",
+    label: "Future Services",
     href: "/respite-short-breaks/",
-    description: "Residential care and short breaks, in development.",
+    description: "Specialist residential care and short breaks. In development.",
     icon: "sprout",
   },
 ];
@@ -110,7 +109,7 @@ export const footerExplore: NavLink[] = [
   { label: "FAQs", href: "/frequently-asked-questions/" },
   { label: "Careers", href: "/careers/" },
   { label: "Insights & Resources", href: "/blog/" },
-  { label: "Our development", href: "/respite-short-breaks/" },
+  { label: "Future Services", href: "/respite-short-breaks/" },
   { label: "Contact & make a referral", href: "/contact/" },
 ];
 

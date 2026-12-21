@@ -106,7 +106,6 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeader id="inside-title" eyebrow="Photographs" title={`Inside the *${p.town} home.*`} align="left" />
-            <p className="text-sm font-semibold text-ink-500">{photos.length} genuine photographs · tap any photo to see it larger</p>
           </div>
           <div className="mt-8">
             <PhotoGallery photos={photos} home={`${p.name} ${p.title.toLowerCase()}`} />
