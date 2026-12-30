@@ -19,7 +19,7 @@ export const site = {
     directions: "https://www.google.com/maps/search/?api=1&query=33%20Earlham%20West%20Centre%2C%20Norwich%20NR5%208AD",
     geo: { lat: 52.6346, lng: 1.2387 },
   },
-  areas: ["Norwich", "Watton", "Surrounding Norfolk"],
+  areas: ["Norwich", "Watton", "Norfolk", "Suffolk", "Nearby areas"],
   companyNumber: "11300760",
   icoNumber: "ZA350784",
   registeredIn: "England & Wales",

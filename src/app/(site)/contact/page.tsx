@@ -8,7 +8,7 @@ import { img } from "@/lib/utils";
 
 export const metadata = pageMeta({
   title: "Contact & Make a Referral",
-  description: `Call ${site.phone.display}, email ${site.email} or send a confidential enquiry. Based at 33 Earlham West Centre, Norwich, supporting Norwich, Watton and Norfolk.`,
+  description: `Call ${site.phone.display}, email ${site.email} or send a confidential enquiry. Based in Norwich, supporting Norfolk, Suffolk and nearby areas.`,
   path: "/contact/",
   image: img("contact-chat"),
 });
@@ -35,17 +35,8 @@ export default function Contact() {
               { icon: "mail", t: "Email", body: <a href={`mailto:${site.email}`} className="break-all font-bold hover:text-brand-600">{site.email}</a> },
               {
                 icon: "pin",
-                t: "Office",
-                body: (
-                  <address className="not-italic text-ink-700">
-                    {site.address.line1},<br />
-                    {site.address.town}, {site.address.county} {site.address.postcode}
-                    <br />
-                    <a href={site.address.directions} target="_blank" rel="noopener noreferrer" className="link-arrow mt-2 text-sm">
-                      Get directions <Icon name="external" className="size-3.5" />
-                    </a>
-                  </address>
-                ),
+                t: "Where we are",
+                body: <p className="text-ink-700">Based in Norwich, supporting Norfolk, Suffolk and nearby areas.</p>,
               },
               {
                 icon: "bell",
@@ -117,7 +108,7 @@ export default function Contact() {
             </ol>
           </div>
           <div>
-            <SectionHeader eyebrow="Where we support" title="Based in Norwich, *supporting Norfolk.*" align="left" />
+            <SectionHeader eyebrow="Where we support" title="Based in Norwich, *supporting Norfolk, Suffolk and nearby areas.*" align="left" />
             <div className="mt-8 overflow-hidden rounded-[2rem] bg-white shadow-soft">
               <AreaMap />
               <div className="p-6">
@@ -129,11 +120,8 @@ export default function Contact() {
                   ))}
                 </ul>
                 <p className="mt-4 text-ink-600">
-                  We are based in Norwich and support people in Norwich, Watton and the surrounding Norfolk communities. If you are not sure we cover your area, just ask.
+                  Based in Norwich, supporting Norfolk, Suffolk and nearby areas. If you are not sure we cover your area, just ask.
                 </p>
-                <a href={site.address.directions} target="_blank" rel="noopener noreferrer" className="link-arrow mt-4">
-                  Get directions to our office <Icon name="external" className="size-4" />
-                </a>
               </div>
             </div>
           </div>
@@ -160,7 +148,7 @@ function AreaMap() {
       <circle cx="392" cy="112" r="34" fill="#5140c4" opacity="0.12" />
       <circle cx="392" cy="112" r="9" fill="#5140c4" stroke="white" strokeWidth="3" />
       <text x="392" y="80" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1c1840">Norwich</text>
-      <text x="392" y="150" textAnchor="middle" fontSize="11" fontWeight="600" fill="#5c5781">Our office · NR5 8AD</text>
+      <text x="392" y="150" textAnchor="middle" fontSize="11" fontWeight="600" fill="#5c5781">Our base</text>
       <circle cx="210" cy="168" r="26" fill="#f8bd3c" opacity="0.2" />
       <circle cx="210" cy="168" r="8" fill="#e3a019" stroke="white" strokeWidth="3" />
       <text x="210" y="205" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1c1840">Watton</text>

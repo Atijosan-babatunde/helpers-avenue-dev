@@ -18,7 +18,7 @@ const pages: SearchEntry[] = [
   { title: "Careers", href: "/careers/", section: "Page", text: "Exceptional people. Meaningful careers. Current vacancies." },
   { title: "Insights & Resources", href: "/blog/", section: "Page", text: "Guides and news from Helpers Avenue." },
   { title: "Future Services: specialist residential care and short breaks", href: "/respite-short-breaks/", section: "Page", text: "In development. Not yet operational. Register your interest. Respite." },
-  { title: "Contact us", href: "/contact/", section: "Page", text: "Telephone 01603 555220, email info@helpersavenue.co.uk, 33 Earlham West Centre, Norwich NR5 8AD." },
+  { title: "Contact us", href: "/contact/", section: "Page", text: "Telephone 01603 555220, email info@helpersavenue.co.uk. Based in Norwich, supporting Norfolk, Suffolk and nearby areas." },
   { title: "Compliments and complaints", href: "/complaints/", section: "Page", text: "How to raise a concern, the Ombudsman, telling the CQC and safeguarding." },
   { title: "Privacy notice", href: "/privacy/", section: "Page", text: "What we collect, why, who sees it, how long we keep it and your rights." },
   { title: "Cookie notice", href: "/cookies/", section: "Page", text: "This website does not use cookies or trackers." },
